@@ -22,6 +22,7 @@ $("adminLogin").onclick=()=>socket.emit("adminLogin",$("adminKey").value);
 $("createGame").onclick=()=>{const count=Math.max(2,Math.min(100,Number($("teamCount").value)||2));const names=$("teamNames").value.split("\n").map(x=>x.trim()).filter(Boolean);socket.emit("adminCreateGame",{count,names});};
 $("startGame").onclick=()=>socket.emit("adminStart");
 $("resolveRound").onclick=()=>socket.emit("adminResolve");
+$("nextRound").onclick=()=>socket.emit("adminNextRound");
 $("endGame").onclick=()=>socket.emit("adminEnd");
 function renderPublic(s){if(!s)return;lastState=s;$("mapRound").textContent=s.round?"الجولة "+s.round:"اللوبي";$("map").innerHTML=(s.regions||[]).map(r=>'<div class="region '+(r.owner?'owned':'')+'"><b>'+esc(r.name)+'</b><small>'+(r.owner?(s.teams.find(t=>t.id===r.owner)?.name||"محتلة"):"منطقة مجهولة")+'</small></div>').join("");$("feed").innerHTML=(s.feed||[]).slice().reverse().map(f=>'<div class="feedline">'+esc(f.message)+'</div>').join("")||'<p class="muted">بانتظار أول إشارة...</p>';$("leaderboard").innerHTML=(s.teams||[]).slice().sort((a,b)=>b.score-a.score).map((t,i)=>'<div class="teamrow"><span>'+(i+1)+'. '+esc(t.name)+' · '+t.players+' لاعبين</span><strong>'+t.score+' نقطة</strong></div>').join("");}
 function tick(end){const f=()=>{if(!lastState||lastState.status!=="round")return;const sec=Math.max(0,Math.ceil((end-Date.now())/1000));$("timer").textContent="00:"+String(sec).padStart(2,"0");if(sec>0)setTimeout(f,250);};f();}
