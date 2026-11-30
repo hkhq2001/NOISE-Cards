@@ -74,7 +74,7 @@ function renderPublic(s){
   $("mapRound").textContent=s.round?"الجولة "+s.round:"اللوبي";
   $("map").innerHTML=(s.regions||[]).map(r=>'<div class="region '+(r.owner?'owned':'')+'"><b>'+esc(r.name)+'</b><small>'+(r.owner?(s.teams.find(t=>t.id===r.owner)?.name||"محتلة"):"منطقة مجهولة")+'</small></div>').join("");
   $("feed").innerHTML=(s.feed||[]).slice().reverse().map(f=>'<div class="feedline">'+esc(f.message)+'</div>').join("")||'<p class="muted">بانتظار أول إشارة...</p>';
-  $("leaderboard").innerHTML=(s.teams||[]).slice().sort((a,b)=>b.score-a.score).map((t,i)=>'<div class="teamrow"><span>'+(i+1)+'. '+esc(t.name)+' · '+t.players+' لاعبين</span><strong>'+t.score+' نقطة</strong></div>').join("");
+  $("leaderboard").innerHTML=(s.teams||[]).slice().sort((a,b)=>b.score-a.score).map((t,i)=>'<div class="teamrow"><span>'+(i+1)+'. '+esc(t.name)+' · '+(Array.isArray(t.players)?t.players.length:t.players)+' لاعبين</span><strong>'+t.score+' نقطة</strong></div>').join("");
 }
 function renderAdmin(s){
   const status=({lobby:"اللوبي",running:"البطولة جارية",round:"الجولة جارية",ended:"انتهت البطولة"})[s.status]||s.status;
