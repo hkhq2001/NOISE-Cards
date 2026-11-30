@@ -151,7 +151,7 @@ io.on("connection",socket=>{
   socket.on("confirmDecision",()=>{
     const info=sockets.get(socket.id),t=game.teams.find(x=>x.id===info?.teamId);
     if(!t||t.captainId!==socket.id||game.status!=="round"||t.confirmed)return;
-    const votes=Object.values(t.votes||{});if(!votes.length)return;
+    const votes=Object.values(t.votes||{});if(votes.length<t.players.length){socket.emit("decisionConfirmed",{ok:false,error:"انتظر تصويت جميع أعضاء الفريق"});return;}
     const counts={};votes.forEach(v=>counts[v.action]=(counts[v.action]||0)+1);
     const action=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b))[0];
     t.decision=votes.find(v=>v.action===action);t.confirmed=true;
