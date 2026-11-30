@@ -124,7 +124,8 @@ function resolveRound() {
   broadcast();
 }
 function attachPlayer(socket,team,player) {
-  player.online=true;
+  if(player.socketId && player.socketId!==socket.id) { sockets.delete(player.socketId); io.to(player.socketId).emit("sessionReplaced"); }
+  player.online=true;player.socketId=socket.id;
   sockets.set(socket.id,{teamId:team.id,playerToken:player.token});
   socket.emit("joinResult",{ok:true,teamId:team.id,teamName:team.name,isCaptain:team.captainId===player.token,token:player.token});
   socket.emit("teamState",teamState(team));
@@ -179,7 +180,7 @@ io.on("connection",socket=>{
     if(!t||!p||game.status!=="round"||t.confirmed||Date.now()>game.roundEndsAt)return;
     const allowed=["explore","intercept","shield","alliance","activate"];
     if(!allowed.includes(data.action))return;
-    const target=data.target?String(data.target):null,region=Number(data.region)||null;
+    const target=["intercept","alliance"].includes(data.action)&&data.target?String(data.target):null,region=data.action==="explore"?(Number(data.region)||null):null;
     if(data.action==="explore"&&(!region||!game.regions.some(r=>r.id===region&&!r.owner))) {socket.emit("voteResult",{ok:false,error:"اختر منطقة متاحة للاستكشاف"});return;}
     if(["intercept","alliance"].includes(data.action)&&(!target||!game.teams.some(x=>x.id===target&&x.id!==t.id))) {socket.emit("voteResult",{ok:false,error:"اختر فريقاً مستهدفاً"});return;}
     t.votes[p.token]={action:data.action,target,region,playerName:p.name,at:Date.now()};
@@ -201,7 +202,7 @@ io.on("connection",socket=>{
     const info=sockets.get(socket.id);
     if(info?.teamId) {
       const t=game.teams.find(x=>x.id===info.teamId),p=t?.players.find(x=>x.token===info.playerToken);
-      if(p){p.online=false;if(t.captainId===p.token){const next=t.players.find(x=>x.online);t.captainId=next?.token||p.token;}log(p.name+" انقطع اتصاله");}
+      if(p&&p.socketId===socket.id){p.online=false;p.socketId=null;if(t.captainId===p.token){const next=t.players.find(x=>x.online);t.captainId=next?.token||p.token;}log(p.name+" انقطع اتصاله");}
     }
     sockets.delete(socket.id);broadcast();
   });
