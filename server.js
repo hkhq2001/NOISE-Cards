@@ -135,7 +135,10 @@ function checkRoundEnd() {
 function isAdmin(socket) { return socket.data.role === "admin"; }
 
 function presenceSet(key) {
-  return key === "admin" ? game.online.admin : key === "watch" ? game.online.watchers : game.online.players.get(key);
+  if (key === "admin") return game.online.admin;
+  if (key === "watch") return game.online.watchers;
+  if (!game.online.players.has(key)) game.online.players.set(key, new Set());
+  return game.online.players.get(key);
 }
 
 function leavePresence(socket) {
