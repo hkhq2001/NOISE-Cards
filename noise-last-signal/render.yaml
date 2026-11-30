@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: noise-last-signal
+    runtime: node
+    plan: free
+    region: singapore
+    branch: noise-last-signal
+    rootDir: noise-last-signal
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: ADMIN_KEY
+        generateValue: true
