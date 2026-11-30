@@ -1,12 +1,13 @@
 const express = require("express");
 const http = require("http");
 const crypto = require("crypto");
+const path = require("path");
 const { Server } = require("socket.io");
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: ["https://noise-cards.pages.dev", "https://noise-cards-pages.pages.dev", "https://noise-cards.onrender.com"], methods: ["GET", "POST"] }, connectionStateRecovery: { maxDisconnectionDuration: 7200000, skipMiddlewares: true } });
-app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname, "noise-cards-pages")));
 
 const makeCode = () => crypto.randomBytes(4).toString("hex").toUpperCase();
 let game;
@@ -24,7 +25,7 @@ function resetGame() {
     rounds: 1, round: 1, cardCount: 19, pairs: 8, bombs: 1, bonuses: 2,
     board: [], team: 0, player: 0, turnIndex: 0,
     status: "lobby", log: [], revealed: [], busy: false,
-    online: { admin: new Set(), players: [new Set(), new Set(), new Set(), new Set()], watchers: new Set() }
+    online: { admin: new Set(), players: new Map(), watchers: new Set() }
   };
 }
 
@@ -33,6 +34,8 @@ function stopTurnTimer() {
   turnTimer = null;
   if (game) game.turnEndsAt = null;
 }
+
+function allPlayers() { return game.teams.flatMap((team, teamIndex) => team.players.map((player, playerIndex) => ({ team: teamIndex, player: playerIndex, name: player.name }))); }
 
 function startTurnTimer() {
   stopTurnTimer();
@@ -69,7 +72,7 @@ function getState() {
     log: game.log.slice(-25),
     presence: {
       admin: game.online.admin.size > 0,
-      players: game.teams.flatMap((team, ti) => team.players.map((p, pi) => ({ name: p.name, team: ti, player: pi, online: game.online.players[ti * 2 + pi].size > 0 }))),
+      players: game.teams.flatMap((team, ti) => team.players.map((p, pi) => ({ name: p.name, team: ti, player: pi, online: (game.online.players.get(`${ti}:${pi}`)?.size || 0) > 0 }))),
       watchers: game.online.watchers.size
     }
   };
@@ -111,9 +114,10 @@ function createBoard() {
 }
 
 function advanceTurn() {
-  game.turnIndex = (game.turnIndex + 1) % 4;
-  game.team = Math.floor(game.turnIndex / 2);
-  game.player = game.turnIndex % 2;
+  const players = allPlayers();
+  game.turnIndex = (game.turnIndex + 1) % Math.max(1, players.length);
+  game.team = players[game.turnIndex]?.team ?? 0;
+  game.player = players[game.turnIndex]?.player ?? 0;
   game.revealed = [];
   game.busy = false;
   startTurnTimer();
@@ -131,7 +135,7 @@ function checkRoundEnd() {
 function isAdmin(socket) { return socket.data.role === "admin"; }
 
 function presenceSet(key) {
-  return key === "admin" ? game.online.admin : key === "watch" ? game.online.watchers : game.online.players[Number(key)];
+  return key === "admin" ? game.online.admin : key === "watch" ? game.online.watchers : game.online.players.get(key);
 }
 
 function leavePresence(socket) {
@@ -192,7 +196,7 @@ io.on("connection", socket => {
     if (!player) return socket.emit("playerAuth", false);
     socket.data.role = "player";
     socket.data.player = player;
-    joinPresence(socket, String(player.team * 2 + player.player));
+    joinPresence(socket, `${player.team}:${player.player}`);
     socket.emit("playerAuth", true);
     socket.emit("state", getState());
   });
@@ -204,8 +208,8 @@ io.on("connection", socket => {
   socket.on("configure", data => {
     if (!isAdmin(socket)) return;
     const teams = Array.isArray(data?.teams) ? data.teams : [];
-    if (teams.length !== 2 || teams.some(t => !Array.isArray(t.players) || t.players.length !== 2 || t.players.some(n => !String(n).trim()))) {
-      return socket.emit("configError", "أدخل اسماء اللاعبين الأربعة قبل حفظ الإعدادات");
+    if (teams.length < 2 || teams.some(t => !Array.isArray(t.players) || t.players.length < 1 || t.players.some(n => !String(n).trim()))) {
+      return socket.emit("configError", "أضف فريقين على الأقل، ولاعبًا واحدًا على الأقل لكل فريق، وأكمل أسماء اللاعبين");
     }
 
     stopTurnTimer();
@@ -234,12 +238,12 @@ io.on("connection", socket => {
     game.board = [];
     game.log = [];
     game.teams.forEach(team => team.score = 0);
-    socket.emit("auth", { ok: true, admin: game.admin, watch: game.watch });
+    socket.emit("auth", { ok: true, admin: game.admin, watch: game.watch, codes: game.codes });
     sendState();
   });
 
   socket.on("start", () => {
-    if (!isAdmin(socket) || game.teams.some(t => t.players.length !== 2)) return;
+    if (!isAdmin(socket) || game.teams.length < 2 || game.teams.some(t => !t.players.length)) return;
     game.status = "playing";
     game.round = 1;
     game.teams.forEach(team => team.score = 0);
