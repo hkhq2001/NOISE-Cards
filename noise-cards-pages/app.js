@@ -1,4 +1,4 @@
-const s = io("https://noise-cards.onrender.com", {
+const s = io({
   transports: ["websocket", "polling"],
   reconnection: true,
   reconnectionAttempts: Infinity,
@@ -102,7 +102,7 @@ s.on('auth', data => {
   $('codes').innerHTML = 'رمز المشرف: ' + escapeHtml(data.admin) +
     '<br>رمز المشاهدة: ' + escapeHtml(data.watch) + '<br>' +
     Object.entries(data.codes || {}).map(([code, player]) =>
-      'لاعب ' + (player.team + 1) + '-' + (player.player + 1) + ': ' + escapeHtml(code)
+      'لاعب الفريق ' + (player.team + 1) + ' رقم ' + (player.player + 1) + ': ' + escapeHtml(code)
     ).join('<br>');
   emit('requestState');
 });
@@ -119,17 +119,36 @@ s.on('watchAuth', ok => {
 
 s.on('configError', message => { $('msg').textContent = message; });
 
+let teamCount = 0;
+function addPlayer(teamIndex) {
+  const list = document.querySelector('[data-players="' + teamIndex + '"]');
+  const input = document.createElement('input');
+  input.placeholder = 'اسم اللاعب ' + (list.children.length + 1);
+  input.className = 'team-player';
+  list.appendChild(input);
+}
+function addTeam(name = '', players = ['','']) {
+  const index = teamCount++;
+  const field = document.createElement('fieldset');
+  field.innerHTML = '<legend>الفريق ' + (index + 1) + '</legend><input class="team-name" placeholder="اسم الفريق" value="' + escapeHtml(name) + '"><div data-players="' + index + '"></div><button type="button" data-add-player="' + index + '">إضافة لاعب</button><button type="button" data-remove-team="' + index + '">حذف الفريق</button>';
+  $('teams-editor').appendChild(field);
+  players.forEach(value => { const input=document.createElement('input'); input.className='team-player'; input.placeholder='اسم اللاعب'; input.value=value; field.querySelector('[data-players]').appendChild(input); });
+}
+$('add-team').addEventListener('click', () => addTeam());
+$('teams-editor').addEventListener('click', event => {
+  const add = event.target.closest('[data-add-player]');
+  const remove = event.target.closest('[data-remove-team]');
+  if (add) addPlayer(Number(add.dataset.addPlayer));
+  if (remove) remove.closest('fieldset').remove();
+});
+addTeam('الفريق الأول');
+addTeam('الفريق الثاني');
 function config() {
-  emit('configure', {
-    teams: [
-      { name: $('t1').value.trim() || 'الفريق الأول', players: [$('a1').value.trim(), $('a2').value.trim()] },
-      { name: $('t2').value.trim() || 'الفريق الثاني', players: [$('b1').value.trim(), $('b2').value.trim()] }
-    ],
-    rounds: $('rounds').value,
-    cards: $('cards').value,
-    bombs: $('bombs').value,
-    bonuses: $('bonuses').value
-  });
+  const teams = [...$('teams-editor').querySelectorAll('fieldset')].map(field => ({
+    name: field.querySelector('.team-name').value.trim(),
+    players: [...field.querySelectorAll('.team-player')].map(input => input.value.trim())
+  }));
+  emit('configure', { teams, rounds: $('rounds').value, cards: $('cards').value, bombs: $('bombs').value, bonuses: $('bonuses').value });
 }
 
 s.on('state', game => {
