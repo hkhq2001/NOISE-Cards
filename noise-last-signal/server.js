@@ -24,7 +24,7 @@ function safeTeam(t) {
   return {id:t.id,name:t.name,joinCode:t.joinCode,energy:t.energy,score:t.score,signals:t.signals,regions:t.regions,ability:t.ability,players:t.players.map(p=>({id:p.id,name:p.name,isCaptain:p.id===t.captainId})),captainId:t.captainId,shielded:t.shielded};
 }
 function publicState() {
-  return {status:game.status,round:game.round,roundDuration:game.roundDuration,roundEndsAt:game.roundEndsAt,teams:game.teams.map(t=>({id:t.id,name:t.name,energy:t.energy,score:t.score,signals:t.signals,regions:t.regions,players:t.players.length})),regions:game.regions,feed:game.feed.slice(-12),winner:game.winner};
+  return {status:game.status,round:game.round,roundDuration:game.roundDuration,roundEndsAt:game.roundEndsAt,teams:game.teams.map(t=>({id:t.id,name:t.name,energy:t.energy,score:t.score,signals:t.signals,regions:t.regions,players:t.players.length})),regions:game.regions.map(({id,name,owner,discovered})=>({id,name,owner,discovered})),feed:game.feed.slice(-12),winner:game.winner};
 }
 function teamState(t) {
   return {...publicState(),myTeam:safeTeam(t),votes:t.votes||{},myDecision:t.decision||null,confirmed:!!t.confirmed};
@@ -75,6 +75,7 @@ function resolveRound() {
         const r=game.regions.find(z=>z.id===Number(x.region));
         if(r && !r.owner) {
           r.owner=t.id;r.discovered=true;t.regions++;t.score+=3;
+          if(t.ability==="المستكشف") t.score+=1;
           if(r.kind==="energy") t.energy+=2;
           else if(r.kind==="signal") t.signals++;
           else if(r.kind==="intel") t.score+=2;
@@ -87,9 +88,9 @@ function resolveRound() {
         if(target && target.id!==t.id) steals.push({from:target,to:t});
         else t.energy=Math.min(12,t.energy+1);
         break;
-      case "shield": t.shielded=true;t.energy=Math.min(12,t.energy+1);log(t.name+" فعّل الحماية");break;
+      case "shield": t.shielded=true;t.energy=Math.min(12,t.energy+1);if(t.ability==="الحارس")t.score+=1;log(t.name+" فعّل الحماية");break;
       case "alliance":
-        if(target && target.id!==t.id){t.energy=Math.min(12,t.energy+1);target.energy=Math.min(12,target.energy+1);t.score+=1;target.score+=1;log("تحالف مؤقت بين "+t.name+" و"+target.name);}
+        if(target && target.id!==t.id){t.energy=Math.min(12,t.energy+1);target.energy=Math.min(12,target.energy+1);t.score+=t.ability==="المتخفي"?2:1;target.score+=1;log("تحالف مؤقت بين "+t.name+" و"+target.name);}
         else t.energy=Math.min(12,t.energy+1);
         break;
       case "activate":
@@ -120,6 +121,8 @@ io.on("connection",socket=>{
     const count=Math.max(2,Math.min(100,Number(data.count)||2));
     const names=Array.isArray(data.names)?data.names:[];
     game=freshGame();game.roundDuration=60;
+    const regionCount=Math.max(12,count*2);
+    game.regions=Array.from({length:regionCount},(_,i)=>({id:i+1,name:regionNames[i%regionNames.length]+(i>=regionNames.length?" · "+(Math.floor(i/regionNames.length)+1):""),owner:null,discovered:false,kind:["energy","intel","signal","risk"][i%4]}));
     for(let i=0;i<count;i++) game.teams.push({id:crypto.randomUUID(),name:String(names[i]||("الفريق "+String(i+1).padStart(2,"0"))).slice(0,28),joinCode:code(6),energy:5,score:0,signals:0,regions:0,players:[],captainId:null,ability:["المستكشف","الحارس","المخترق","المتخفي"][i%4],votes:{},decision:null,confirmed:false,shielded:false});
     log("تم إنشاء البطولة بعدد "+count+" فريقاً");
     socket.emit("adminState",{...publicState(),teams:game.teams.map(safeTeam)});broadcast();
@@ -132,7 +135,7 @@ io.on("connection",socket=>{
   socket.on("joinTeam",data=>{
     const name=String(data.name||"").trim().slice(0,24),joinCode=String(data.joinCode||"").trim().toUpperCase();
     const t=game.teams.find(x=>x.joinCode===joinCode);
-    if(!name||!t||game.status==="ended"){socket.emit("joinResult",{ok:false,error:"تحقق من الاسم ورمز الفريق وحالة البطولة"});return;}
+    if(!name||!t||game.status!=="lobby"){socket.emit("joinResult",{ok:false,error:"تحقق من الاسم ورمز الفريق؛ التسجيل مغلق بعد بدء البطولة"});return;}
     const player={id:socket.id,name};t.players.push(player);if(!t.captainId)t.captainId=player.id;
     sockets.set(socket.id,{teamId:t.id});socket.emit("joinResult",{ok:true,teamId:t.id,teamName:t.name,isCaptain:t.captainId===socket.id});
     log(name+" انضم إلى "+t.name);broadcast();
