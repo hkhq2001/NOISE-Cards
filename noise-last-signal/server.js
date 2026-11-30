@@ -126,6 +126,7 @@ function resolveRound() {
 function attachPlayer(socket,team,player) {
   if(player.socketId && player.socketId!==socket.id) { sockets.delete(player.socketId); io.to(player.socketId).emit("sessionReplaced"); }
   player.online=true;player.socketId=socket.id;
+  if(!team.players.some(p=>p.token===team.captainId&&p.online))team.captainId=player.token;
   sockets.set(socket.id,{teamId:team.id,playerToken:player.token});
   socket.emit("joinResult",{ok:true,teamId:team.id,teamName:team.name,isCaptain:team.captainId===player.token,token:player.token});
   socket.emit("teamState",teamState(team));
@@ -162,7 +163,7 @@ io.on("connection",socket=>{
     broadcast();
   });
   socket.on("adminStart",()=>{if(!adminOk(socket)||game.teams.length<2||game.status!=="lobby")return;game.status="running";log("انطلقت بطولة آخر إشارة");startRound();});
-  socket.on("adminNextRound",()=>{if(!adminOk(socket)||game.status!=="running")return;startRound();});
+  socket.on("adminNextRound",()=>{if(!adminOk(socket))return;if(game.status==="round")resolveRound();if(game.status==="running")startRound();});
   socket.on("adminResolve",()=>{if(adminOk(socket)&&game.status==="round")resolveRound();});
   socket.on("adminEnd",()=>{if(!adminOk(socket))return;stopTimer();game.status="ended";game.roundEndsAt=null;game.winner=[...game.teams].sort((a,b)=>b.score-a.score)[0]?.name||null;log("انتهت البطولة — الفائز: "+(game.winner||"لا يوجد"));broadcast();});
   socket.on("adminAdjust",data=>{if(!adminOk(socket))return;const t=game.teams.find(x=>x.id===data.teamId);if(!t)return;t.score=Math.max(0,t.score+(Number(data.points)||0));log("تعديل نقاط "+t.name);broadcast();});
