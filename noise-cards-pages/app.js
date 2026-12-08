@@ -127,7 +127,7 @@ function addPlayer(teamIndex) {
   input.className = 'team-player';
   list.appendChild(input);
 }
-function addTeam(name = '', players = ['','']) {
+function addTeam(name = '', players = ['']) {
   const index = teamCount++;
   const field = document.createElement('fieldset');
   field.innerHTML = '<legend>الفريق ' + (index + 1) + '</legend><input class="team-name" placeholder="اسم الفريق" value="' + escapeHtml(name) + '"><div data-players="' + index + '"></div><button type="button" data-add-player="' + index + '">إضافة لاعب</button><button type="button" data-remove-team="' + index + '">حذف الفريق</button>';
