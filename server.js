@@ -6,7 +6,7 @@ const { Server } = require("socket.io");
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: ["https://noise-cards.pages.dev", "https://noise-cards-pages.pages.dev", "https://noise-cards.onrender.com"], methods: ["GET", "POST"] }, connectionStateRecovery: { maxDisconnectionDuration: 7200000, skipMiddlewares: true } });
+const io = new Server(server, { cors: { origin: ["https://noise-cards.pages.dev", "https://noise-cards-pages.pages.dev", "https://noise-cards-expanded.pages.dev", "https://31d56f7c.noise-cards-pages.pages.dev", "https://noise-cards.onrender.com", "https://noise-cards-expanded.onrender.com"], methods: ["GET", "POST"] }, connectionStateRecovery: { maxDisconnectionDuration: 7200000, skipMiddlewares: true } });
 app.use(express.static(path.join(__dirname, "noise-cards-pages")));
 
 const makeCode = () => crypto.randomBytes(4).toString("hex").toUpperCase();
