@@ -1,4 +1,4 @@
-const s = io({
+const s = io(window.NOISE_SERVER_URL || window.location.origin, {
   transports: ["websocket", "polling"],
   reconnection: true,
   reconnectionAttempts: Infinity,
