@@ -135,6 +135,17 @@ function addTeam(name = '', players = ['']) {
   players.forEach(value => { const input=document.createElement('input'); input.className='team-player'; input.placeholder='اسم اللاعب'; input.value=value; field.querySelector('[data-players]').appendChild(input); });
 }
 $('add-team').addEventListener('click', () => addTeam());
+function changeBombCount(delta) {
+  const input = $('bombs');
+  const current = Number.parseInt(input.value, 10);
+  input.value = Math.max(0, Math.min(20, (Number.isFinite(current) ? current : 0) + delta));
+}
+$('bombs-minus').addEventListener('click', () => changeBombCount(-1));
+$('bombs-plus').addEventListener('click', () => changeBombCount(1));
+$('bombs').addEventListener('change', () => {
+  const value = Number.parseInt($('bombs').value, 10);
+  $('bombs').value = Math.max(0, Math.min(20, Number.isFinite(value) ? value : 0));
+});
 $('teams-editor').addEventListener('click', event => {
   const add = event.target.closest('[data-add-player]');
   const remove = event.target.closest('[data-remove-team]');
