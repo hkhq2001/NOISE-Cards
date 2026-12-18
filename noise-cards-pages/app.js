@@ -23,6 +23,7 @@ function emit(event, data) {
 
 function login(nextRole) {
   $('playerName').style.display = nextRole === 'player' ? 'block' : 'none';
+  $('code').style.display = nextRole === 'player' ? 'none' : 'block';
   const playerName = $('playerName').value.trim();
   if (nextRole === 'player') {
     if (!playerName) { $('msg').textContent = 'اكتب اسمك أولاً'; return; }
