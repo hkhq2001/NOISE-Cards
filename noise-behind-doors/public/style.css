@@ -80,3 +80,35 @@ footer{justify-content:center;color:#70545b;font-size:10px;letter-spacing:4px}fo
 /* Full restart is intentionally distinct from a normal round reset. */
 #restartGame{background:linear-gradient(135deg,#6f171d,#29090d);border:1px solid rgba(255,90,100,.55);color:#fff;box-shadow:0 0 22px rgba(160,20,30,.18)}
 #restartGame:hover{filter:brightness(1.2)}
+
+
+/* Cinematic 3D threshold, deeper fog and royal-game arena */
+.atmosphere:before,.atmosphere:after{content:"";position:absolute;pointer-events:none;left:-35%;width:170%;height:34vh;min-height:190px;border-radius:50%;filter:blur(48px);background:linear-gradient(90deg,transparent,#b5a4a51c 28%,#d3c1c21a 52%,transparent 78%);animation:deepFog 31s ease-in-out infinite alternate}
+.atmosphere:before{bottom:4%;transform:rotate(-7deg)}
+.atmosphere:after{bottom:29%;opacity:.55;animation-duration:43s;animation-direction:alternate-reverse}
+.gate{perspective:1400px;transform-style:preserve-3d}
+.gate-portal{position:absolute;z-index:-1;width:min(54%,340px);height:410px;left:50%;top:50%;transform:translate(-50%,-43%) perspective(900px) rotateY(-7deg);transform-style:preserve-3d;pointer-events:none;opacity:.76;filter:drop-shadow(0 0 32px #a20e2b55)}
+.gate-portal:before{content:"";position:absolute;inset:0 12%;border:8px ridge #76505a;background:linear-gradient(90deg,#050405,#241018 18%,#0c080b 50%,#241018 82%,#050405);box-shadow:inset 0 0 0 7px #120b0e,inset 0 0 45px #d0183a22,0 24px 45px #000d;transform:rotateY(-13deg);transform-origin:right;animation:portalSway 8s ease-in-out infinite}
+.gate-portal i{position:absolute;inset:8% 23%;background:radial-gradient(ellipse at 50% 70%,#a50d2b55,transparent 62%),linear-gradient(180deg,#080608,#260a14 55%,#080608);transform:translateZ(-24px);filter:blur(2px);box-shadow:inset 0 0 55px #d21b3b35}
+.gate-portal b{position:absolute;right:20%;top:48%;width:9px;height:9px;border-radius:50%;background:#e2b77c;box-shadow:0 0 15px 5px #d69b5b77}
+.gate-portal span{position:absolute;inset:15% 29%;background:linear-gradient(90deg,transparent,#b7193820,transparent);filter:blur(13px);animation:portalLight 5s ease-in-out infinite}
+.gate .eyebrow,.gate h1,.gate>p,.gate .entry,.gate>.link,.gate .msg{position:relative;z-index:1}
+.gate h1{transform:translateZ(38px);text-shadow:0 8px 0 #000a,0 0 38px #bd153c88}
+#game{position:relative;isolation:isolate}
+#game:before{content:"";position:absolute;inset:-20px;border:1px solid #a32b4433;pointer-events:none;box-shadow:0 0 90px #9e10241b,inset 0 0 70px #8e10251b}
+#playerView,#adminView{overflow:hidden}
+#playerView:before{content:"NOISE  /  THE THRESHOLD";position:absolute;left:25px;top:18px;color:#a85c6b55;font-size:9px;letter-spacing:4px}
+.door{transform-style:preserve-3d;backface-visibility:hidden}
+.door:before{transform:translateZ(5px);transition:box-shadow .5s}
+.door:not(:disabled):hover:before{box-shadow:inset 0 0 25px #bd1d3c55,0 0 28px #d52c4b55}
+.door.chosen{transform-origin:right center;box-shadow:0 0 50px #c51c3d77,inset 0 0 45px #b20e2d66}
+.door.sealed{border-color:#a77b54;filter:saturate(.45);box-shadow:inset 0 0 0 5px #10090b,inset 0 0 0 7px #98734c,inset 0 0 38px #000,0 0 25px #c18b4a22}
+.door.sealed:after{background:#c6a06b;box-shadow:0 0 12px #d9a65a}
+#playerStatus{padding:13px 16px;border:1px solid #71334366;background:linear-gradient(90deg,#180b10aa,#32111b77,#180b10aa);box-shadow:inset 0 0 25px #a0142a12}
+.bar{border:1px solid #54232f66;background:linear-gradient(90deg,#120b0fdd,#281018dd,#120b0fdd);padding:14px 20px;margin-bottom:14px;box-shadow:0 8px 30px #0008}
+#timer{font-variant-numeric:tabular-nums;font-size:21px;color:#ffd6dd;text-shadow:0 0 18px #d31e43}
+@keyframes deepFog{0%{transform:translate3d(-10%,12px,0) rotate(-4deg) scale(.9)}100%{transform:translate3d(25%,-30px,0) rotate(5deg) scale(1.18)}}
+@keyframes portalSway{0%,100%{transform:rotateY(-13deg) translateY(0)}50%{transform:rotateY(-19deg) translateY(-5px)}}
+@keyframes portalLight{0%,100%{opacity:.15;transform:translateX(-22%)}50%{opacity:.9;transform:translateX(22%)}}
+@media(max-width:700px){.gate-portal{width:70%;height:350px;top:43%;opacity:.55}.gate-portal:before{border-width:6px}.doors{perspective:900px}.door{height:166px}.bar{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){.gate-portal:before,.gate-portal span,.atmosphere:before,.atmosphere:after{animation:none!important}}
