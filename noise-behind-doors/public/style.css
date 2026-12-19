@@ -210,3 +210,68 @@ body.behind-doors{background:#080706;color:#f2e8da}
 @media(max-width:850px){.gate-screen{grid-template-columns:1fr;gap:26px}.palace-scene{grid-row:1;height:490px;max-width:760px;width:100%;margin:auto}.gate-copy{grid-row:2;max-width:700px}.gate-copy h1.arabic-title{font-size:88px}}
 @media(max-width:560px){.topbar{height:70px}.brand-word small{font-size:7px}.header-tools{gap:9px}.signal{font-size:9px}.sound-toggle{padding:7px 9px;font-size:10px}.palace-scene{height:390px;min-height:360px}.grand-door{left:29%;right:29%;top:24%;bottom:17%}.arch-outer{left:2%;right:2%}.arch-inner{left:12%;right:12%}.chandelier{transform:translateX(-50%) scale(.75);transform-origin:top}.gate-copy h1.arabic-title{font-size:76px}.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{min-height:180px}.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-intro{align-items:start;flex-direction:column}.admin-stats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.shadow-figure,.fog,.floor-mist,.palace-haze,.palace-redlight,.chandelier i,.candle:before{animation:none!important}}
+
+
+/* NOISE | خلف الأبواب — moonlit abandoned asylum atmosphere */
+body.behind-doors{background:#05090e;color:#e7edf0}
+.world{background:radial-gradient(ellipse at 48% 18%,#52677955 0%,#1a2a35 28%,#0a1118 58%,#030609 100%)}
+.world:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 12%,#c8e4f222,transparent 30%),linear-gradient(180deg,#08121a22,#02050899 92%)}
+.palace-depth{opacity:.78;background:linear-gradient(90deg,#020508 0 5%,transparent 15% 85%,#020508 95%),linear-gradient(180deg,#071018 0 8%,transparent 32%,#030609 100%)}
+.palace-depth:before{border-color:#9eb6c02a;box-shadow:inset 0 0 110px #000,0 0 45px #91b2c015}
+.palace-depth i{border-color:#9db6c025;background:linear-gradient(90deg,#020609bb,#a8c1ce0b,#020609bb)}
+.palace-depth b{border-color:#a8c0cc44;box-shadow:0 0 0 12px #071018,0 0 0 13px #9eb6c02a,inset 0 0 60px #000}
+.light-beam{left:18%;top:-15%;width:42vw;background:linear-gradient(180deg,#c5e3f43b,#8daebc17,transparent 78%);filter:blur(42px);transform:rotate(-12deg);animation:moonShaft 13s ease-in-out infinite alternate}
+.fog{height:30vh;background:radial-gradient(ellipse,#d7e3e92c 0%,#aabac51a 38%,transparent 73%);filter:blur(34px);mix-blend-mode:screen}
+.fog-one{bottom:2%;animation:fogRollA 25s ease-in-out infinite alternate}
+.fog-two{bottom:19%;height:24vh;opacity:.65;animation:fogRollB 34s ease-in-out infinite alternate-reverse}
+.fog-three{top:33%;height:21vh;opacity:.38;animation:fogRollA 42s ease-in-out infinite alternate-reverse}
+.floor-mist{bottom:-4%;height:31%;background:radial-gradient(ellipse,#d5e1e52e 0%,#a9bdc41b 42%,transparent 72%);filter:blur(25px);animation:fogRollB 19s ease-in-out infinite alternate}
+.shadow-figure{z-index:3;bottom:8%;width:clamp(70px,10vw,150px);height:58vh;opacity:0;filter:blur(2.2px);background:linear-gradient(90deg,transparent 0 18%,#020406 30% 70%,transparent 82%);clip-path:polygon(39% 0,61% 0,66% 5%,69% 12%,78% 18%,72% 26%,83% 34%,73% 40%,78% 100%,20% 100%,27% 40%,17% 34%,28% 26%,22% 18%,31% 12%,34% 5%);animation:figureCross 27s ease-in-out infinite}
+.shadow-figure:before{content:"";position:absolute;left:25%;top:0;width:50%;height:16%;border-radius:48% 48% 42% 42%;background:#010305;box-shadow:0 0 20px 8px #02060988}
+.shadow-figure:after{content:"";position:absolute;left:35%;top:17%;width:30%;height:70%;background:linear-gradient(90deg,#000, #070b0e,#000);filter:blur(7px)}
+.shadow-left{left:-14%;animation-delay:2s}
+.shadow-right{right:-14%;animation-delay:13s;transform:scaleX(-1)}
+.palace-scene{background:radial-gradient(ellipse at 50% 18%,#8299a733,transparent 35%),linear-gradient(180deg,#111e27 0%,#17232b 40%,#080d12 100%);border-color:#8ca4b344;box-shadow:0 30px 110px #000e,inset 0 0 120px #020609}
+.palace-scene:before{background:linear-gradient(90deg,#020609c9,transparent 25%,transparent 75%,#020609c9),repeating-linear-gradient(90deg,transparent 0 24%,#d3e2e50c 24.2% 24.5%,transparent 24.7% 49%)}
+.palace-scene:after{background:linear-gradient(0deg,#03070b 0%,transparent 36%,transparent 70%,#02070bb8 100%),radial-gradient(ellipse at 50% 40%,transparent 18%,#000b 100%)}
+.palace-ceiling{background:linear-gradient(180deg,#05090d,#1b2a33 75%,transparent);border-color:#a9c1ca55}
+.arch{border-color:#344650;box-shadow:inset 0 0 0 2px #b6cbd233,0 0 0 1px #000}
+.arch-inner{border-color:#536873}
+.staircase{background:repeating-linear-gradient(0deg,#090f14 0 10px,#657680 11px 13px,#101920 14px 23px);filter:drop-shadow(0 -10px 22px #000)}
+.balcony{border-color:#718994;background:repeating-linear-gradient(90deg,#111d24 0 4%,#9db5c02b 4.2% 4.6%,#0a1117 4.8% 9%)}
+.grand-door{background:linear-gradient(90deg,#070d12,#26353d 14%,#101b22 49%,#273740 52%,#080d12);border-color:#1b2a32;box-shadow:0 0 0 2px #9bb2bd66,0 0 0 12px #081017,0 0 0 13px #a6bbc52b,0 25px 70px #000,inset 0 0 50px #000}
+.grand-door:before,.grand-door:after{border-color:#a8bec755}
+.grand-door b,.grand-door span{background:#b8c8ce;box-shadow:0 0 14px 5px #b5d1df77}
+.chandelier{border-color:#91a8b3;filter:drop-shadow(0 0 15px #b9d1dc55)}
+.chandelier:before{border-color:#91a8b3}.chandelier:after{border-color:#91a8b3;box-shadow:0 0 20px #b9d1dc33}
+.chandelier i,.candle:before{background:#d7e4e8;box-shadow:0 0 18px 8px #b8d1df55}
+.candle{background:linear-gradient(90deg,#33434a,#bdcbd0,#33434a);box-shadow:0 0 35px #b7d2df22}
+.palace-haze{background:radial-gradient(ellipse,#d7e2e83b,transparent 68%);filter:blur(28px);animation:fogRollA 16s ease-in-out infinite alternate}
+.palace-redlight{background:radial-gradient(ellipse at 50% 50%,transparent 35%,#07101a66 100%);animation:none}
+.scene-caption{color:#b6c8d0}
+.entry-card{background:linear-gradient(145deg,#18232af5,#070c11f7);border-color:#78909c88}
+.entry-card:before{background:#a7c2cc;box-shadow:0 0 20px #a7c2cc}
+.entry-card input{background:#070c10;border-color:#50636c}
+.eyebrow{color:#b5c8d0}
+.gate-copy h1 em{color:#b7cbd4;text-shadow:0 0 35px #a6c5d555}
+.primary-action{background:linear-gradient(110deg,#263d49,#526c78 55%,#263b46);color:#f2f7f8;box-shadow:0 10px 30px #07141caa,inset 0 1px #fff4}
+.admin-entry{color:#a9bec7}
+.game-heading h1 em{color:#b7cbd4}
+.workspace{background:linear-gradient(145deg,#15212af5,#070c11f7);border-color:#78909c55}
+.workspace:before{background:#9eb8c4;box-shadow:0 0 20px #9eb8c4}
+.round-clock{border-color:#607985;background:#0c171e}.round-clock strong{color:#d1e0e5}
+.doors .door{border-color:#667f8a;background:linear-gradient(90deg,#070d12,#26353d 15%,#101b22 50%,#080d12);box-shadow:inset 0 0 0 5px #080e12,inset 0 0 0 7px #9eb7c044,0 15px 30px #000c}
+.door:before{border-color:#9eb7c077}.door strong{color:#e1edf0}.door small{color:#b3c5cc}
+.door:not(:disabled):hover{border-color:#d0e1e7;box-shadow:inset 0 0 0 5px #080e12,0 0 32px #9fc1d044,0 20px 35px #000}
+.door.chosen{border-color:#b9d4df;box-shadow:inset 0 0 0 5px #080e12,inset 0 0 45px #7ca6ba33,0 0 30px #a6cadb55}
+.doorGroup{background:linear-gradient(145deg,#17252d,#080d12);border-color:#69828c99}
+.doorGroup h3{color:#c4d7de}.settings input{background:#070c10;border-color:#617b85}
+.modal-panel{background:linear-gradient(145deg,#18262e,#070c11);border-color:#829ca7}
+.eliminationCard{background:linear-gradient(150deg,#18242b,#070b0f);border-color:#839ca6}
+@keyframes moonShaft{0%{opacity:.18;transform:translateX(-8%) rotate(-15deg)}100%{opacity:.62;transform:translateX(10%) rotate(-8deg)}}
+@keyframes fogRollA{0%{transform:translate3d(-13%,0,0) scale(1.04);opacity:.22}50%{opacity:.62}100%{transform:translate3d(17%,-22px,0) scale(1.2);opacity:.4}}
+@keyframes fogRollB{0%{transform:translate3d(12%,8px,0) scaleX(1.1)}100%{transform:translate3d(-16%,-14px,0) scaleX(.88)}}
+@keyframes figureCross{0%,10%{opacity:0;transform:translateX(0) scale(.82)}19%{opacity:.34}35%{opacity:.48}53%{opacity:.14;transform:translateX(62vw) scale(1.05)}64%,100%{opacity:0;transform:translateX(78vw) scale(1.12)}}
+@media(max-width:850px){.gate-screen{grid-template-columns:1fr}.palace-scene{height:490px}}
+@media(max-width:560px){.palace-scene{height:390px;min-height:350px}.grand-door{left:31%;right:31%}.shadow-figure{height:48vh;width:19vw}}
+@media(prefers-reduced-motion:reduce){.shadow-figure,.fog,.floor-mist,.palace-haze,.light-beam{animation:none!important}}
