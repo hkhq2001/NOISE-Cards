@@ -250,3 +250,30 @@ body:after{
 @media(prefers-reduced-motion:reduce){
  body,.body:after,.mist,.moon-glow,#game:after,.doors:before,.doors:after,.door,.door:before,.bar:after,#adminStats .doorGroup{animation:none!important}
 }
+
+
+/* High-visibility haunted scene: bring the portal and moving atmosphere above panel paint */
+html,body{background-color:#050306!important}
+body{background-image:radial-gradient(ellipse at 50% 35%,#56101f 0%,#210912 42%,#050306 88%)!important;background-size:180% 180%!important;animation:mansionBreath 13s ease-in-out infinite alternate!important}
+body:after{z-index:1!important;opacity:.9!important;background:radial-gradient(ellipse at 12% 65%,#d4c6cc30 0,transparent 34%),radial-gradient(ellipse at 88% 55%,#b40d3038 0,transparent 40%),linear-gradient(180deg,#02010355,transparent 28%,#02010399)!important;animation:shadowPass 12s ease-in-out infinite alternate!important}
+.atmosphere{z-index:1!important;opacity:1!important}
+.mist{opacity:.82!important;filter:blur(38px)!important;background:linear-gradient(90deg,transparent,#e0d5d933 28%,#e0d5d944 52%,transparent)!important}
+.mist-a{animation:mistCrawl 18s ease-in-out infinite alternate!important}
+.mist-b{animation:mistCrawl 24s ease-in-out infinite alternate-reverse!important}
+.mist-c{animation:mistCrawl 29s ease-in-out infinite alternate!important}
+.moon-glow{background:#c21a3b44!important;filter:blur(65px)!important}
+header,main,footer{position:relative;z-index:2!important}
+.gate{background:linear-gradient(145deg,#160b11e8,#080609f0 58%,#200912e8),radial-gradient(ellipse at 50% 45%,#b70d3422,transparent 70%)!important;border-color:#b44a60aa!important;box-shadow:0 30px 110px #000e,inset 0 0 100px #bd153c2c,0 0 55px #b20e2d22!important}
+.gate-portal{z-index:0!important;opacity:.48!important;filter:drop-shadow(0 0 42px #e20c3e99)!important}
+.gate-portal:before{border:10px ridge #a77b83!important;background:linear-gradient(90deg,#030204,#42101e 18%,#13080e 50%,#42101e 82%,#030204)!important;box-shadow:inset 0 0 0 7px #120b0e,inset 0 0 65px #ed174a55,0 24px 55px #000f,0 0 38px #d4143f55!important;animation:portalSway 5s ease-in-out infinite!important}
+.gate-portal i{background:radial-gradient(ellipse at 50% 70%,#ed174a88,transparent 62%),linear-gradient(180deg,#080608,#3b091a 55%,#080608)!important;box-shadow:inset 0 0 75px #ff174a66!important}
+.gate-portal span{background:linear-gradient(90deg,transparent,#ff315b66,transparent)!important;filter:blur(9px)!important}
+.gate .eyebrow,.gate h1,.gate>p,.gate .entry,.gate>.link,.gate .msg{z-index:1!important}
+#game:after{z-index:0!important;inset:-8px!important;background:radial-gradient(ellipse at 50% 35%,#a10d2b2b,transparent 70%),repeating-linear-gradient(90deg,transparent 0 15%,#e9cbd20a 15.2% 15.5%,transparent 16% 30%)!important;animation:hallwayShift 13s ease-in-out infinite alternate!important}
+#playerView,#adminView{background:linear-gradient(145deg,#1b0c13ed,#070609f5 58%,#260b15ed),radial-gradient(ellipse at 50% 0%,#d20d3a30,transparent 75%)!important;box-shadow:0 30px 110px #000e,inset 0 0 95px #c20c3526,0 0 35px #a10d2b22!important}
+.doors:before,.doors:after{height:58%!important;filter:blur(19px)!important;background:linear-gradient(90deg,transparent,#ded2d744 30%,#e8dce055 50%,#b20e2d44 68%,transparent)!important;animation:floorFog 11s ease-in-out infinite alternate!important}
+.door{background-image:linear-gradient(90deg,#020203 0%,#3b1721 10%,#75404b 20%,#281019 34%,#10080d 48%,#54202e 72%,#1b0c12 91%,#020203 100%),repeating-linear-gradient(4deg,transparent 0 11px,#f0d5d51c 12px,#00000035 16px,transparent 21px)!important;background-size:260% 100%,100% 100%!important;box-shadow:inset 0 0 0 5px #10090b,inset 0 0 0 7px #a16c78,inset 0 0 55px #000,0 18px 32px #000e,0 0 28px #bd173c44!important;animation:doorSurface 9s ease-in-out infinite,doorBreath 4s ease-in-out infinite!important}
+.door:before{border-color:#d09aa566!important;background:linear-gradient(180deg,#05040655,#b0173a44 48%,#030304bb),repeating-linear-gradient(90deg,transparent 0 22%,#f5d8dd18 23%,transparent 24% 48%)!important;animation:doorPanelShadow 4s ease-in-out infinite alternate!important}
+.door:not(:disabled){animation:doorSurface 9s ease-in-out infinite,doorBreath 4s ease-in-out infinite!important}
+@keyframes hauntedFlicker{0%,100%{opacity:.45}48%{opacity:.85}52%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){body,body:after,.mist,.moon-glow,.gate-portal:before,.doors:before,.doors:after,.door,.door:before{animation:hauntedFlicker 8s ease-in-out infinite!important}}
