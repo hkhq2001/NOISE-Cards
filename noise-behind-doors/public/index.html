@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090708"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
-<title>NOISE | القصر المهجور</title>
+<title>NOISE | خلف الأبواب</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261219-haunted-palace-02">
+<link rel="stylesheet" href="/style.css?v=20261219-behind-doors-battle-03">
 </head>
-<body class="haunted-palace">
+<body class="haunted-palace behind-doors">
 <div class="world" aria-hidden="true">
  <div class="palace-depth"><i></i><i></i><i></i><b></b></div>
  <div class="shadow-figure shadow-left"></div><div class="shadow-figure shadow-right"></div>
  <div class="light-beam"></div><div class="fog fog-one"></div><div class="fog fog-two"></div><div class="fog fog-three"></div>
  <div class="floor-mist"></div><div class="embers"></div><div class="vignette"></div>
 </div><div class="grain" aria-hidden="true"></div>
-<header class="topbar"><a class="brand" href="#" aria-label="NOISE"><span class="brand-mark">N</span><span class="brand-word">NOISE<small>THE HAUNTED PALACE</small></span></a>
-<div class="header-tools"><span class="signal"><i></i> القصر مستيقظ</span><button id="soundToggle" class="sound-toggle" type="button" aria-pressed="true">إيقاف الصوت</button></div></header>
+<header class="topbar"><a class="brand" href="#" aria-label="NOISE"><span class="brand-mark">N</span><span class="brand-word">NOISE<small>BEHIND THE DOORS</small></span></a>
+<div class="header-tools"><span class="signal"><i></i> الأبواب تراقبك</span><button id="soundToggle" class="sound-toggle" type="button" aria-pressed="true">إيقاف الصوت</button></div></header>
 <main>
 <section id="gate" class="gate-screen">
- <div class="gate-copy"><div class="eyebrow"><span></span> لا أحد يتذكر من سكن هنا <span></span></div>
- <h1 class="arabic-title">القصر<br><em>المهجور</em></h1>
- <p class="tagline">اختر بابك... ولا تلتفت إذا سمعت أحداً يناديك.</p>
- <div class="entry-card"><label for="playerName">اسمك في سجل القصر</label><input id="playerName" placeholder="اكتب الاسم المسجل لدى المشرف" maxlength="28" autocomplete="off">
- <button id="join" class="primary-action">ادخل القصر <span>←</span></button><div id="gateMsg" class="msg" aria-live="polite"></div></div>
- <button class="admin-entry" id="showAdmin"><span>⌑</span> غرفة حارس القصر</button></div>
+ <div class="gate-copy"><div class="eyebrow"><span></span> كل باب يخفي مصيراً... ولا عودة للخلف <span></span></div>
+ <h1 class="arabic-title">خلف<br><em>الأبواب</em></h1>
+ <p class="tagline">اختر بابك بحذر. في هذا القصر، النجاة ليست مضمونة.</p>
+ <div class="entry-card"><label for="playerName">اسم اللاعب</label><input id="playerName" placeholder="اكتب الاسم المسجل لدى المشرف" maxlength="28" autocomplete="off">
+ <button id="join" class="primary-action">دخول اللعبة <span>←</span></button><div id="gateMsg" class="msg" aria-live="polite"></div></div>
+ <button class="admin-entry" id="showAdmin"><span>⌑</span> غرفة المشرف</button></div>
  <div class="palace-scene" aria-hidden="true">
   <div class="palace-ceiling"></div><div class="arch arch-outer"></div><div class="arch arch-inner"></div>
   <div class="staircase"></div><div class="balcony"></div><div class="grand-door"><i></i><i></i><b></b><span></span></div>
@@ -34,16 +34,16 @@
  </div>
 </section>
 <section id="game" class="game-screen hidden">
- <div class="game-heading"><div><div class="eyebrow">NOISE / القصر المهجور</div><h1>اختر <em>باب نجاتك</em></h1></div><div class="round-clock"><span id="phase">ردهة القصر</span><strong id="timer">--:--</strong></div></div>
- <section id="playerView" class="workspace hidden"><div class="workspace-intro"><div><span class="eyebrow">ضيف القصر</span><h2 id="welcome"></h2></div><p>تجوّل بين الأبواب قبل أن تُغلق. لا تثق بالظلال... ولا بالصمت.</p></div>
+ <div class="game-heading"><div><div class="eyebrow">NOISE / خلف الأبواب</div><h1>اختر <em>باب نجاتك</em></h1></div><div class="round-clock"><span id="phase">ردهة القصر</span><strong id="timer">--:--</strong></div></div>
+ <section id="playerView" class="workspace hidden"><div class="workspace-intro"><div><span class="eyebrow">اللاعب</span><h2 id="welcome"></h2></div><p>تحرّك بسرعة. الباب الذي يغلق قد يكون فرصتك الأخيرة.</p></div>
  <div class="haunted-gallery" aria-hidden="true"><span></span><span></span><span></span></div><div id="playerDoors" class="doors"></div><div id="playerStatus" class="status-strip msg" aria-live="polite"></div></section>
- <section id="adminView" class="workspace hidden"><div class="workspace-intro"><div><span class="eyebrow">حارس القصر / مراقبة مباشرة</span><h2>قاعة المراقبة</h2></div><p>راقب الضيوف وتوزيعهم خلف الأبواب، وتحكم في قواعد الجولة.</p></div>
+ <section id="adminView" class="workspace hidden"><div class="workspace-intro"><div><span class="eyebrow">NOISE / لوحة تحكم المشرف</span><h2>مركز القيادة</h2></div><p>راقب اللاعبين والأبواب لحظة بلحظة وتحكم في إعدادات المواجهة.</p></div>
  <div class="settings"><label>عدد الأبواب<input id="doorCount" type="number" min="1" max="30" value="13"></label><label>السعة لكل باب<input id="capacity" type="number" min="1" max="20" value="3"></label><label>مدة الجولة · ثانية<input id="timeLimit" type="number" min="10" max="3600" value="90"></label><button id="saveSettings" class="secondary-action">حفظ الإعدادات</button></div>
  <div class="entry admin-add"><input id="newPlayer" placeholder="اسم ضيف جديد"><button id="addPlayer" class="primary-action">+ تسجيل ضيف</button></div>
- <div class="actions"><button id="start" class="primary-action">ابدأ الجولة</button><button class="secondary-action" id="reset">إعادة الجولة</button><button class="danger" id="restartGame">إعادة القصر · طرد الجميع</button></div><div id="adminStats" class="admin-stats"></div></section>
+ <div class="actions"><button id="start" class="primary-action">ابدأ الجولة</button><button class="secondary-action" id="reset">إعادة الجولة</button><button class="danger" id="restartGame">إعادة اللعبة · طرد الجميع</button></div><div id="adminStats" class="admin-stats"></div></section>
 </section>
-<div id="elimination" class="elimination hidden"><div class="eliminationCard"><div class="warningMark">!</div><span class="eyebrow">لم يعد لك مكان هنا</span><h2 id="eliminationTitle">تم إقصاؤك</h2><p id="eliminationText">القصر لا يمنح فرصة ثانية.</p><span class="elimination-brand">NOISE · القصر المهجور</span></div></div>
-<div id="adminModal" class="modal hidden"><div class="modal-backdrop"></div><div class="panel modal-panel"><button class="modal-close" id="closeModal" aria-label="إغلاق">×</button><span class="eyebrow">دخول محظور</span><h2>حارس القصر</h2><p>أدخل رمز الحارس للسيطرة على الأبواب.</p><input id="adminCode" type="password" placeholder="رمز المشرف" autocomplete="current-password"><button id="adminLogin" class="primary-action">فتح غرفة المراقبة</button><div id="adminMsg" class="msg"></div></div></div>
-</main><footer><span>AN EXPERIENCE BY <b>NOISE</b></span><span>القصر لا ينسى زواره</span></footer>
-<script src="/socket.io/socket.io.js"></script><script src="/app.js?v=20261219-haunted-palace-02"></script>
+<div id="elimination" class="elimination hidden"><div class="eliminationCard"><div class="warningMark">!</div><span class="eyebrow">لم يعد لك مكان هنا</span><h2 id="eliminationTitle">تم إقصاؤك</h2><p id="eliminationText">خلف الأبواب... لا توجد فرصة ثانية.</p><span class="elimination-brand">NOISE · خلف الأبواب</span></div></div>
+<div id="adminModal" class="modal hidden"><div class="modal-backdrop"></div><div class="panel modal-panel"><button class="modal-close" id="closeModal" aria-label="إغلاق">×</button><span class="eyebrow">دخول محظور</span><h2>المشرف</h2><p>أدخل رمز الحارس للسيطرة على الأبواب.</p><input id="adminCode" type="password" placeholder="رمز المشرف" autocomplete="current-password"><button id="adminLogin" class="primary-action">فتح غرفة المراقبة</button><div id="adminMsg" class="msg"></div></div></div>
+</main><footer><span>AN EXPERIENCE BY <b>NOISE</b></span><span>كل باب له حكاية</span></footer>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js?v=20261219-behind-doors-battle-03"></script>
 </body></html>
