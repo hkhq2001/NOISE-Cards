@@ -277,3 +277,122 @@ header,main,footer{position:relative;z-index:2!important}
 .door:not(:disabled){animation:doorSurface 9s ease-in-out infinite,doorBreath 4s ease-in-out infinite!important}
 @keyframes hauntedFlicker{0%,100%{opacity:.45}48%{opacity:.85}52%{opacity:.65}}
 @media(prefers-reduced-motion:reduce){body,body:after,.mist,.moon-glow,.gate-portal:before,.doors:before,.doors:after,.door,.door:before{animation:hauntedFlicker 8s ease-in-out infinite!important}}
+
+
+/* LIVE HORROR LIGHTING + THICK MOVING SMOKE */
+body{position:relative;isolation:isolate}
+body:before{
+ z-index:1!important;opacity:.9;
+ background:
+  radial-gradient(ellipse at 8% 18%,#a9002828 0,transparent 27%),
+  radial-gradient(ellipse at 92% 34%,#ed123b20 0,transparent 25%),
+  linear-gradient(90deg,#05030688,transparent 18%,transparent 82%,#05030688);
+ animation:redWallPulse 7.5s steps(1,end) infinite!important;
+}
+.atmosphere{z-index:1!important;overflow:hidden}
+.atmosphere:before,.atmosphere:after{
+ content:"";position:absolute;pointer-events:none;left:-45%;width:190%;height:42%;
+ border-radius:50%;filter:blur(34px);mix-blend-mode:screen;
+ background:
+  radial-gradient(ellipse at 20% 50%,#e3d9dd55 0,transparent 32%),
+  radial-gradient(ellipse at 55% 48%,#c8c0c83d 0,transparent 42%),
+  radial-gradient(ellipse at 82% 55%,#eee4e833 0,transparent 30%);
+}
+.atmosphere:before{bottom:2%;animation:thickSmoke 16s ease-in-out infinite alternate}
+.atmosphere:after{bottom:25%;opacity:.62;transform:scaleX(-1);animation:thickSmoke 23s ease-in-out infinite alternate-reverse}
+.mist{height:40vh!important;min-height:230px!important;opacity:.88!important;filter:blur(30px)!important}
+.mist-a{background:linear-gradient(90deg,transparent,#d8d0d65c 24%,#f0e8ed52 48%,#bdb2ba45 68%,transparent)!important;animation:smokeLayerA 15s ease-in-out infinite alternate!important}
+.mist-b{background:linear-gradient(90deg,transparent,#c9c1ca4d 25%,#e7dfe65c 50%,#aaa0aa40 75%,transparent)!important;animation:smokeLayerB 19s ease-in-out infinite alternate-reverse!important}
+.mist-c{background:linear-gradient(90deg,transparent,#d8d0d64a 20%,#bfb5c04d 52%,#eee5ec36 76%,transparent)!important;animation:smokeLayerA 25s ease-in-out infinite alternate!important}
+.moon-glow{background:#d20d354d!important;filter:blur(85px)!important;animation:redLamp 5.4s steps(1,end) infinite!important}
+#gate,#game{position:relative;z-index:2}
+#gate:before,#playerView:before,#adminView:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;border-radius:inherit;
+ background:
+  radial-gradient(ellipse at 4% 42%,#f10c3a22 0,transparent 34%),
+  radial-gradient(ellipse at 96% 70%,#d20c3424 0,transparent 31%);
+ animation:redRoomFlash 8.2s steps(1,end) infinite;
+}
+#gate>* ,#playerView>* ,#adminView>*{position:relative;z-index:1}
+#playerView,#adminView{isolation:isolate}
+#playerView:after,#adminView:after{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:
+  linear-gradient(180deg,transparent 55%,#b7b0b81c 72%,transparent 92%),
+  radial-gradient(ellipse at 50% 100%,#e3dce333,transparent 48%);
+ filter:blur(13px);animation:interiorSmoke 12s ease-in-out infinite alternate;
+}
+#playerDoors{position:relative;isolation:isolate}
+#playerDoors:before,#playerDoors:after{
+ content:"";position:absolute;z-index:0;pointer-events:none;left:-16%;width:132%;height:58%;
+ border-radius:50%;filter:blur(22px);mix-blend-mode:screen;
+ background:linear-gradient(90deg,transparent,#e3dce055 25%,#f1e9ed70 48%,#c9c0c84d 70%,transparent);
+}
+#playerDoors:before{top:5%;animation:hallSmoke 12s ease-in-out infinite alternate}
+#playerDoors:after{bottom:-5%;opacity:.66;animation:hallSmoke 17s ease-in-out infinite alternate-reverse}
+#playerDoors .door{z-index:1}
+.door{
+ position:relative;
+ box-shadow:inset 0 0 0 5px #10090b,inset 0 0 0 7px #a16c78,inset 0 0 55px #000,0 18px 32px #000e,0 0 30px #b20e2d44!important;
+ animation:doorSurface 9s ease-in-out infinite,doorBreath 4s ease-in-out infinite,doorRedGlow 6.8s steps(1,end) infinite!important;
+}
+.door:nth-child(2n){animation-delay:-2s,-1s,-3.2s!important}
+.door:nth-child(3n){animation-delay:-4s,-2s,-5s!important}
+.door:after{animation:handleFlash 7s steps(1,end) infinite}
+#playerStatus{position:relative;z-index:2}
+@keyframes thickSmoke{
+ 0%{transform:translate3d(-15%,8%,0) scale(.82) rotate(-2deg);opacity:.3}
+ 45%{opacity:.85}
+ 100%{transform:translate3d(24%,-9%,0) scale(1.22) rotate(3deg);opacity:.68}
+}
+@keyframes smokeLayerA{
+ 0%{transform:translate3d(-22%,8px,0) scale(.82);opacity:.38}
+ 50%{opacity:.9}
+ 100%{transform:translate3d(28%,-28px,0) scale(1.22);opacity:.78}
+}
+@keyframes smokeLayerB{
+ 0%{transform:translate3d(24%,0,0) scale(1.1);opacity:.24}
+ 100%{transform:translate3d(-30%,-24px,0) scale(.82);opacity:.82}
+}
+@keyframes interiorSmoke{
+ 0%{opacity:.22;transform:translateY(3%)}
+ 100%{opacity:.82;transform:translateY(-3%)}
+}
+@keyframes hallSmoke{
+ 0%{transform:translate3d(-16%,12px,0) scale(.82);opacity:.22}
+ 100%{transform:translate3d(20%,-18px,0) scale(1.18);opacity:.82}
+}
+@keyframes redLamp{
+ 0%,8%,10%,32%,35%,67%,100%{opacity:.7}
+ 9%,33%,68%{opacity:.12}
+ 48%,50%{opacity:1}
+}
+@keyframes redWallPulse{
+ 0%,100%{filter:brightness(.8)}
+ 8%,10%,47%,50%{filter:brightness(1.32)}
+ 9%,48%{filter:brightness(.58)}
+ 72%{filter:brightness(1.08)}
+}
+@keyframes redRoomFlash{
+ 0%,100%{opacity:.28}
+ 13%,15%,53%,55%{opacity:.92}
+ 14%,54%{opacity:.12}
+ 78%{opacity:.55}
+}
+@keyframes doorRedGlow{
+ 0%,100%{filter:brightness(.88) saturate(1)}
+ 9%,11%,46%,49%{filter:brightness(1.3) saturate(1.5)}
+ 10%,47%{filter:brightness(.68) saturate(1.2)}
+}
+@keyframes handleFlash{
+ 0%,100%{box-shadow:0 0 9px #d9a65a99,0 0 24px #c78c4c44}
+ 12%,14%,55%,57%{box-shadow:0 0 15px 5px #f0184588,0 0 35px #ed123b88}
+ 13%,56%{box-shadow:0 0 3px #d9a65a55}
+}
+@media(max-width:700px){
+ .mist{height:32vh!important;min-height:170px!important;filter:blur(23px)!important}
+ #playerDoors:before,#playerDoors:after{filter:blur(17px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .atmosphere:before,.atmosphere:after,.mist,.moon-glow,#gate:before,#playerView:before,#adminView:before,#playerView:after,#adminView:after,#playerDoors:before,#playerDoors:after,.door,.door:after{animation:none!important}
+}
