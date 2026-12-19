@@ -67,3 +67,5 @@ footer{justify-content:center;color:#70545b;font-size:10px;letter-spacing:4px}fo
 @keyframes redPulse{50%{filter:brightness(1.25)}}@keyframes appear{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 @media(max-width:700px){header{padding:18px 5%}.settings{grid-template-columns:1fr 1fr}.entry{flex-direction:column}.entry button{width:100%}.door{height:158px}.doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gate{margin-top:2vh;padding:32px 20px}main{padding:12px}.playerRow{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Cinematic motion and responsive horror UI refresh */
