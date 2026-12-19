@@ -141,3 +141,72 @@ body.haunted-palace:before{content:"";position:fixed;inset:0;z-index:1;pointer-e
 @media(max-width:850px){.gate-screen{grid-template-columns:1fr}.palace-scene{grid-row:1;height:480px;max-width:700px;width:100%;margin:auto}.gate-copy{grid-row:2}.gate-copy h1.arabic-title{font-size:86px}}
 @media(max-width:560px){.palace-scene{height:370px;min-height:350px}.grand-door{left:31%;right:31%;top:29%;bottom:13%}.chandelier{transform:translateX(-50%) scale(.78);transform-origin:top}.arch-outer{left:4%;right:4%}.arch-inner{left:16%;right:16%}.gate-copy h1.arabic-title{font-size:75px}.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{min-height:176px}.workspace-intro h2{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.shadow-figure,.fog,.floor-mist,.palace-haze,.palace-redlight,.chandelier i,.candle:before{animation:none!important}}
+
+
+
+/* NOISE | خلف الأبواب — cinematic haunted-palace / battle-arena art direction */
+:root{--bg:#080706;--panel:#17120f;--panel2:#211812;--line:#72563c;--muted:#b3a18c;--paper:#f3e8d8;--red:#9f2028;--red2:#e0443f;--gold:#c8a36e}
+body.behind-doors{background:#080706;color:#f2e8da}
+.world{background:radial-gradient(ellipse at 50% 40%,#483020 0%,#1c1410 38%,#080706 82%)}
+.world:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 8%,#0004 8.2% 8.5%,transparent 8.7% 16%),linear-gradient(90deg,#000b,transparent 22%,transparent 78%,#000b);opacity:.5}
+.palace-depth{position:absolute;inset:0;opacity:.65;background:linear-gradient(90deg,#090706 0 7%,transparent 7.3% 15%,#090706 15.3% 16%,transparent 16.3% 84%,#090706 84.3% 85%,transparent 85.3% 93%,#090706 93.3%),linear-gradient(180deg,#080605 0 12%,transparent 12.5% 75%,#080605 100%)}
+.palace-depth:before{content:"";position:absolute;inset:8% 9% 4%;border:1px solid #a17b5030;clip-path:polygon(0 0,50% 8%,100% 0,100% 100%,0 100%);box-shadow:inset 0 0 90px #000}
+.palace-depth i{position:absolute;top:13%;bottom:9%;width:7%;border:1px solid #b08a5a25;background:linear-gradient(90deg,#0008,#7e573019,#0008);box-shadow:0 0 35px #000}
+.palace-depth i:nth-child(1){left:10%}.palace-depth i:nth-child(2){right:10%}.palace-depth i:nth-child(3){left:46.5%;width:7%;opacity:.4}
+.palace-depth b{position:absolute;left:34%;right:34%;top:12%;height:48%;border:2px solid #b18a5a44;border-bottom:0;border-radius:50% 50% 0 0;box-shadow:0 0 0 12px #120d0a,0 0 0 13px #8c68402a,inset 0 0 45px #000}
+.shadow-figure{filter:blur(3px);opacity:.32}
+.light-beam{top:-10%;left:42%;width:35vw;height:100vh;background:linear-gradient(180deg,#e7b86c30,transparent 75%);filter:blur(34px);animation:beam 7s ease-in-out infinite}
+.fog{background:radial-gradient(ellipse,#cbb69a24 0%,#9d897010 48%,transparent 74%);filter:blur(38px)}
+.floor-mist{position:absolute;left:-20%;right:-20%;bottom:-4%;height:35%;background:radial-gradient(ellipse,#d1c2a51c,transparent 68%);filter:blur(22px);animation:fogMove 22s ease-in-out infinite alternate}
+.palace-scene{height:min(690px,76vh);min-height:510px;position:relative;isolation:isolate;overflow:hidden;perspective:1100px;background:radial-gradient(ellipse at 50% 48%,#b18a4a22,transparent 48%),linear-gradient(180deg,#0b0807 0%,#211710 65%,#090706 100%);border:1px solid #9a764a55;box-shadow:0 30px 100px #000c,inset 0 0 90px #000}
+.palace-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,transparent 23%,transparent 77%,#000b),repeating-linear-gradient(90deg,transparent 0 24%,#d0a66a0a 24.2% 24.5%,transparent 24.7% 49%);z-index:1}
+.palace-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050403 0%,transparent 32%,transparent 75%,#050403a8 100%);z-index:5;pointer-events:none}
+.palace-ceiling{position:absolute;top:0;left:7%;right:7%;height:28%;background:linear-gradient(180deg,#080605,#24170f 75%,transparent);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);border-bottom:1px solid #a27b4d55}
+.arch{position:absolute;z-index:2;top:10%;bottom:8%;border:9px solid #302116;border-bottom:0;border-radius:50% 50% 0 0;box-shadow:inset 0 0 0 2px #a37c4d55,0 0 0 1px #000;transform:perspective(900px) rotateY(-7deg)}
+.arch-outer{left:5%;right:5%;border-width:14px}
+.arch-inner{left:17%;right:17%;top:17%;bottom:10%;border-width:8px;border-color:#4a3020}
+.staircase{position:absolute;z-index:2;left:5%;right:5%;bottom:0;height:29%;background:repeating-linear-gradient(0deg,#100c09 0 10px,#6c5035 11px 13px,#1c130d 14px 23px);clip-path:polygon(27% 0,73% 0,100% 100%,0 100%);filter:drop-shadow(0 -10px 20px #000)}
+.balcony{position:absolute;z-index:3;top:24%;left:0;right:0;height:7%;border-top:5px solid #725234;border-bottom:2px solid #a07a4b;background:repeating-linear-gradient(90deg,#1b120c 0 4%,#8c69402b 4.2% 4.6%,#100b08 4.8% 9%)}
+.grand-door{position:absolute;z-index:4;top:22%;bottom:18%;left:34%;right:34%;background:linear-gradient(90deg,#0a0807,#332117 13%,#1c130e 49%,#38251a 52%,#100b08);border:10px solid #281b12;box-shadow:0 0 0 2px #a17b4c77,0 0 0 12px #0c0907,0 0 0 13px #8e673b44,0 25px 70px #000,inset 0 0 50px #000}
+.grand-door:before,.grand-door:after{content:"";position:absolute;inset:7% 9%;border:2px solid #a27b4d66;box-shadow:inset 0 0 30px #000}
+.grand-door:after{inset:54% 9% 7%}
+.grand-door i{position:absolute;top:14%;bottom:14%;width:2px;background:#0008;box-shadow:1px 0 #d4ad7440}
+.grand-door i:first-child{left:50%}.grand-door i:nth-child(2){left:14%}
+.grand-door b{position:absolute;right:13%;top:48%;width:9px;height:9px;border-radius:50%;background:#e0b66c;box-shadow:0 0 15px 5px #d6a35b88}
+.grand-door span{position:absolute;left:13%;top:48%;width:9px;height:9px;border-radius:50%;background:#e0b66c;box-shadow:0 0 15px 5px #d6a35b88}
+.chandelier{position:absolute;z-index:4;top:4%;left:50%;width:190px;height:160px;transform:translateX(-50%);border-top:2px solid #8f6b42;filter:drop-shadow(0 0 15px #d99b4c55)}
+.chandelier:before{content:"";position:absolute;top:0;left:50%;height:55px;border-left:2px solid #9b7647}
+.chandelier:after{content:"";position:absolute;top:52px;left:20%;right:20%;height:55px;border:3px solid #987142;border-radius:50%;box-shadow:0 0 20px #d7a85c55}
+.chandelier i{position:absolute;top:96px;width:9px;height:22px;background:#e9b66d;border-radius:50% 50% 35% 35%;box-shadow:0 0 18px 8px #e9a34a66;animation:candle .16s infinite alternate}
+.chandelier i:nth-child(1){left:18%}.chandelier i:nth-child(2){left:34%}.chandelier i:nth-child(3){left:50%}.chandelier i:nth-child(4){left:66%}.chandelier i:nth-child(5){left:82%}
+.candle{position:absolute;z-index:4;bottom:17%;width:12px;height:52px;background:linear-gradient(90deg,#5a3822,#c4a06a,#50311d);box-shadow:0 0 35px #d69b4d33}
+.candle-a{left:17%}.candle-b{right:17%}
+.candle:before{content:"";position:absolute;top:-17px;left:2px;width:8px;height:18px;background:#ffbd69;border-radius:50% 50% 40% 40%;filter:blur(2px);box-shadow:0 0 22px 12px #e8a44e77;animation:candle .12s infinite alternate}
+.palace-haze{position:absolute;z-index:4;left:-15%;right:-15%;bottom:2%;height:32%;background:radial-gradient(ellipse,#c9b59b36,transparent 68%);filter:blur(25px);animation:floorCrawl 18s linear infinite alternate}
+.palace-redlight{position:absolute;z-index:3;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 35%,#8f101b35 100%);animation:warning 7s steps(1) infinite}
+.scene-caption{z-index:6;bottom:3%;left:7%;right:7%;font:11px Georgia,serif;letter-spacing:2px;color:#c0a27b}
+.gate-copy h1.arabic-title{font-family:'Amiri',serif;font-size:clamp(72px,8.5vw,118px);line-height:.88;letter-spacing:0;text-shadow:0 8px 45px #000}
+.gate-copy h1 em{color:#c49b65;text-shadow:0 0 35px #c58b4b55}
+.eyebrow{color:#d0ad7c;letter-spacing:1.8px}
+.entry-card{background:linear-gradient(145deg,#211811f2,#0b0908f7);border-color:#96714788;box-shadow:0 28px 90px #000b,inset 0 1px #fff1}
+.entry-card:before{background:#d4a35e;box-shadow:0 0 20px #d4a35e}
+.primary-action{background:linear-gradient(110deg,#6e171d,#ad292d 55%,#7a1b20);box-shadow:0 10px 30px #7c171d55,inset 0 1px #fff3}
+.admin-entry{color:#c0a98e}
+.game-heading h1 em{color:#c49b65}
+.workspace{background:linear-gradient(145deg,#1d1712f5,#0a0908f7);border-color:#8a694544}
+.workspace:before{background:#c69b62;box-shadow:0 0 20px #c69b62}
+.doors .door{border-color:#8e6b45;background:linear-gradient(90deg,#100b08,#342319 15%,#1a120e 50%,#0d0907);box-shadow:inset 0 0 0 5px #0b0908,inset 0 0 0 7px #a27b4b55,0 15px 30px #000b}
+.door:before{border-color:#b18a5b77;box-shadow:inset 0 0 28px #000,0 0 0 5px #21160f,0 0 0 6px #9b744644}
+.door strong{color:#f0d8b4}.door small{color:#c2a987}
+.door:not(:disabled):hover{border-color:#e1bb7d;box-shadow:inset 0 0 0 5px #0b0908,0 0 32px #d19a4a55,0 20px 35px #000}
+.door.chosen{border-color:#e1a45c;box-shadow:inset 0 0 0 5px #0b0908,inset 0 0 45px #a5202b44,0 0 30px #d39a4c66}
+.doorGroup{background:linear-gradient(145deg,#251b13,#0b0908);border-color:#89663f99}
+.doorGroup h3{color:#e0bd88}
+.settings input{background:#0b0908;border-color:#795b3c}
+.round-clock{border-color:#89633d;background:#17100c}.round-clock strong{color:#e8c48e}
+.elimination{background:radial-gradient(ellipse,#451014f5,#030303fa)}
+.eliminationCard{background:linear-gradient(150deg,#251810,#080706);border-color:#b34c39}
+.modal-panel{background:linear-gradient(145deg,#241a12,#090807);border-color:#9b7448}
+@media(max-width:850px){.gate-screen{grid-template-columns:1fr;gap:26px}.palace-scene{grid-row:1;height:490px;max-width:760px;width:100%;margin:auto}.gate-copy{grid-row:2;max-width:700px}.gate-copy h1.arabic-title{font-size:88px}}
+@media(max-width:560px){.topbar{height:70px}.brand-word small{font-size:7px}.header-tools{gap:9px}.signal{font-size:9px}.sound-toggle{padding:7px 9px;font-size:10px}.palace-scene{height:390px;min-height:360px}.grand-door{left:29%;right:29%;top:24%;bottom:17%}.arch-outer{left:2%;right:2%}.arch-inner{left:12%;right:12%}.chandelier{transform:translateX(-50%) scale(.75);transform-origin:top}.gate-copy h1.arabic-title{font-size:76px}.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{min-height:180px}.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-intro{align-items:start;flex-direction:column}.admin-stats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.shadow-figure,.fog,.floor-mist,.palace-haze,.palace-redlight,.chandelier i,.candle:before{animation:none!important}}
