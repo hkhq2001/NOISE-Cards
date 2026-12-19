@@ -138,3 +138,115 @@ footer{justify-content:center;color:#70545b;font-size:10px;letter-spacing:4px}fo
 @keyframes impactShake{0%{transform:translate3d(0,0,0);filter:brightness(2.3)}15%{transform:translate3d(-8px,2px,0)}30%{transform:translate3d(7px,-2px,0)}48%{transform:translate3d(-4px,1px,0)}65%{transform:translate3d(3px,0,0);filter:brightness(1.1)}100%{transform:translate3d(0,0,0);filter:none}}
 @keyframes cardPulse{0%,100%{box-shadow:0 0 0 1px #5e0b1c,0 0 35px #ec123c66,0 0 130px #c0002d55,inset 0 0 65px #b40c2d22}50%{box-shadow:0 0 0 1px #9b102a,0 0 55px #ff164c99,0 0 160px #d0003e77,inset 0 0 90px #b40c2d44}}
 @media(prefers-reduced-motion:reduce){.elimination:before,.elimination:after,.eliminationCard:after,.eliminationCard h2,.warningMark{animation:none!important}}
+
+
+/* Haunted mansion atmosphere: animated depth inside the doors and throughout the arena */
+body{
+ background:
+  radial-gradient(ellipse at 50% 42%,#3b101b 0%,#190a10 38%,#080609 78%),
+  #070607;
+ background-size:140% 140%;
+ animation:mansionBreath 22s ease-in-out infinite alternate;
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 12% 72%,#b5b0b51b 0,transparent 35%),
+  radial-gradient(ellipse at 88% 56%,#8f17251c 0,transparent 38%),
+  linear-gradient(180deg,#02010366 0%,transparent 25%,#02010377 100%);
+ animation:shadowPass 19s ease-in-out infinite alternate;
+}
+.atmosphere{background:
+ radial-gradient(ellipse at 50% 100%,#a30b261f,transparent 54%),
+ linear-gradient(180deg,#03020544,transparent 45%,#03020588)}
+.mist{mix-blend-mode:screen;opacity:.65;filter:blur(52px);background:linear-gradient(90deg,transparent,#c9c0c31c 35%,#d8cbd01a 55%,transparent)}
+.mist-a{animation:mistCrawl 34s ease-in-out infinite alternate}
+.mist-b{animation:mistCrawl 43s ease-in-out infinite alternate-reverse}
+.mist-c{animation:mistCrawl 51s ease-in-out infinite alternate}
+.moon-glow{background:#8d10251c;filter:blur(75px);animation:hauntedMoon 11s ease-in-out infinite}
+.panel{
+ background:
+  linear-gradient(135deg,#24141bdc,#09070bf2 58%,#1a0b11e8),
+  radial-gradient(ellipse at 50% 0%,#a01a3218,transparent 65%);
+ border-color:#8b465455;
+ box-shadow:0 30px 110px #000e,inset 0 0 85px #a10d2515,0 0 1px #d17b8b55;
+}
+#game:after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:repeating-linear-gradient(90deg,transparent 0 16%,#d7c5cb05 16.1% 16.2%,transparent 16.3% 32%),
+ radial-gradient(ellipse at 50% 100%,#a30e281c,transparent 58%);
+ animation:hallwayShift 26s linear infinite;
+}
+.doors{position:relative;isolation:isolate;gap:clamp(10px,1.8vw,20px)}
+.doors:before,.doors:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;left:-12%;width:124%;height:52%;
+ filter:blur(25px);border-radius:50%;
+ background:linear-gradient(90deg,transparent,#c7b7bc17 30%,#d4c7cb20 50%,#a30d2817 68%,transparent);
+ animation:floorFog 18s ease-in-out infinite alternate;
+}
+.doors:before{top:8%}
+.doors:after{bottom:0;opacity:.55;animation-delay:-8s;animation-direction:alternate-reverse}
+.door{
+ isolation:isolate;
+ background-color:#10090d;
+ background-image:
+  linear-gradient(90deg,#030304 0%,#25151b 8%,#56313a 18%,#241219 29%,#10090d 48%,#311820 70%,#130b0f 91%,#030304 100%),
+  repeating-linear-gradient(4deg,transparent 0 13px,#d5aeb30a 14px,#00000020 17px,transparent 21px);
+ background-size:180% 100%,100% 100%;
+ box-shadow:inset 0 0 0 5px #10090b,inset 0 0 0 7px #76505a,inset 0 0 45px #000,0 18px 32px #000d,0 0 22px #a80e2b12;
+ animation:doorSurface 16s ease-in-out infinite,doorBreath 6s ease-in-out infinite;
+}
+.door:nth-child(3n+1){animation-delay:-4s,-1s}
+.door:nth-child(3n+2){animation-delay:-9s,-3s}
+.door:nth-child(4n){background-position:70% 0,0 0}
+.door:before{
+ inset:15px 12px;
+ border:2px solid #a2768066;
+ background:
+  linear-gradient(180deg,#05040688,#7a26321c 48%,#030304bb),
+  repeating-linear-gradient(90deg,transparent 0 22%,#d8b7bb0a 23%,transparent 24% 48%);
+ box-shadow:inset 0 0 0 5px #160d10,inset 0 0 0 7px #71444d66,inset 0 0 32px #000,0 0 18px #000;
+ animation:doorPanelShadow 9s ease-in-out infinite alternate;
+}
+.door:after{
+ right:17px;top:50%;width:9px;height:9px;
+ background:radial-gradient(circle at 30% 25%,#f6dfb3,#9b7044 58%,#160f0b);
+ box-shadow:0 0 9px #d9a65a99,0 0 24px #c78c4c44;
+}
+.door strong{position:relative;text-shadow:0 2px 8px #000,0 0 18px #d12b4c88}
+.door small{position:relative;text-shadow:0 2px 8px #000}
+.door:not(:disabled){animation:doorSurface 18s ease-in-out infinite,doorBreath 6s ease-in-out infinite}
+.door:not(:disabled):hover{background-position:100% 0,0 0;filter:brightness(1.35) saturate(1.2)}
+.door.chosen{animation:doorOpen .9s cubic-bezier(.2,.8,.2,1) forwards}
+.door.sealed{background-image:linear-gradient(90deg,#080607,#302126 20%,#171014 50%,#302126 80%,#080607)}
+.door.sealed:before{border-color:#b08b6388;box-shadow:inset 0 0 30px #000,0 0 22px #a17b4a33}
+.bar{position:relative;overflow:hidden}
+.bar:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(105deg,transparent 20%,#d4b9c00a 48%,transparent 70%);
+ transform:translateX(-100%);animation:barHaunt 12s ease-in-out infinite;
+}
+#playerView,#adminView{background:
+ linear-gradient(145deg,#21151ae8,#09070bf5),
+ radial-gradient(ellipse at 50% 0%,#9e142c20,transparent 65%);
+}
+#adminStats .doorGroup{position:relative;overflow:hidden;background:linear-gradient(110deg,#09070ae8,#211018e8,#0a080be8);background-size:220% 100%;animation:adminFog 19s ease-in-out infinite alternate}
+#adminStats .doorGroup:after{content:"";position:absolute;left:-20%;right:-20%;bottom:-35px;height:65px;background:#a7a0a41a;filter:blur(24px);animation:floorFog 17s ease-in-out infinite alternate;pointer-events:none}
+@keyframes mansionBreath{0%{background-position:0% 35%}100%{background-position:100% 65%}}
+@keyframes shadowPass{0%{opacity:.35;transform:translateX(-1%)}100%{opacity:.85;transform:translateX(1.5%)}}
+@keyframes mistCrawl{0%{transform:translate3d(-18%,8px,0) scale(.85)}50%{transform:translate3d(10%,-24px,0) scale(1.12)}100%{transform:translate3d(38%,12px,0) scale(1.25)}}
+@keyframes hauntedMoon{0%,100%{opacity:.28;transform:translateX(-50%) scale(.8)}50%{opacity:.8;transform:translateX(-48%) scale(1.25)}}
+@keyframes hallwayShift{0%{transform:translateX(-2%);opacity:.45}100%{transform:translateX(2%);opacity:.9}}
+@keyframes floorFog{0%{transform:translateX(-12%) translateY(5px) scale(.86);opacity:.28}100%{transform:translateX(15%) translateY(-12px) scale(1.16);opacity:.78}}
+@keyframes doorSurface{0%,100%{background-position:0% 0,0 0;filter:brightness(.9)}50%{background-position:100% 0,0 0;filter:brightness(1.08)}}
+@keyframes doorPanelShadow{0%{opacity:.72;filter:brightness(.8)}100%{opacity:1;filter:brightness(1.3)}}
+@keyframes barHaunt{0%,70%,100%{transform:translateX(-100%)}88%{transform:translateX(100%)}}
+@keyframes adminFog{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@media(max-width:700px){
+ .doors:before,.doors:after{height:40%;filter:blur(18px)}
+ .door{background-size:230% 100%,100% 100%}
+ .door:before{inset:12px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+ body,.body:after,.mist,.moon-glow,#game:after,.doors:before,.doors:after,.door,.door:before,.bar:after,#adminStats .doorGroup{animation:none!important}
+}
