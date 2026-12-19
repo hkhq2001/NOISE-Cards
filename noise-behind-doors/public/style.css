@@ -69,3 +69,10 @@ footer{justify-content:center;color:#70545b;font-size:10px;letter-spacing:4px}fo
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
 /* Cinematic motion and responsive horror UI refresh */
+
+.header-tools{display:flex;align-items:center;gap:18px}.sound-toggle{background:#160c10;border:1px solid #71404b;color:#cfa5ae;padding:7px 12px;font-size:11px;box-shadow:none}.sound-toggle[aria-pressed="true"]{border-color:#d64d68;color:#ffdce2;box-shadow:0 0 18px #b20e2d44}
+.door.chosen{border-color:#e14b66;animation:doorOpen .9s cubic-bezier(.2,.8,.2,1) forwards;filter:brightness(1.4);box-shadow:0 0 45px #c51c3d66,inset 0 0 45px #b20e2d55}
+.door.chosen:before{animation:panelGlow .9s ease forwards}
+@keyframes doorOpen{0%{transform:perspective(700px) rotateY(0);opacity:1}45%{transform:perspective(700px) rotateY(-34deg) scale(1.03)}100%{transform:perspective(700px) rotateY(-76deg) scale(.98);opacity:.75}}
+@keyframes panelGlow{to{box-shadow:inset 0 0 35px #ed244c99,0 0 35px #e12b4c66}}
+@media(max-width:700px){.header-tools{gap:8px;flex-direction:column;align-items:flex-end}.sound-toggle{font-size:10px;padding:5px 9px}}
