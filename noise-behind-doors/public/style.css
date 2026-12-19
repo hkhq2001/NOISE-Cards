@@ -396,3 +396,79 @@ body:before{
 @media(prefers-reduced-motion:reduce){
  .atmosphere:before,.atmosphere:after,.mist,.moon-glow,#gate:before,#playerView:before,#adminView:before,#playerView:after,#adminView:after,#playerDoors:before,#playerDoors:after,.door,.door:after{animation:none!important}
 }
+
+
+/* NOISE — BEHIND THE DOORS / CINEMATIC WORLD UPGRADE */
+:root{--hell:#f12b4f;--ember:#a80d2b;--bone:#d8c5c8;--steel:#45363d}
+body{background:#030205!important;background-image:radial-gradient(ellipse at 50% 38%,#3a0a18 0,#16070e 42%,#030205 86%)!important}
+body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#020104e8 0%,transparent 17%,transparent 83%,#020104e8 100%),linear-gradient(0deg,#020104 0%,transparent 28%,#02010455 100%);box-shadow:inset 0 0 180px 55px #000;animation:roomBlackout 13s steps(1,end) infinite}
+.atmosphere{z-index:2!important;opacity:1!important;perspective:900px}
+.atmosphere:before,.atmosphere:after{content:"";position:absolute;left:-30%;width:160%;height:48vh;min-height:240px;pointer-events:none;border-radius:50%;filter:blur(38px);mix-blend-mode:screen;background:radial-gradient(ellipse at 20% 50%,#d9d1d42b 0,transparent 34%),radial-gradient(ellipse at 52% 48%,#eee8eb46 0,transparent 43%),radial-gradient(ellipse at 82% 52%,#bdb4bb35 0,transparent 32%)}
+.atmosphere:before{bottom:-8%;animation:smokeFront 19s ease-in-out infinite alternate}
+.atmosphere:after{bottom:22%;opacity:.6;animation:smokeBack 27s ease-in-out infinite alternate-reverse}
+.mist{z-index:1;height:45vh!important;min-height:250px!important;filter:blur(28px)!important;mix-blend-mode:screen}
+.mist-a{background:linear-gradient(90deg,transparent,#c9c2c94a 24%,#f1e9ed65 48%,#c4bbc34a 70%,transparent)!important;animation:smokeFront 17s ease-in-out infinite alternate!important}
+.mist-b{background:linear-gradient(90deg,transparent,#a9a1ab42 20%,#eee7ed54 50%,#c7bdc747 77%,transparent)!important;animation:smokeBack 22s ease-in-out infinite alternate-reverse!important}
+.mist-c{background:linear-gradient(90deg,transparent,#d6cdd64b 25%,#f4edf044 55%,#aaa0ab35 76%,transparent)!important;animation:smokeFront 29s ease-in-out infinite alternate!important}
+.moon-glow{background:#c20c354f!important;filter:blur(95px)!important;animation:alarmLamp 6.5s steps(1,end) infinite!important}
+header,main,footer{z-index:3!important}
+header{border-bottom:1px solid #9a34451f;background:linear-gradient(180deg,#090509b8,transparent);backdrop-filter:blur(5px)}
+.brand{font-size:25px;letter-spacing:7px;text-shadow:0 0 26px #ed244b66}
+.brand span{letter-spacing:5px}
+.signal{padding:7px 11px;border:1px solid #7f24352e;background:#10070dbb;box-shadow:0 0 22px #b10e2c20}
+.gate,#playerView,#adminView{border:1px solid #8d344b80!important;background:linear-gradient(145deg,#1b0b13ee,#070509f5 58%,#210912f0)!important;box-shadow:0 28px 100px #000e,inset 0 0 90px #a80b3028,0 0 45px #b20e2d20!important;backdrop-filter:blur(18px)}
+.gate{max-width:780px!important;min-height:560px;display:flex;flex-direction:column;justify-content:center}
+.gate:before{inset:14px!important;border:1px solid #d16b7b38!important;box-shadow:inset 0 0 45px #c3143820}
+.gate-portal{opacity:.68!important;filter:drop-shadow(0 0 55px #f0184588)!important;transform:translate(-50%,-43%) perspective(900px) rotateY(-7deg) scale(1.08)!important}
+.gate h1{font-size:clamp(72px,13vw,136px);text-shadow:0 0 48px #d4143f88,0 12px 20px #000}
+.gate .eyebrow{letter-spacing:5px;color:#f18a9d}
+.gate>p{font-size:15px;color:#d5bfc5}
+.entry input{background:#050407e8;border-color:#77404c}
+.entry button{min-width:155px;letter-spacing:.4px}
+#game{isolation:isolate}
+#game:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#a10c2d22,transparent 55%),linear-gradient(90deg,transparent 49.8%,#b8a5aa0a 50%,transparent 50.2%)}
+.bar{border:1px solid #7f293a55;background:#0b070bd9;padding:13px 18px;margin-bottom:15px;box-shadow:0 10px 35px #0008,inset 0 0 25px #a80c2b19}
+#timer{font-size:22px;font-weight:900;color:#ffb2bf;text-shadow:0 0 18px #f21d49;letter-spacing:2px}
+#phase{font-size:13px;letter-spacing:2px}
+#playerView,#adminView{overflow:hidden;isolation:isolate}
+#playerView:before,#adminView:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 12%,#e51a4325,transparent 30%),radial-gradient(ellipse at 95% 85%,#d10b3325,transparent 32%);animation:interiorAlarm 8s steps(1,end) infinite}
+#playerView h2,#adminView h2{letter-spacing:.5px;text-shadow:0 0 22px #d7193d38}
+#playerView>p{color:#d0b9bf}
+.doors{position:relative;isolation:isolate;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;gap:22px!important;padding:35px 12px 25px;margin-top:18px!important}
+.doors:before{content:"";position:absolute;z-index:-1;left:-10%;right:-10%;bottom:0;height:54%;border-radius:50%;filter:blur(30px);background:linear-gradient(90deg,transparent,#d5d0d74a 25%,#e7e0e755 52%,#ad9ea944 76%,transparent);animation:floorMist 12s ease-in-out infinite alternate}
+.doors:after{content:"";position:absolute;z-index:-1;left:-8%;right:-8%;top:4%;height:32%;filter:blur(28px);background:linear-gradient(90deg,transparent,#e1d9de32 45%,transparent);animation:floorMist 17s ease-in-out infinite alternate-reverse}
+.door{height:225px!important;border:3px solid #6d4a54!important;border-radius:2px!important;overflow:visible!important;background:linear-gradient(90deg,#030204 0%,#251018 9%,#68404a 20%,#251019 34%,#0b080c 49%,#4b2631 76%,#10090e 92%,#030204 100%)!important;box-shadow:inset 0 0 0 5px #080609,inset 0 0 0 8px #8e6570,inset 0 0 42px #000,0 24px 38px #000e,0 0 25px #b20e2d25!important;transform:translateZ(0);transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .4s!important}
+.door:before{inset:13px 11px!important;border:2px solid #c49aa45c!important;background:linear-gradient(180deg,#05030655,#b20d2b30 48%,#020204b8),repeating-linear-gradient(90deg,transparent 0 23%,#d8c1c512 24%,transparent 25% 49%)!important;box-shadow:inset 0 0 0 5px #10090d,inset 0 0 0 7px #94636e88,inset 0 0 36px #000!important}
+.door:after{right:22px!important;width:11px!important;height:11px!important;background:radial-gradient(circle at 30% 25%,#fff0c8,#b8894e 45%,#24140d 75%)!important;box-shadow:0 0 10px #e3b56a,0 0 28px #e3a24c88!important}
+.door strong{font-size:24px!important;color:#f4dce1!important;text-shadow:0 2px 8px #000,0 0 22px #ee365a99!important}
+.door small{font-size:11px!important;color:#e0bfc6!important;text-shadow:0 2px 7px #000}
+.door:not(:disabled){animation:doorPulse 5.5s ease-in-out infinite,doorFlicker 8s steps(1,end) infinite!important}
+.door:nth-child(2n){animation-delay:-2s,-4s!important}
+.door:nth-child(3n){animation-delay:-3s,-6s!important}
+.door:not(:disabled):hover{transform:perspective(850px) rotateY(-12deg) translateY(-8px) scale(1.025)!important;filter:brightness(1.35)!important;box-shadow:inset 0 0 35px #b20e2d55,0 28px 45px #000e,0 0 35px #f01b4a55!important}
+.door.chosen{animation:doorSwing .95s cubic-bezier(.2,.8,.2,1) forwards!important;transform-origin:right center!important}
+.door.sealed{border-color:#b28b65!important;filter:brightness(.8) saturate(.65)}
+.door.sealed:after{background:#a58a68!important;box-shadow:0 0 13px #e7c48b!important}
+.settings{background:#08060be8!important;border-color:#7e304255!important;gap:15px!important;padding:20px!important}
+.settings label{font-size:13px;color:#e5c2ca}
+.actions{flex-wrap:wrap}
+#adminStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#adminStats>h3{grid-column:1/-1}
+#adminStats .doorGroup{margin:0!important;border:1px solid #71314188!important;background:linear-gradient(145deg,#160b11ed,#080609f5)!important;box-shadow:inset 3px 0 #a41431,0 10px 24px #0007!important}
+#adminStats .doorGroup h3{font-size:14px}
+.playerRow{border-bottom:1px solid #ffffff16!important}
+.playerRow button{flex-shrink:0}
+.elimination{backdrop-filter:blur(10px)}
+.eliminationCard{border:1px solid #ff4966!important;box-shadow:0 0 100px #e0004c77,inset 0 0 70px #b10b2c55!important}
+footer{position:relative;z-index:3}
+@keyframes smokeFront{0%{transform:translate3d(-22%,8%,0) scale(.82) rotate(-3deg);opacity:.28}45%{opacity:.82}100%{transform:translate3d(25%,-10%,0) scale(1.24) rotate(3deg);opacity:.72}}
+@keyframes smokeBack{0%{transform:translate3d(24%,0,0) scale(1.1);opacity:.18}100%{transform:translate3d(-28%,-22%,0) scale(.84);opacity:.78}}
+@keyframes alarmLamp{0%,8%,10%,33%,36%,68%,100%{opacity:.75}9%,34%,69%{opacity:.08}48%,51%{opacity:1}}
+@keyframes roomBlackout{0%,100%{opacity:.68}8%,9%,49%,50%{opacity:.95}8.5%,49.5%{opacity:.45}}
+@keyframes interiorAlarm{0%,100%{opacity:.35}12%,14%,54%,56%{opacity:.95}13%,55%{opacity:.1}}
+@keyframes floorMist{0%{transform:translate3d(-14%,12px,0) scale(.85);opacity:.22}100%{transform:translate3d(18%,-16px,0) scale(1.18);opacity:.82}}
+@keyframes doorPulse{0%,100%{filter:brightness(.82)}50%{filter:brightness(1.14)}}
+@keyframes doorFlicker{0%,100%{box-shadow:inset 0 0 0 5px #080609,inset 0 0 0 8px #8e6570,inset 0 0 42px #000,0 24px 38px #000e,0 0 25px #b20e2d25}13%,15%,57%,59%{box-shadow:inset 0 0 0 5px #080609,inset 0 0 0 8px #b37c88,inset 0 0 50px #000,0 24px 38px #000e,0 0 42px #f0184588}14%,58%{filter:brightness(.65)}}
+@keyframes doorSwing{0%{transform:perspective(900px) rotateY(0);filter:brightness(1.2)}45%{transform:perspective(900px) rotateY(-42deg);filter:brightness(1.5)}100%{transform:perspective(900px) rotateY(-78deg);filter:brightness(.75)}}
+@media(max-width:700px){.gate{min-height:490px}.doors{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;padding:24px 4px}.door{height:190px!important}.door strong{font-size:21px!important}#adminStats{grid-template-columns:1fr}.settings{grid-template-columns:1fr 1fr}.brand{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.atmosphere:before,.atmosphere:after,.mist,.moon-glow,body:after,#playerView:before,#adminView:before,.doors:before,.doors:after,.door,.door:not(:disabled){animation:none!important}}
