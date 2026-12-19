@@ -112,3 +112,29 @@ footer{justify-content:center;color:#70545b;font-size:10px;letter-spacing:4px}fo
 @keyframes portalLight{0%,100%{opacity:.15;transform:translateX(-22%)}50%{opacity:.9;transform:translateX(22%)}}
 @media(max-width:700px){.gate-portal{width:70%;height:350px;top:43%;opacity:.55}.gate-portal:before{border-width:6px}.doors{perspective:900px}.door{height:166px}.bar{padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){.gate-portal:before,.gate-portal span,.atmosphere:before,.atmosphere:after{animation:none!important}}
+
+
+/* Dark cinematic elimination sequence — stylized horror, no graphic imagery */
+.elimination{overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#7d071d 0%,#310711 30%,#100509 67%,#020203 100%);isolation:isolate}
+.elimination:before{content:"";position:absolute;inset:-20%;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 3px,#ff24400b 4px 5px),radial-gradient(ellipse at center,transparent 15%,#000d 78%);animation:deathVignette 3.8s ease-in-out infinite}
+.elimination:after{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg at 50% 50%,transparent 0 18%,#9e102522 20%,transparent 23% 47%,#e01d3c20 49%,transparent 52% 75%,#9e102522 78%,transparent 81%);filter:blur(28px);animation:slowRitual 24s linear infinite}
+.eliminationCard{position:relative;overflow:hidden;border:1px solid #ec294c;background:linear-gradient(145deg,#1b080fef,#080507f7);box-shadow:0 0 0 1px #5e0b1c,0 0 35px #ec123c66,0 0 130px #c0002d55,inset 0 0 65px #b40c2d22;animation:deathReveal .9s cubic-bezier(.16,.8,.25,1) both}
+.eliminationCard:before,.eliminationCard:after{content:"";position:absolute;pointer-events:none}
+.eliminationCard:before{inset:12px;border:1px solid #d52b4b55;clip-path:polygon(0 0,35% 0,29% 2%,2% 2%,2% 34%,0 38%,0 0,100% 0,100% 38%,98% 34%,98% 2%,70% 2%,65% 0)}
+.eliminationCard:after{width:150%;height:2px;left:-25%;top:0;background:linear-gradient(90deg,transparent,#ff4767,transparent);box-shadow:0 0 25px #ff1746;animation:scanDown 2.8s ease-in-out infinite}
+.eliminationCard h2{letter-spacing:2px;font-weight:900;color:#ff294e;text-shadow:0 0 8px #ff1b45,0 0 28px #c5002d,0 0 65px #9c0029;animation:titleFlicker 4s steps(1) infinite}
+.eliminationCard p{color:#e2c4cb;text-shadow:0 0 12px #c31337}
+.eliminationCard span{color:#bd7180;letter-spacing:5px}
+.warningMark{width:76px;height:76px;border:1px solid #ff3455;color:#ff3455;font-size:46px;box-shadow:0 0 0 8px #b40d2b18,0 0 34px #ed123d99,inset 0 0 25px #d70d3422;animation:heartPulse 1.4s ease-in-out infinite}
+.elimination-hit{animation:impactShake .62s cubic-bezier(.36,.07,.19,.97) both}
+.elimination-hit .eliminationCard{animation:deathReveal .9s cubic-bezier(.16,.8,.25,1) both,cardPulse 2.1s 1s ease-in-out infinite}
+.elimination-hit .warningMark{animation:heartPulse .72s ease-in-out 3}
+@keyframes deathVignette{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes slowRitual{to{transform:rotate(360deg)}}
+@keyframes deathReveal{0%{opacity:0;transform:scale(1.12) translateY(15px);filter:blur(12px)}38%{opacity:1;transform:scale(.98);filter:blur(0)}65%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes scanDown{0%{top:-4%;opacity:0}15%{opacity:1}85%{opacity:.75}100%{top:104%;opacity:0}}
+@keyframes titleFlicker{0%,8%,10%,52%,54%,100%{opacity:1}9%,53%{opacity:.48}}
+@keyframes heartPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 8px #b40d2b18,0 0 34px #ed123d99}45%{transform:scale(1.08);box-shadow:0 0 0 16px #b40d2b08,0 0 58px #ed123dcc}}
+@keyframes impactShake{0%{transform:translate3d(0,0,0);filter:brightness(2.3)}15%{transform:translate3d(-8px,2px,0)}30%{transform:translate3d(7px,-2px,0)}48%{transform:translate3d(-4px,1px,0)}65%{transform:translate3d(3px,0,0);filter:brightness(1.1)}100%{transform:translate3d(0,0,0);filter:none}}
+@keyframes cardPulse{0%,100%{box-shadow:0 0 0 1px #5e0b1c,0 0 35px #ec123c66,0 0 130px #c0002d55,inset 0 0 65px #b40c2d22}50%{box-shadow:0 0 0 1px #9b102a,0 0 55px #ff164c99,0 0 160px #d0003e77,inset 0 0 90px #b40c2d44}}
+@media(prefers-reduced-motion:reduce){.elimination:before,.elimination:after,.eliminationCard:after,.eliminationCard h2,.warningMark{animation:none!important}}
