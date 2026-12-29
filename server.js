@@ -169,7 +169,12 @@ io.on("connection",socket=>{
         card.gone=true;card.up=false;
         for(const rid of game.revealed){const c=game.board.find(x=>x.id===rid);if(c&&!c.gone)c.up=false;}
         game.revealed=[];game.busy=false;checkRoundEnd();
-        if(game.status==="playing")advanceTurn();else sendState();
+        if(game.status==="playing"){
+          if(card.kind==="bonus"){
+            // Bonus behaves like a successful match: the same player keeps the turn.
+            startTurnTimer();sendState();
+          }else advanceTurn();
+        }else sendState();
       },1100);return;
     }
     if(game.revealed.length===2){
