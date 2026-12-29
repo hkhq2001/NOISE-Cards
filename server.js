@@ -50,7 +50,7 @@ function currentSeat() { return TURN_ORDER[game.turnIndex] || TURN_ORDER[0]; }
 function startTurnTimer() {
   stopTurnTimer();
   if (game.status !== "playing") return;
-  game.turnEndsAt = Date.now() + 30000;
+  game.turnEndsAt = Date.now() + 15000;
   turnTimer = setTimeout(() => {
     turnTimer = null;
     if (game.status === "playing" && !game.busy) {
@@ -58,7 +58,7 @@ function startTurnTimer() {
       game.log.push("انتهى الوقت — انتقل الدور");
       advanceTurn();
     }
-  }, 30000);
+  }, 15000);
 }
 function getState() {
   const seat = currentSeat();
