@@ -1392,3 +1392,49 @@ body{background-image:radial-gradient(ellipse at 50% -12%,rgba(174,137,70,.13),t
  :root{scroll-behavior:auto}
  .login-fields input,.teams input,.settings-grid input,.btn{transition:none!important}
 }
+
+
+/* NOISE 02 — deluxe edition: layered framing and game-state clarity */
+html{color-scheme:dark}
+::selection{background:rgba(218,183,111,.35);color:#fff8e8}
+.topbar{position:relative;box-shadow:0 12px 38px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.055)}
+.topbar:after{content:"";position:absolute;bottom:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(231,202,141,.65),transparent);pointer-events:none}
+.brand-mark{position:relative;box-shadow:inset 0 0 0 1px rgba(231,202,141,.18),0 8px 25px #0006,0 0 24px rgba(194,153,76,.12)}
+.login-panel,.admin-panel,.table-panel{border-color:rgba(231,202,141,.3)}
+.login-panel{box-shadow:0 42px 115px #000c,0 0 0 1px rgba(231,202,141,.08),inset 0 1px rgba(255,255,255,.07)}
+.login-panel h1{letter-spacing:1px}
+.login-fields label,.settings-grid label{color:#e5d5b2}
+.login-fields input,.teams input,.settings-grid input{border-radius:7px}
+.btn{border-radius:7px;letter-spacing:.2px}
+.btn:disabled,.card:disabled{cursor:not-allowed}
+.admin-panel{box-shadow:0 28px 75px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.045)}
+.admin-panel h3,.section-heading{letter-spacing:.25px}
+.presence{border:1px solid rgba(231,202,141,.12);border-radius:8px;padding:10px;background:rgba(0,0,0,.16)}
+.score-grid{gap:13px}
+.team-score{position:relative;border-color:rgba(231,202,141,.22);box-shadow:0 14px 32px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06)}
+.team-score strong{text-shadow:0 5px 20px rgba(0,0,0,.5)}
+.table-panel{box-shadow:0 42px 120px rgba(0,0,0,.76),inset 0 1px 0 rgba(255,245,208,.18),inset 0 0 0 1px rgba(214,179,109,.16)}
+.table-heading{position:relative}
+.table-heading:after{content:"";display:block;width:min(150px,32%);height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#d8b56d,transparent)}
+.card{border-radius:9px}
+.card:focus-visible{outline-offset:4px}
+.card.revealed{box-shadow:0 16px 34px #0009,inset 0 0 0 2px rgba(231,202,141,.55)}
+.card.bomb{border-color:rgba(224,125,105,.8)}
+.card.bonus{border-color:rgba(255,229,166,.9)}
+.turn-timer b{font-variant-numeric:tabular-nums;text-shadow:0 4px 18px rgba(0,0,0,.55)}
+.round-pill,.turn-timer{box-shadow:inset 0 1px rgba(255,255,255,.08),0 7px 18px #0004}
+.signature-credit{letter-spacing:.3px}
+.signature-name{text-shadow:0 0 18px rgba(231,202,141,.2)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .brand-mark{transition:transform .3s ease,box-shadow .3s ease}
+ .brand-mark:hover{transform:rotate(-5deg) scale(1.04);box-shadow:0 12px 30px #0008,0 0 30px rgba(194,153,76,.2)}
+ .team-score:hover{box-shadow:0 20px 38px #0006,inset 0 1px rgba(255,255,255,.08)}
+ .card:not(:disabled):hover{transform:translateY(-4px) scale(1.012)}
+}
+@media(max-width:600px){
+ .score-grid{gap:8px}
+ .team-score{padding:13px 9px}
+ .presence{padding:8px}
+ .login-panel,.admin-panel,.table-panel{box-shadow:0 22px 65px #0009,inset 0 1px rgba(255,255,255,.05)}
+ .table-heading:after{margin-top:7px}
+}
