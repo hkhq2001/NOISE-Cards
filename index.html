@@ -1,1 +1,34 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOISE | تحدي الكروت</title><link rel="stylesheet" href="style.css"><header><b>NOISE <small>| تحدي الكروت</small></b></header><main><section id="login"><h1>دخول المواجهة</h1><input id="code" placeholder="رمز المشرف أو المشاهدة فقط"><input id="playerName" placeholder="اسم اللاعب كما سجله المشرف (بدون رمز)"><button onclick="login('admin')">مشرف</button><button onclick="login('player')">دخول لاعب</button><button onclick="login('watch')">مشاهد</button><p id="msg"></p></section><section id="admin" hidden><h2>إعداد المواجهة</h2><div class="teams"><fieldset><legend>الفريق الأول</legend><input id="t1" placeholder="اسم الفريق"><input id="a1" placeholder="اللاعب الأول"><input id="a2" placeholder="اللاعب الثاني"></fieldset><fieldset><legend>الفريق الثاني</legend><input id="t2" placeholder="اسم الفريق"><input id="b1" placeholder="اللاعب الأول"><input id="b2" placeholder="اللاعب الثاني"></fieldset></div><label>الجولات <input id="rounds" type="number" value="1"></label><label>أزواج الكروت <input id="pairs" type="number" value="8"></label><label>القنابل <input id="bombs" type="number" value="1"></label><label>البونص <input id="bonuses" type="number" value="2"></label><button onclick="config()">حفظ وتوليد الأكواد</button><button onclick="emit('start')">بدء اللعبة</button><button onclick="emit('next')">الجولة التالية / إنهاء</button><button onclick="emit('reset')">إعادة ضبط</button><div id="codes"></div><h3>حالة الدخول</h3><div id="presence">بانتظار حالة اللاعبين…</div></section><section id="game" hidden><div id="scores"></div><h3 id="turn"></h3><div id="board"></div><div id="log"></div></section></main><script src="/socket.io/socket.io.js"></script><script src="app.js"></script></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17102d"><title>NOISE | إصدار البطاقات الجديد</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar"><div class="brand-mark">N</div><div><b>NOISE</b><small>THE MATCHING DECK · NEW EDITION</small></div><span class="top-chip">PLAY • MATCH • WIN</span></header>
+<main>
+<section id="login" class="panel login-panel">
+  <div class="eyebrow">A NEW WORLD OF CARDS</div><h1>اكتشف <span>الأزواج</span></h1><p class="muted">قلب البطاقات، اجمع الأزواج، واجمع النقاط لفريقك.</p>
+  <div class="login-fields"><input id="code" placeholder="رمز المشرف" autocomplete="off"><input id="playerName" placeholder="اسم اللاعب المسجل" autocomplete="name"></div>
+  <div class="login-actions"><button class="btn primary" onclick="login('admin')">دخول المشرف</button><button class="btn secondary" onclick="login('player')">دخول لاعب</button><button class="btn watcher" onclick="login('watch')">مشاهدة مباشرة ↗</button></div>
+  <p id="msg" class="message"></p>
+</section>
+<section id="admin" class="panel admin-panel" hidden>
+  <div class="section-heading"><div><div class="eyebrow">CONTROL ROOM</div><h2>إعداد المواجهة</h2></div><span class="live-dot">ADMIN</span></div>
+  <div class="teams">
+    <fieldset class="team-a"><legend>الفريق A</legend><input id="t1" placeholder="اسم الفريق A" value="الفريق A"><input id="a1" placeholder="اللاعب الأول"><input id="a2" placeholder="اللاعب الثاني"></fieldset>
+    <fieldset class="team-b"><legend>الفريق B</legend><input id="t2" placeholder="اسم الفريق B" value="الفريق B"><input id="b1" placeholder="اللاعب الأول"><input id="b2" placeholder="اللاعب الثاني"></fieldset>
+  </div>
+  <div class="settings-grid"><label>عدد الجولات<input id="rounds" type="number" min="1" max="50" value="1"></label><label>عدد البطاقات<input id="cards" type="number" min="10" max="60" value="20"></label><label>القنابل<input id="bombs" type="number" min="0" max="20" value="2"></label><label>البونس<input id="bonuses" type="number" min="0" max="20" value="2"></label></div>
+  <div class="admin-actions"><button class="btn secondary" onclick="config()">حفظ الإعدادات</button><button class="btn primary" onclick="emit('start')">ابدأ المواجهة ✦</button><button class="btn secondary" onclick="emit('next')">الجولة التالية</button><button class="btn danger" onclick="emit('reset')">إعادة ضبط</button></div>
+  <div id="codes" class="codes"></div><h3>حالة الاتصال</h3><div id="presence" class="presence">بانتظار اللاعبين…</div>
+</section>
+<section id="game" hidden>
+  <div id="scores" class="score-grid"></div>
+  <div class="game-toolbar"><div><div class="eyebrow">CURRENT TURN</div><h2 id="turn">بانتظار بدء اللعبة</h2></div><div class="round-pill" id="round-pill">ROUND 01</div></div>
+  <div class="table-panel"><div class="table-heading"><span>طاولة البطاقات</span><span class="table-hint">اختر بطاقتين للعثور على الزوج</span></div><div id="board" class="board"></div></div>
+  <div id="log" class="log-panel"></div>
+</section>
+</main>
+<div id="effect" class="effect-layer" aria-live="polite"><div class="effect-content"><div id="effect-icon"></div><strong id="effect-title"></strong><span id="effect-subtitle"></span></div></div>
+<div id="winner" class="winner-layer"><div class="winner-sparkles"></div><div class="winner-kicker">CHAMPIONS OF THE DECK</div><div class="winner-title" id="winner-title"></div><div class="winner-subtitle">الفريق المنتصر</div></div>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
