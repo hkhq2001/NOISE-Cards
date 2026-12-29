@@ -496,3 +496,37 @@ input:focus{border-color:#d7b879;box-shadow:0 0 0 3px rgba(215,184,121,.13),0 0 
  .signature-credit span:before,.signature-credit span:after{width:12px}
  .signature-credit b{font-size:10px;letter-spacing:1.8px}
 }
+
+
+/* Elegant designer signature — understated engraved gold */
+.signature-credit{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;width:min(100% - 36px,520px);margin:22px auto 12px;padding:20px 18px 18px;
+  text-align:center;border:0;border-radius:0;background:transparent;
+  color:#cbb78f;letter-spacing:normal;
+}
+.signature-credit:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  border-block:1px solid rgba(215,184,121,.34);
+  background:linear-gradient(90deg,transparent,rgba(215,184,121,.055) 18%,rgba(215,184,121,.055) 82%,transparent);
+}
+.signature-credit:after{
+  content:"✧";position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+  padding:0 12px;background:#1b2620;color:#d7b879;font:16px Georgia,serif;
+}
+.signature-kicker{
+  color:#b9ad96;font:600 10px/1.5 Cairo,serif;letter-spacing:2.2px;
+}
+.signature-name{
+  color:#f0d9a8;font:600 clamp(17px,3vw,21px)/1.35 Georgia,serif;
+  letter-spacing:3px;text-shadow:0 2px 15px rgba(215,184,121,.16);
+}
+.signature-number{
+  margin-top:3px;padding:3px 13px;border:1px solid rgba(215,184,121,.2);
+  border-radius:30px;color:#c8b58e;font:500 9px/1.5 Cairo,Arial,sans-serif;
+  letter-spacing:2.5px;background:rgba(215,184,121,.045);
+}
+@media(max-width:600px){
+  .signature-credit{width:calc(100% - 34px);margin:17px auto 8px;padding:17px 12px 15px}
+  .signature-name{font-size:18px;letter-spacing:2.5px}
+}
