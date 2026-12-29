@@ -784,3 +784,159 @@ main{max-width:1280px;padding-top:clamp(28px,5vw,58px)}
 }
 @keyframes luxPanelEnter{from{opacity:.7;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @keyframes luxCardEnter{from{opacity:.65;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+
+/* NOISE 02 — bold prestige direction: obsidian, emerald and engraved gold */
+:root{
+ --lux-gold:#f0d18b;--lux-cream:#fff2d4;
+ --lux-border:rgba(226,190,111,.48);
+ --lux-shadow:0 34px 100px rgba(0,0,0,.72);
+}
+body{
+ color:#fff8e9;
+ background:
+  radial-gradient(ellipse at 50% -12%,rgba(197,151,65,.24),transparent 34%),
+  radial-gradient(ellipse at 4% 45%,rgba(17,105,67,.24),transparent 32%),
+  radial-gradient(ellipse at 96% 78%,rgba(128,85,29,.18),transparent 30%),
+  linear-gradient(125deg,#050907 0%,#101d16 38%,#07100c 72%,#030605 100%);
+}
+body:before{
+ opacity:.6;
+ background:
+  linear-gradient(90deg,transparent 49.8%,rgba(223,187,111,.045) 50%,transparent 50.2%),
+  repeating-linear-gradient(135deg,transparent 0 54px,rgba(230,199,137,.035) 55px,transparent 57px),
+  radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.65) 100%);
+}
+body:after{opacity:.25;background-size:34px 34px;mask-image:linear-gradient(180deg,black,transparent 85%)}
+.topbar{
+ max-width:1400px;padding:30px clamp(18px,4vw,56px);
+ border-bottom:1px solid rgba(236,202,133,.38);
+ background:linear-gradient(90deg,rgba(3,8,5,.55),rgba(21,34,24,.38),rgba(3,8,5,.55));
+}
+.topbar:after{left:5%;right:5%;height:2px;background:linear-gradient(90deg,transparent,#8b682e,#f2d99e,#8b682e,transparent)}
+.brand-mark{
+ width:58px;height:58px;border-radius:12px;
+ background:linear-gradient(145deg,#fff0c5 0%,#d7b36d 35%,#73532a 100%);
+ color:#11170f;font-size:32px;
+ box-shadow:0 0 0 1px #f6dfad,0 0 0 5px rgba(216,177,98,.13),0 15px 36px #000a,inset 0 2px 2px #fff9;
+}
+.topbar b{font:900 29px Georgia,serif;letter-spacing:8px;color:#fff2d5;text-shadow:0 3px 25px #d2a95755}
+.topbar small{color:#d8c49b;letter-spacing:3.5px}
+.top-chip{border:1px solid #d6b36d88;border-radius:4px;background:linear-gradient(120deg,#d6b36d22,#fff4d00a);color:#f5dca7;font-weight:800}
+main{max-width:1400px;padding-top:clamp(34px,5vw,70px)}
+.panel,.table-panel{
+ position:relative;overflow:hidden;border-radius:12px;
+ border:1px solid rgba(226,190,111,.55);
+ background:
+  linear-gradient(135deg,rgba(33,52,38,.98),rgba(9,19,13,.99) 48%,rgba(25,34,23,.98));
+ box-shadow:0 35px 100px rgba(0,0,0,.68),inset 0 1px 0 #fff4d033,inset 0 0 0 1px #d6b36d20;
+}
+.panel:before,.table-panel:before{
+ content:"";position:absolute;inset:8px;pointer-events:none;z-index:0;
+ border:1px solid rgba(230,197,131,.24);border-radius:7px;
+}
+.panel:after,.table-panel:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:linear-gradient(115deg,transparent 10%,rgba(255,232,184,.07) 48%,transparent 58%);
+}
+.panel>* ,.table-panel>*{position:relative;z-index:1}
+.login-panel{
+ max-width:760px;padding:clamp(48px,6vw,76px) clamp(24px,6vw,70px) 52px;
+ border-width:2px;border-radius:10px;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(203,164,86,.2),transparent 48%),
+  linear-gradient(145deg,#1a3021,#07110b 65%,#18261a);
+ box-shadow:0 40px 110px #000c,0 0 0 7px #c9a35b12,0 0 60px #b88b3c20,inset 0 1px #fff5d044;
+}
+.login-panel:before{inset:13px;border:1px solid #e0c17b66;border-radius:4px}
+.login-panel .eyebrow{
+ border:1px solid #d9b66c88;border-radius:2px;padding:10px 22px;
+ color:#f4d99d;background:#c49b4b18;letter-spacing:5px;font-size:10px;
+}
+.login-panel h1{font-size:clamp(50px,8vw,82px);font-weight:900;letter-spacing:1px;text-shadow:0 8px 35px #000}
+.login-panel h1 span{background:linear-gradient(180deg,#fff4d4 0%,#e8c77f 45%,#a77a36 100%);background-clip:text;color:transparent}
+.login-panel .muted{color:#d3c8ae;font-size:15px;letter-spacing:.3px}
+.login-fields input{
+ min-height:58px;border:1px solid #cba75d77;border-radius:5px;
+ background:linear-gradient(90deg,#030805dd,#152319dd);
+ box-shadow:inset 0 3px 12px #0008,0 1px #fff1;
+}
+.login-fields input:focus{border-color:#f4d78e;box-shadow:0 0 0 3px #e3bc6a22,0 0 25px #d5a84b25}
+.btn{
+ min-height:49px;border-radius:4px;padding:13px 27px;
+ font-weight:900;letter-spacing:.7px;text-transform:none;
+ box-shadow:0 8px 22px #0007,inset 0 1px #fff4;
+}
+.primary{
+ color:#17170f;border:1px solid #fff0bd;
+ background:linear-gradient(115deg,#fff0c2 0%,#d6b16a 38%,#f4dda0 72%,#a77a38 100%);
+ box-shadow:0 9px 28px #0008,0 0 25px #d3a64a25,inset 0 2px #fff9;
+}
+.secondary,.watcher,.danger{border-radius:4px}
+.secondary{border:1px solid #d5b36c66;background:linear-gradient(120deg,#ffffff14,#ffffff05)}
+.admin-panel{padding:clamp(26px,4vw,48px)}
+.section-heading,.game-toolbar{
+ border-bottom:1px solid #d5b36c55;padding-bottom:18px;
+}
+.section-heading h2,.game-toolbar h2{font-size:clamp(25px,3.2vw,34px);font-weight:900;color:#fff1d2}
+.eyebrow{color:#e5c37e;font-weight:900;letter-spacing:4px}
+.teams fieldset{border:1px solid #d5b36c66;border-radius:5px;background:linear-gradient(135deg,#ffffff0b,#0005)}
+.teams legend{color:#f2d79c}
+.settings-grid label{border:1px solid #d5b36c55;border-radius:5px;background:#02080555;color:#e6d8b9}
+.settings-grid input{border-radius:4px}
+.codes,.presence,.log-panel{border:1px solid #c7a45b55;border-radius:5px;background:linear-gradient(120deg,#020805bb,#17251a99);color:#e3d4b2}
+.score-grid{gap:20px}
+.team-score{
+ border:1px solid #d9b66c77;border-radius:7px;padding:24px 28px;
+ background:linear-gradient(125deg,#263b29,#0b160e 75%);
+ box-shadow:0 16px 35px #0007,inset 0 1px #fff2;
+}
+.team-score:first-child{box-shadow:inset 5px 0 #75c5a0,0 16px 35px #0007}
+.team-score:last-child{box-shadow:inset 5px 0 #d6ad68,0 16px 35px #0007}
+.team-score b{font-size:18px;color:#f8e9c8}
+.team-score strong{font:900 52px/1.2 Georgia,serif;color:#f4d995;background:none;-webkit-text-fill-color:#f4d995;text-shadow:0 4px 20px #d5a84b44}
+.game-toolbar{margin-top:36px}
+.round-pill,.turn-timer{border-radius:4px;border:1px solid #d7b66e88;background:#b38a4022;color:#f6dfa9}
+.table-panel{padding:clamp(22px,3vw,38px);border-width:2px}
+.table-heading{font-size:16px;color:#fff0cf;border-bottom:1px solid #d6b36d66;padding-bottom:20px}
+.board{gap:clamp(9px,1.4vw,19px)}
+.card{
+ border:1px solid #f0d58f;border-radius:5px;
+ background:
+  radial-gradient(circle at 50% 42%,#285438 0%,#10291b 44%,#07130c 100%);
+ box-shadow:0 17px 32px #000a,inset 0 0 0 3px #d9b76d55,inset 0 0 0 7px #06100b,inset 0 0 35px #0008;
+}
+.card:before{
+ content:"♠";inset:9px;border:1px solid #d9b66d99;border-radius:2px;
+ color:#f3d99e;font:clamp(36px,6vw,68px) Georgia,serif;
+ text-shadow:0 3px 0 #5a3d1b,0 0 24px #d7b46a77;
+ background:
+  linear-gradient(45deg,transparent 48%,#d6b36d55 49%,transparent 50%),
+  linear-gradient(-45deg,transparent 48%,#d6b36d55 49%,transparent 50%);
+}
+.card:after{content:"N O I S E  •  E L I T E";bottom:12px;color:#e9d29c;font-size:clamp(6px,.7vw,8px);letter-spacing:2px}
+.card:not(:disabled):hover{
+ transform:translateY(-9px) scale(1.025);
+ border-color:#fff0bd;
+ box-shadow:0 25px 45px #000c,0 0 30px #e0bd6b55,inset 0 0 0 3px #f1d99a88,inset 0 0 0 7px #06100b;
+}
+.card.revealed{background:#f4ead4;border-color:#e9d5a6}
+.card.bomb{background:radial-gradient(circle,#a83e36,#421512 75%);border-color:#e49a76}
+.card.bonus{background:radial-gradient(circle,#fff0bd,#c2913f 45%,#4b3215 100%);border-color:#fff0bd}
+.signature-credit{border-color:#d7b66c55}
+.signature-name{color:#f8e2b1;font-size:22px;letter-spacing:5px}
+.signature-number{border-color:#d7b66c66;color:#e6ce9b}
+@media(max-width:750px){
+ .topbar{padding:19px 15px}.topbar b{font-size:22px;letter-spacing:5px}
+ .brand-mark{width:47px;height:47px}
+ .login-panel{padding:42px 20px 34px}
+ .board{gap:8px}
+ .table-panel{padding:18px 10px}
+}
+@media(max-width:430px){
+ .topbar small{letter-spacing:1.5px}
+ .login-panel h1{font-size:44px}
+ .team-score strong{font-size:37px}
+ .card:before{inset:5px;font-size:clamp(23px,8vw,37px)}
+ .card:after{letter-spacing:1px;font-size:5px}
+}
