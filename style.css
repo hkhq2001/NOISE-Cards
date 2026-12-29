@@ -607,3 +607,180 @@ body:after{
 @media(hover:none){
  .card:not(:disabled):hover{transform:none;filter:none}
 }
+
+
+/* NOISE 02 — complete luxury art direction */
+:root{
+  --lux-gold:#d8bd82;
+  --lux-cream:#f2e6ca;
+  --lux-border:rgba(216,189,130,.22);
+  --lux-shadow:0 28px 80px rgba(0,0,0,.42);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 50% -18%,rgba(174,143,83,.19),transparent 42%),
+    radial-gradient(ellipse at 0% 46%,rgba(82,116,91,.13),transparent 36%),
+    radial-gradient(ellipse at 100% 78%,rgba(132,103,66,.12),transparent 34%),
+    linear-gradient(145deg,#101a14 0%,#1a2820 42%,#111a15 100%);
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.32;
+  background:
+    radial-gradient(ellipse at 50% 0%,transparent 20%,rgba(0,0,0,.22) 100%),
+    repeating-linear-gradient(135deg,transparent 0 90px,rgba(221,198,151,.018) 91px,transparent 92px);
+}
+.topbar{
+  max-width:1320px;padding:28px 28px 26px;
+  border-bottom:1px solid rgba(216,189,130,.2);
+}
+.topbar:after{
+  left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(242,220,174,.65),rgba(216,189,130,.18),transparent);
+}
+.brand-mark{
+  width:52px;height:52px;border-radius:16px;
+  font:700 29px Georgia,serif;
+  background:linear-gradient(145deg,#f4e5bf 0%,#c4a36b 48%,#77613d 100%);
+  box-shadow:0 0 0 1px rgba(244,225,185,.28),0 0 0 6px rgba(216,189,130,.045),0 14px 34px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.7);
+}
+.topbar b{font-size:25px;letter-spacing:7px}
+.topbar small{font-size:9px;letter-spacing:2.8px;color:#c4b38f}
+.top-chip{
+  padding:9px 18px;border-radius:3px;
+  border-color:rgba(216,189,130,.32);
+  color:#e6d1a5;letter-spacing:1.7px;
+  background:linear-gradient(120deg,rgba(216,189,130,.11),rgba(255,255,255,.025));
+}
+main{max-width:1280px;padding-top:clamp(28px,5vw,58px)}
+.panel,.table-panel{
+  border-radius:19px;
+  border:1px solid rgba(216,189,130,.29);
+  box-shadow:var(--lux-shadow),inset 0 1px rgba(255,246,221,.13),inset 0 0 0 1px rgba(216,189,130,.055);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(193,158,98,.105),transparent 48%),
+    linear-gradient(145deg,rgba(36,49,39,.985),rgba(19,29,23,.985) 58%,rgba(31,36,28,.985));
+}
+.panel:before,.table-panel:before{
+  inset:10px;border-radius:12px;
+  border:1px solid rgba(216,189,130,.14);
+}
+.login-panel{
+  max-width:720px;padding:clamp(38px,5vw,62px) clamp(22px,5vw,58px) 42px;
+  margin:4vh auto;
+}
+.login-panel:before{inset:13px;border-color:rgba(216,189,130,.2)}
+.login-panel .eyebrow{
+  padding:9px 19px;border-radius:2px;
+  border-color:rgba(216,189,130,.3);
+  color:#e3c994;background:linear-gradient(90deg,transparent,rgba(216,189,130,.1),transparent);
+}
+.login-panel h1{
+  margin:22px 0 12px;font-size:clamp(43px,7vw,70px);
+  letter-spacing:.3px;
+}
+.login-panel .muted{font-size:14px;color:#c8c0ad}
+.login-fields{gap:13px;max-width:470px}
+.login-fields input{
+  min-height:54px;border-radius:8px;
+  background:linear-gradient(110deg,rgba(5,12,8,.72),rgba(22,31,24,.72));
+  border-color:rgba(216,189,130,.23);
+}
+.login-actions{margin-top:23px;gap:12px}
+.btn{
+  min-height:46px;border-radius:7px;
+  padding:12px 23px;font-size:13px;
+  letter-spacing:.25px;
+}
+.primary{
+  background:linear-gradient(115deg,#f0dfb7,#c7a56c 52%,#e5d0a0);
+  border:1px solid rgba(255,244,213,.58);
+  color:#24251d;
+  box-shadow:0 9px 25px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.7);
+}
+.secondary,.watcher,.danger{border-radius:7px}
+.secondary{border-color:rgba(216,189,130,.25);background:rgba(255,255,255,.045)}
+.admin-panel{padding:clamp(24px,4vw,44px)}
+.section-heading,.game-toolbar{
+  padding-bottom:18px;margin-bottom:22px;
+  border-bottom:1px solid rgba(216,189,130,.18);
+}
+.section-heading h2,.game-toolbar h2{font-size:clamp(22px,3vw,29px);color:#f3e8d1}
+.eyebrow{color:#d8bd82;letter-spacing:3.8px}
+.teams{gap:18px}
+.teams fieldset{
+  padding:19px;border-color:rgba(216,189,130,.25);
+  background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(0,0,0,.09));
+}
+.teams input{margin-top:7px}
+.settings-grid{gap:13px}
+.settings-grid label{padding:13px;border-radius:8px;border-color:rgba(216,189,130,.2)}
+.admin-actions{gap:11px;margin-top:23px}
+.codes,.presence,.log-panel{
+  border-radius:9px;border-color:rgba(216,189,130,.2);
+  background:linear-gradient(145deg,rgba(5,13,8,.36),rgba(255,255,255,.025));
+}
+.score-grid{gap:18px}
+.team-score{
+  padding:22px 25px;border-radius:12px;
+  border-color:rgba(216,189,130,.27);
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(216,189,130,.12),transparent 50%),
+    linear-gradient(140deg,rgba(54,70,56,.94),rgba(23,34,27,.98));
+}
+.team-score b{color:#f0e4cb}
+.team-score strong{font:700 44px/1.35 Georgia,serif}
+.game-toolbar{margin:31px 4px 20px;align-items:center}
+.round-pill,.turn-timer{border-radius:7px;padding:9px 16px}
+.table-panel{padding:clamp(20px,3vw,34px)}
+.table-heading{
+  padding:0 5px 17px;margin-bottom:23px;
+  color:#f0e5d0;border-bottom:1px solid rgba(216,189,130,.2);
+  letter-spacing:1px;
+}
+.board{gap:clamp(8px,1.25vw,17px)}
+.card{
+  border-radius:10px;border-color:rgba(224,198,143,.62);
+  box-shadow:0 15px 28px rgba(0,0,0,.38),inset 0 0 0 2px rgba(239,219,177,.12),inset 0 0 0 5px rgba(0,0,0,.16);
+}
+.card:before{inset:7px;border-radius:7px;border-color:rgba(239,220,178,.64)}
+.card:after{font-size:7px;letter-spacing:2px;color:rgba(244,224,183,.8)}
+.card:not(:disabled):hover{
+  transform:translateY(-7px) scale(1.018);
+  box-shadow:0 22px 38px rgba(0,0,0,.48),0 0 25px rgba(216,189,130,.23),inset 0 0 0 2px rgba(255,239,196,.2);
+}
+.signature-credit{margin-top:34px;margin-bottom:15px}
+.signature-credit:before{border-block-color:rgba(216,189,130,.35)}
+.signature-kicker{color:#c7b995}
+.signature-name{color:#f2dfb6;text-shadow:0 0 22px rgba(216,189,130,.2)}
+.signature-number{border-color:rgba(216,189,130,.27);color:#d5c39c}
+.effect-layer,.winner-layer{backdrop-filter:blur(22px)}
+@media(max-width:750px){
+  .topbar{padding:19px 16px}
+  .topbar b{font-size:22px;letter-spacing:5px}
+  main{padding-top:24px}
+  .login-panel{margin:3vh auto}
+  .admin-panel{padding:23px 16px}
+  .table-panel{padding:19px 12px}
+  .board{gap:9px}
+}
+@media(max-width:430px){
+  .brand-mark{width:44px;height:44px}
+  .topbar small{font-size:8px;letter-spacing:1.8px}
+  .top-chip{padding:7px 10px;font-size:9px}
+  .login-panel{padding:34px 16px 27px}
+  .login-panel h1{font-size:42px}
+  .login-actions .btn{flex:1 1 44%;padding-inline:8px}
+  .score-grid{gap:8px}
+  .team-score{padding:15px 12px}
+  .team-score strong{font-size:34px}
+  .table-heading{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .panel,.table-panel{animation:luxPanelEnter .65s ease both}
+  .card{animation:luxCardEnter .45s ease both}
+  .card:nth-child(2n){animation-delay:.035s}
+  .card:nth-child(3n){animation-delay:.07s}
+}
+@keyframes luxPanelEnter{from{opacity:.7;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes luxCardEnter{from{opacity:.65;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
