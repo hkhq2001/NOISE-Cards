@@ -82,7 +82,7 @@ function createBoard() {
   const pairs=Math.floor(normal/2);
   const cards=[];
   const CARD_ART=["https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=480&auto=format&fit=crop","https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=480&auto=format&fit=crop","https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=480&auto=format&fit=crop","https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=480&auto=format&fit=crop","https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=480&auto=format&fit=crop","https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=480&auto=format&fit=crop","https://images.unsplash.com/photo-1501139083538-0139583c060f?w=480&auto=format&fit=crop","https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=480&auto=format&fit=crop"];
-  const images=Array.from({length:pairs},(_,i)=>CARD_ART[i % CARD_ART.length]);
+  const images=Array.from({length:pairs},(_,i)=>(CARD_ART[i] || "https://picsum.photos/seed/noise-deck-"+i+"/480/600"));
   for(let i=0;i<pairs;i++){cards.push({kind:"match",value:i,image:images[i]},{kind:"match",value:i,image:images[i]});}
   if(normal%2) cards.push({kind:"single",value:"single"});
   for(let i=0;i<game.bombs;i++) cards.push({kind:"bomb",value:-5});
