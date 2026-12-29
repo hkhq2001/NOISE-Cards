@@ -18,3 +18,40 @@
 @keyframes bonusPointsFly{0%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.2)}12%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) translateX(min(42vw,380px)) rotate(calc(var(--angle)*-1)) scale(1.25)}}
 @keyframes noiseBonusZoom{0%{opacity:0;transform:scale(.15);filter:blur(14px)}65%{opacity:1;transform:scale(1.12);filter:blur(0)}100%{transform:scale(1)}}
 @keyframes bonusFlash{0%{filter:brightness(3)}100%{filter:brightness(1)}}
+
+
+/* NOISE — cinematic golden bonus reveal */
+.effect-layer.bonus{
+  isolation:isolate;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,220,145,.23) 0,rgba(154,99,46,.12) 19%,transparent 43%),
+    radial-gradient(ellipse at 50% 50%,#342044 0,#151126 48%,#05060d 100%);
+  animation:bonusStageIn .7s cubic-bezier(.16,.8,.2,1) both;
+}
+.effect-layer.bonus:before,.effect-layer.bonus:after{content:"";position:absolute;inset:7%;border:1px solid rgba(244,210,145,.25);border-radius:50%;transform:scale(.5);opacity:0;animation:bonusSeal 2.8s ease-out both;pointer-events:none}
+.effect-layer.bonus:after{inset:15%;animation-delay:.18s;border-color:rgba(255,245,210,.18)}
+.bonus-vignette{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse,transparent 25%,rgba(0,0,0,.25) 70%,rgba(0,0,0,.8) 100%);pointer-events:none}
+.bonus-rays{position:absolute;inset:-60%;z-index:0;opacity:.3;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,222,158,.18) 0deg,transparent 5deg,transparent 15deg);animation:bonusRays 32s linear infinite;mask-image:radial-gradient(circle,black 0,transparent 64%)}
+.bonus-orbit{position:absolute;left:50%;top:50%;width:min(78vw,640px);aspect-ratio:1;border:1px solid rgba(246,211,143,.38);border-radius:50%;z-index:1;box-shadow:0 0 35px rgba(255,202,111,.12),inset 0 0 35px rgba(255,202,111,.08);transform:translate(-50%,-50%) scale(.55) rotateX(68deg);opacity:0;animation:bonusOrbitIn 2.8s cubic-bezier(.12,.7,.2,1) both}
+.bonus-orbit:before,.bonus-orbit:after{content:"";position:absolute;inset:9%;border:1px dashed rgba(255,233,190,.32);border-radius:50%}
+.bonus-orbit:after{inset:23%;border-style:solid;border-color:rgba(120,226,218,.25)}
+.orbit-two{width:min(62vw,500px);transform:translate(-50%,-50%) scale(.6) rotateX(68deg) rotate(35deg);animation-delay:.12s;border-color:rgba(126,224,216,.32)}
+.bonus-crown{position:absolute;z-index:2;top:calc(50% - min(32vw,255px));left:50%;transform:translateX(-50%) scale(.3);font-size:clamp(24px,6vw,46px);color:#ffe8b0;text-shadow:0 0 18px #ffc96c,0 0 45px #d58b40;opacity:0;animation:bonusCrownIn .7s .18s cubic-bezier(.2,1.5,.4,1) forwards}
+.effect-layer.bonus .effect-content{position:relative;z-index:4;width:min(92vw,760px);padding:35px 18px 28px;text-align:center;display:flex;align-items:center;flex-direction:column;color:#fff4d6;text-shadow:0 2px 16px rgba(0,0,0,.65)}
+.bonus-overline{font:700 10px/1.5 Arial,sans-serif;letter-spacing:clamp(3px,1.2vw,7px);color:#e9c98e;margin-bottom:14px;opacity:0;animation:bonusTextIn .5s .15s forwards}
+.effect-layer.bonus #effect-icon{width:clamp(72px,17vw,126px);height:clamp(72px,17vw,126px);display:grid;place-items:center;border-radius:50%;font-size:clamp(42px,10vw,72px);color:#fff0c2;background:radial-gradient(circle at 35% 25%,#fff9df,#d6a85d 33%,#68436d 72%,#1b1731 100%);border:1px solid rgba(255,239,197,.85);box-shadow:0 0 0 7px rgba(242,204,133,.08),0 0 35px rgba(255,207,117,.6),inset 0 0 24px rgba(255,255,255,.5);animation:bonusMedallion .85s .12s cubic-bezier(.16,1.25,.3,1) both}
+.effect-layer.bonus #effect-title{display:block;margin:20px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(45px,12vw,100px);font-weight:900;letter-spacing:clamp(2px,1vw,8px);line-height:1.08;color:#fff0c7;background:linear-gradient(180deg,#fffbe7 5%,#ffe5a2 36%,#c88d48 72%,#fff1c9 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(255,198,95,.45));animation:bonusTitleIn .95s .22s cubic-bezier(.16,.9,.25,1.2) both}
+.effect-layer.bonus #effect-subtitle{margin-top:17px;padding:10px 27px;border:1px solid rgba(255,223,163,.48);border-radius:999px;background:linear-gradient(90deg,rgba(117,75,111,.22),rgba(230,181,101,.18),rgba(117,75,111,.22));font-size:clamp(20px,5vw,35px);font-weight:900;color:#fff9e9;letter-spacing:1px;box-shadow:0 0 28px rgba(255,202,109,.12);animation:bonusTextIn .65s .48s both}
+.bonus-caption{margin-top:19px;font-size:clamp(11px,2.8vw,15px);letter-spacing:2px;color:rgba(238,218,181,.72);animation:bonusTextIn .65s .7s both}
+.bonus-burst{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.bonus-burst i{position:absolute;left:50%;top:50%;font-style:normal;font-family:Georgia,serif;font-weight:900;font-size:clamp(13px,3vw,24px);color:#ffedc1;text-shadow:0 0 12px #f6bd61,0 0 28px #a86b38;animation:bonusPointsFly 2.15s cubic-bezier(.12,.7,.2,1) var(--delay) both}
+@keyframes bonusStageIn{0%{opacity:0;filter:brightness(2.8)}100%{opacity:1;filter:brightness(1)}}
+@keyframes bonusSeal{0%{transform:scale(.45) rotate(-25deg);opacity:0}18%{opacity:.75}100%{transform:scale(1.2) rotate(18deg);opacity:0}}
+@keyframes bonusRays{to{transform:rotate(360deg)}}
+@keyframes bonusOrbitIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.48) rotateX(68deg) rotate(-35deg)}25%{opacity:.8}100%{opacity:.32;transform:translate(-50%,-50%) scale(1) rotateX(68deg) rotate(45deg)}}
+@keyframes bonusCrownIn{to{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes bonusMedallion{0%{opacity:0;transform:translateY(28px) scale(.2) rotate(-35deg);filter:blur(8px)}70%{opacity:1;transform:translateY(-5px) scale(1.12) rotate(5deg);filter:blur(0)}100%{transform:translateY(0) scale(1) rotate(0)}}
+@keyframes bonusTitleIn{0%{opacity:0;transform:translateY(30px) scale(.72);filter:blur(12px)}70%{opacity:1;transform:translateY(-4px) scale(1.04);filter:blur(0)}100%{transform:translateY(0) scale(1)}}
+@keyframes bonusTextIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bonusPointsFly{0%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.1)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) translateX(min(44vw,400px)) rotate(calc(var(--angle)*-1)) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.effect-layer.bonus *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
