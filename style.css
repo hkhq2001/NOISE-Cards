@@ -1887,3 +1887,71 @@ main{
  .top-chip{font-size:9px;padding:6px 8px}
 }
 @media(max-width:360px){.brand-credit{gap:4px}.brand-credit strong{font-size:10px}.top-chip{display:none}}
+
+
+/* Refined brand hierarchy — NOISE first, creator credit as a deliberate signature */
+.topbar{
+ max-width:100%;min-height:104px;padding:15px clamp(18px,4vw,46px);
+ display:flex;align-items:center;gap:16px;
+ border-bottom:1px solid rgba(222,195,139,.2);
+ background:linear-gradient(180deg,rgba(3,10,6,.68),rgba(3,10,6,.12));
+}
+.brand-mark{
+ width:54px;height:54px;flex:0 0 54px;border-radius:15px;
+ background:linear-gradient(145deg,#f6e4b7 0%,#c29a59 52%,#806037 100%);
+ color:#10170f;border:1px solid rgba(255,238,196,.8);
+ box-shadow:0 0 0 4px rgba(212,177,105,.08),0 9px 26px #0008;
+ font:800 30px Georgia,serif;
+}
+.brand-lockup{display:grid;grid-template-columns:auto;align-content:center;gap:3px}
+.brand-lockup b{
+ font:700 27px Georgia,serif!important;letter-spacing:6px!important;
+ line-height:1;color:#f4e6c7;
+}
+.brand-lockup small{
+ font:600 8px Arial,sans-serif!important;letter-spacing:2px!important;
+ color:#98a796!important;line-height:1.4;
+}
+.brand-credit{
+ display:flex;align-items:baseline;gap:8px;margin-top:5px;padding:0;
+ border:0!important;background:none!important;
+ white-space:nowrap;color:#c8c2ae;font-size:10px;line-height:1.2;
+}
+.brand-credit .credit-label{
+ color:#b8c1b2;font-family:Cairo,Arial,sans-serif;font-size:10px;font-weight:600;
+ letter-spacing:.15px;
+}
+.brand-credit strong{
+ color:#ead19b;font:700 13px Georgia,serif!important;letter-spacing:1.7px!important;
+ text-shadow:0 1px 12px rgba(218,183,112,.16);
+}
+.brand-credit i{
+ color:#c7b994;font:600 10px Arial,sans-serif!important;letter-spacing:1.8px!important;
+ border:0!important;padding:0!important;
+}
+.top-chip{
+ margin-inline-start:auto;margin-inline-end:0;
+ border:1px solid rgba(224,195,135,.25);border-radius:4px;
+ padding:7px 12px;color:#ddc58f;background:rgba(214,180,110,.055);
+ font-size:9px;letter-spacing:1px;
+}
+@media(max-width:600px){
+ .topbar{min-height:90px;padding:12px 13px;gap:10px}
+ .brand-mark{width:45px;height:45px;flex-basis:45px;border-radius:13px;font-size:25px}
+ .brand-lockup b{font-size:22px!important;letter-spacing:4px!important}
+ .brand-lockup small{font-size:7px!important;letter-spacing:1.25px!important}
+ .brand-credit{gap:6px;margin-top:5px}
+ .brand-credit .credit-label{font-size:9px}
+ .brand-credit strong{font-size:11px!important;letter-spacing:1px!important}
+ .brand-credit i{font-size:9px!important;letter-spacing:1.1px!important}
+ .top-chip{font-size:8px;padding:6px 8px;white-space:nowrap}
+}
+@media(max-width:370px){
+ .topbar{gap:8px;padding-inline:10px}
+ .brand-mark{width:40px;height:40px;flex-basis:40px}
+ .brand-credit{gap:4px}
+ .brand-credit .credit-label{font-size:8px}
+ .brand-credit strong{font-size:10px!important}
+ .brand-credit i{font-size:8px!important}
+ .top-chip{display:none}
+}
