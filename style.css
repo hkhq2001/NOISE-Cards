@@ -404,3 +404,35 @@ input:focus{border-color:#d7b879;box-shadow:0 0 0 3px rgba(215,184,121,.13),0 0 
  body:before{display:none}
  .card,.btn{transition:none}
 }
+
+
+/* NOISE 02 — seven-card royal table + refined signature */
+.table-panel{padding:clamp(18px,2.8vw,32px);border-color:rgba(224,195,137,.38);box-shadow:0 30px 85px rgba(0,0,0,.42),inset 0 1px rgba(255,245,218,.16),inset 0 0 0 1px rgba(215,184,121,.08)}
+.table-panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 15%,rgba(229,201,151,.035) 50%,transparent 82%);mix-blend-mode:screen}
+.table-heading{position:relative;padding:0 4px 14px;border-bottom:1px solid rgba(215,184,121,.18);margin-bottom:20px;letter-spacing:.35px}
+.board{grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(7px,1.15vw,15px);max-width:100%;margin-inline:auto}
+.card{aspect-ratio:3/4;border-radius:13px;min-height:0}
+.card:before{inset:5px;border-radius:9px;font-size:clamp(15px,2.8vw,32px)}
+.card:after{bottom:6px;font-size:clamp(5px,.62vw,7px);letter-spacing:1px}
+.card:not(:disabled):hover{transform:translateY(-5px) rotateY(3deg) scale(1.012)}
+/* Fine engraved details and a more deliberate luxury hierarchy */
+.topbar{max-width:1240px;padding-top:25px;padding-bottom:24px}
+.topbar:after{content:"";position:absolute;bottom:-1px;left:18%;right:18%;height:1px;background:linear-gradient(90deg,transparent,#d7b87988,transparent)}
+.brand-mark{border-radius:13px;position:relative}
+.brand-mark:after{content:"";position:absolute;inset:4px;border:1px solid rgba(42,34,21,.32);border-radius:9px}
+.panel,.table-panel{box-shadow:0 28px 85px rgba(0,0,0,.38),inset 0 1px rgba(255,244,214,.13),inset 0 0 0 1px rgba(215,184,121,.055)}
+.eyebrow{font-size:9px;letter-spacing:4px}
+.section-heading,.game-toolbar{border-bottom:1px solid rgba(215,184,121,.13);padding-bottom:13px}
+.btn{box-shadow:0 5px 16px rgba(0,0,0,.18);transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.btn:hover{box-shadow:0 10px 24px rgba(0,0,0,.28),0 0 16px rgba(215,184,121,.12)}
+.signature-credit{max-width:1180px;margin:0 auto 24px;padding:15px 20px 24px;text-align:center;color:rgba(215,184,121,.62);font-size:9px;letter-spacing:1.6px}
+.signature-credit span{display:inline-block;padding-top:10px;border-top:1px solid rgba(215,184,121,.18)}
+.signature-credit b{color:#e2c58e;font-weight:700;letter-spacing:2px}
+@media(max-width:750px){
+ .board{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ .card{aspect-ratio:3/4}
+}
+@media(max-width:430px){
+ .board{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .table-panel{padding:15px 10px}
+}
