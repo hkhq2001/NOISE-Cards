@@ -1685,3 +1685,132 @@ main{max-width:1320px;margin:clamp(22px,5vh,62px) auto;padding:0 22px 48px}
  .signature-credit{margin-top:42px}
 }
 @media(max-width:360px){.login-actions{grid-template-columns:1fr}.login-actions .primary,.login-actions .secondary,.login-actions .watcher{grid-column:1;grid-row:auto}}
+
+
+/* NOISE 02 — new editorial login composition */
+body{
+ min-height:100svh;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(198,158,83,.24),transparent 34%),
+  radial-gradient(ellipse at 8% 60%,rgba(47,103,68,.22),transparent 36%),
+  radial-gradient(ellipse at 100% 82%,rgba(121,75,45,.14),transparent 34%),
+  linear-gradient(155deg,#040907 0%,#0c1811 45%,#050a08 100%);
+}
+.ambient{display:none}
+.topbar{
+ max-width:100%;justify-content:center;gap:15px;padding:20px 18px 18px;
+ border-bottom:1px solid rgba(233,206,145,.17);
+ background:linear-gradient(180deg,rgba(0,0,0,.25),transparent);
+}
+.topbar>div:nth-child(2){text-align:right}
+.brand-mark{
+ width:52px;height:52px;border-radius:16px;font-size:30px;
+ background:linear-gradient(145deg,#fff0c3 0%,#c69b58 43%,#5a4729 100%);
+ border:1px solid #f4dda7;box-shadow:0 0 0 4px #d9b56a12,0 12px 35px #0009,0 0 32px #d5ad5a25;
+}
+.topbar b{font:700 25px Georgia,serif;letter-spacing:7px;color:#f5e6c1}
+.topbar small{font-size:9px;letter-spacing:2.4px;color:#a7b5a5}
+.top-chip{display:none}
+main{
+ max-width:100%;min-height:calc(100svh - 94px);margin:0 auto;padding:clamp(28px,6vh,64px) 18px 26px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.login-panel{
+ width:min(100%,540px);max-width:540px;margin:0 auto;padding:116px clamp(22px,6vw,54px) 38px;
+ position:relative;overflow:visible;border-radius:28px;text-align:center;
+ background:
+  linear-gradient(145deg,rgba(22,40,29,.98),rgba(7,16,11,.985) 68%),
+  #0a160f;
+ border:1px solid rgba(225,194,126,.38);
+ box-shadow:0 32px 100px #000b,0 0 0 1px rgba(233,206,145,.08),0 0 0 8px rgba(214,181,112,.035),inset 0 1px #fff2;
+}
+.login-panel:before{
+ content:"N";position:absolute;top:-39px;left:50%;transform:translateX(-50%);
+ width:100px;height:100px;display:grid;place-items:center;
+ border-radius:29px;border:1px solid #f4dfad;
+ background:linear-gradient(145deg,#fff0c5 0%,#c99e5d 45%,#66502d 100%);
+ color:#10170f;font:900 61px Georgia,serif;
+ box-shadow:0 0 0 7px #d9b56a13,0 18px 42px #000b,0 0 36px #d9b56a2a,inset 0 2px #fff9;
+ z-index:2;
+}
+.login-panel:after{
+ content:"";position:absolute;inset:11px;border:1px solid rgba(231,204,145,.14);
+ border-radius:20px;pointer-events:none;z-index:0;
+}
+.login-panel>*{position:relative;z-index:1}
+.login-panel .eyebrow{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ padding:9px 14px;border:0;border-top:1px solid rgba(233,206,145,.35);border-bottom:1px solid rgba(233,206,145,.2);
+ background:linear-gradient(90deg,transparent,rgba(218,187,123,.1),transparent);
+ color:#e7c985;font-size:9px;letter-spacing:2.2px;
+}
+.login-panel h1{
+ margin:20px 0 9px;font-size:clamp(43px,8vw,61px);line-height:1.4;
+ font-family:Marhey,Cairo,sans-serif;color:#fff4dc;
+ text-shadow:0 8px 32px #000b;
+}
+.login-panel h1 span{
+ background:linear-gradient(100deg,#f7e6b7 0%,#c69a54 47%,#b5c8a9 100%);
+ background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.login-panel .muted{
+ max-width:390px;margin:0 auto 28px;color:#b9c4b5;
+ font-size:14px;line-height:2;
+}
+.login-fields{display:grid;gap:12px;max-width:100%;margin:0 auto}
+.login-fields input{
+ width:100%;height:60px;min-height:60px;padding:0 20px;
+ border-radius:10px;border:1px solid rgba(218,185,119,.3);
+ background:linear-gradient(100deg,rgba(2,8,5,.92),rgba(18,34,23,.92));
+ color:#fff4df;font-size:16px;
+ box-shadow:inset 0 3px 12px #0006,0 7px 20px #0002;
+}
+.login-fields input::placeholder{color:#b6b09e}
+.login-fields input:focus{border-color:#f1d79d;box-shadow:0 0 0 3px #e9ce9120,0 8px 24px #0006}
+.login-actions{
+ display:flex;flex-direction:column;gap:10px;
+ max-width:100%;margin:20px auto 0;
+}
+.login-actions .btn{
+ width:100%;min-height:57px;border-radius:10px;padding:12px 18px;
+ font-size:15px;font-weight:900;letter-spacing:.2px;
+}
+.login-actions .primary{
+ order:0;color:#172016;background:linear-gradient(110deg,#f4e3b4,#d0a45e 70%,#b78948);
+ border:1px solid #f8e8bb;box-shadow:0 10px 26px #b88b4333,inset 0 1px #fff;
+}
+.login-actions .secondary{
+ order:1;color:#e9dfc9;background:linear-gradient(100deg,#1a2a20,#101b15);
+ border:1px solid rgba(222,197,144,.38);
+}
+.login-actions .watcher{
+ order:2;color:#c4d9c5;background:rgba(91,139,99,.12);
+ border:1px solid rgba(156,200,167,.35);
+}
+.login-actions .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.message{min-height:22px;margin:12px 0 0;color:#e9ce91}
+.signature-credit{
+ width:min(100%,540px);margin:30px auto 0;padding:15px 0 0;
+ border-top:1px solid rgba(233,206,145,.18);text-align:center;
+}
+.signature-credit:before{content:"✧  N O I S E  ✧";display:block;margin:0 auto 9px;color:#bda36c;font:10px Georgia,serif;letter-spacing:4px}
+.signature-kicker{color:#aeb9a9;font-size:10px;letter-spacing:2px}
+.signature-name{display:block;color:#e9ce91;font:700 16px Georgia,serif;letter-spacing:3px;margin:5px 0}
+.signature-number{color:#8f9c8e;font-size:10px;letter-spacing:2px}
+@media(max-width:600px){
+ .topbar{padding:15px 16px 14px}
+ .brand-mark{width:46px;height:46px;border-radius:14px;font-size:26px}
+ .topbar b{font-size:22px}
+ main{min-height:calc(100svh - 75px);padding:55px 15px 22px;justify-content:center}
+ .login-panel{width:100%;padding:91px 20px 27px;border-radius:23px}
+ .login-panel:before{width:82px;height:82px;top:-34px;border-radius:24px;font-size:51px}
+ .login-panel:after{inset:7px;border-radius:17px}
+ .login-panel .eyebrow{font-size:8px;letter-spacing:1.5px;padding:8px 7px}
+ .login-panel h1{font-size:clamp(39px,10vw,50px);margin:17px 0 8px}
+ .login-panel .muted{font-size:13px;margin-bottom:22px}
+ .login-fields{gap:10px}
+ .login-fields input{height:56px;min-height:56px;font-size:15px}
+ .login-actions{gap:9px;margin-top:16px}
+ .login-actions .btn{min-height:53px;font-size:14px}
+ .signature-credit{margin-top:23px;padding-top:12px}
+}
