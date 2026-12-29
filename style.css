@@ -1814,3 +1814,9 @@ main{
  .login-actions .btn{min-height:53px;font-size:14px}
  .signature-credit{margin-top:23px;padding-top:12px}
 }
+
+
+/* Keep a single N monogram in the header; remove the duplicate login emblem */
+.login-panel:before{content:none!important;display:none!important}
+.login-panel{padding-top:clamp(38px,5vw,58px)!important}
+@media(max-width:600px){.login-panel{padding-top:34px!important}}
