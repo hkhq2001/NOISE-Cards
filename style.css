@@ -232,3 +232,175 @@ input:focus{border-color:#b9aa96;box-shadow:0 0 0 3px rgba(185,170,150,.12)}
 .bonus-caption{color:#968985}
 .bonus-burst i{color:#a88d67;text-shadow:0 0 8px #fff}
 @media(prefers-reduced-motion:reduce){.ambient,.bonus-rays,.winner-sparkles{animation:none}}
+
+
+/* =========================================================
+   NOISE — TRAP THE CARDS 02 | THE ROYAL DECK ART DIRECTION
+   Visual-only layer: game logic and controls remain untouched.
+   ========================================================= */
+:root{
+  --ink:#171d1b;--panel:rgba(27,35,31,.94);--line:rgba(211,180,119,.25);
+  --gold:#d7b879;--pink:#bd8f8b;--cyan:#8cae9e;--violet:#a89a83;
+  --text:#f4eee2;--muted:#b9b1a2;
+}
+html{background:#121916}
+body{
+ color:#f4eee2;
+ background:
+  radial-gradient(ellipse at 50% -12%,rgba(190,151,91,.22),transparent 42%),
+  radial-gradient(ellipse at 0% 55%,rgba(54,91,75,.28),transparent 34%),
+  radial-gradient(ellipse at 100% 88%,rgba(107,70,63,.20),transparent 36%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 1px,transparent 1px 7px),
+  linear-gradient(145deg,#101714 0%,#1b2620 48%,#111916 100%);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;
+ background-image:radial-gradient(rgba(226,197,143,.7) .7px,transparent .9px);
+ background-size:37px 37px;
+ mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+.ambient{opacity:.26;filter:blur(115px)}
+.ambient-one{background:#9b7047}.ambient-two{background:#557c68}
+.topbar{
+ position:relative;border-bottom:1px solid rgba(215,184,121,.22);
+ background:linear-gradient(90deg,transparent,rgba(215,184,121,.045),transparent);
+}
+.brand-mark{
+ border:1px solid rgba(255,238,196,.55);
+ background:linear-gradient(145deg,#f1dba9,#b58c50 55%,#62523b);
+ color:#1a211b;box-shadow:0 0 0 4px rgba(215,184,121,.08),0 9px 28px rgba(0,0,0,.35);
+}
+.topbar b{color:#f7edda;letter-spacing:6px}
+.topbar small{color:#bda982}
+.top-chip{
+ color:#e0c58e;border-color:rgba(215,184,121,.38);
+ background:linear-gradient(135deg,rgba(215,184,121,.13),rgba(255,255,255,.025));
+ box-shadow:inset 0 1px rgba(255,255,255,.08);
+}
+main{position:relative}
+.panel,.table-panel{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,rgba(35,46,39,.97),rgba(21,29,25,.97) 62%,rgba(34,35,29,.96));
+ border:1px solid rgba(215,184,121,.28);border-radius:25px;
+ box-shadow:0 26px 75px rgba(0,0,0,.34),inset 0 1px rgba(255,244,214,.11),inset 0 0 0 5px rgba(255,255,255,.012);
+}
+.panel:before,.table-panel:before{
+ content:"";position:absolute;inset:9px;border:1px solid rgba(215,184,121,.12);
+ border-radius:18px;pointer-events:none;
+}
+.login-panel{
+ max-width:680px;margin:7vh auto;padding:52px 44px 42px;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(190,151,91,.17),transparent 52%),
+  linear-gradient(145deg,rgba(39,49,41,.98),rgba(19,27,23,.98));
+ box-shadow:0 35px 100px rgba(0,0,0,.42),inset 0 1px rgba(255,244,214,.15);
+}
+.login-panel:after{
+ content:"♠  ♦  ♣  ♥";display:block;margin:26px auto 0;padding-top:18px;
+ max-width:230px;border-top:1px solid rgba(215,184,121,.22);
+ color:rgba(215,184,121,.58);font:18px Georgia,serif;letter-spacing:13px;
+}
+.eyebrow{color:#d5b777;letter-spacing:3.5px}
+h1{color:#f5ead5;text-shadow:0 5px 28px rgba(0,0,0,.35)}
+h1 span{
+ background:linear-gradient(100deg,#f4e2b7 0%,#c49b5e 40%,#e7d3a3 70%,#9db4a0 100%);
+ background-clip:text;-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 5px 14px rgba(202,164,99,.16));
+}
+.muted{color:#c4bdad}
+input{
+ color:#f4eee2;background:rgba(9,15,12,.66);border:1px solid rgba(215,184,121,.23);
+ border-radius:13px;box-shadow:inset 0 2px 8px rgba(0,0,0,.2);
+}
+input::placeholder{color:#938d80}
+input:focus{border-color:#d7b879;box-shadow:0 0 0 3px rgba(215,184,121,.13),0 0 20px rgba(215,184,121,.08)}
+.btn{border-radius:12px;letter-spacing:.15px}
+.primary{
+ color:#201e17;background:linear-gradient(115deg,#f0dcae,#c49b5e 54%,#e2c98e);
+ border:1px solid rgba(255,239,196,.62);
+ box-shadow:0 8px 22px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.6);
+}
+.secondary{color:#e7ddca;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(215,184,121,.24)}
+.watcher{color:#b9d0c0;background:rgba(100,139,115,.13);border:1px solid rgba(140,174,158,.3)}
+.danger{color:#dfaaa0;background:rgba(145,75,68,.14);border:1px solid rgba(189,116,103,.3)}
+.message{color:#e2c58d}
+.section-heading h2,.game-toolbar h2{color:#f3e8d4}
+.live-dot{color:#a9c5ad}
+.teams fieldset{border:1px solid rgba(215,184,121,.24);background:rgba(7,14,10,.22)}
+.team-a legend{color:#9fc2ae}.team-b legend{color:#d2a39b}
+.settings-grid label{color:#c1b8a7}
+.codes,.presence,.log-panel{
+ color:#c7bead;background:rgba(8,14,11,.36);border-color:rgba(215,184,121,.17);
+}
+.online{color:#9ed0ad}.offline{color:#d7a39b}
+.score-grid{gap:17px}
+.team-score{
+ border:1px solid rgba(215,184,121,.25);
+ background:linear-gradient(135deg,rgba(58,75,62,.82),rgba(26,36,30,.94));
+ box-shadow:0 12px 28px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08);
+}
+.team-score:first-child{box-shadow:inset 4px 0 #9dbda7,0 12px 28px rgba(0,0,0,.2)}
+.team-score:last-child{box-shadow:inset 4px 0 #c69b8e,0 12px 28px rgba(0,0,0,.2)}
+.team-score strong{background:linear-gradient(90deg,#f3dfb2,#c39b60);background-clip:text;color:transparent}
+.team-score small{color:#bdb4a3}
+.round-pill,.turn-timer{
+ color:#e4c98f;border-color:rgba(215,184,121,.3);
+ background:linear-gradient(120deg,rgba(215,184,121,.13),rgba(255,255,255,.035));
+}
+.turn-timer small{color:#c5baa5}
+.turn-timer.urgent{color:#f0b2a7;border-color:#b96f65;background:rgba(132,54,48,.2)}
+.table-heading{color:#f0e5d1}.table-hint{color:#bcb19e}
+.table-panel{padding:27px}
+.board{gap:14px}
+.card{
+ border:1px solid rgba(226,196,137,.55);border-radius:15px;
+ background:
+  radial-gradient(circle at 50% 45%,rgba(211,178,112,.2),transparent 38%),
+  repeating-linear-gradient(45deg,rgba(232,210,163,.07) 0 1px,transparent 1px 8px),
+  linear-gradient(145deg,#33463a,#18271f 58%,#4b3c2b);
+ box-shadow:0 12px 25px rgba(0,0,0,.34),inset 0 0 0 3px rgba(239,219,177,.10),inset 0 0 0 6px rgba(0,0,0,.15);
+}
+.card:before{
+ content:"✧";inset:7px;border:1px solid rgba(237,215,169,.52);border-radius:10px;
+ color:#e8cf9b;text-shadow:0 0 18px rgba(232,196,124,.42);
+ background:repeating-conic-gradient(from 0deg,rgba(228,200,146,.045) 0 8deg,transparent 8deg 16deg);
+}
+.card:after{content:"N O I S E  •  0 2";color:rgba(244,224,183,.75);font-size:7px;letter-spacing:2px}
+.card:not(:disabled):hover{
+ transform:translateY(-7px) rotateY(4deg) scale(1.015);border-color:#f0d49b;
+ box-shadow:0 19px 34px rgba(0,0,0,.4),0 0 22px rgba(215,184,121,.22),inset 0 0 0 3px rgba(255,239,196,.16);
+}
+.card.revealed{background:#f3eadb;border-color:#e4d3b1;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.card img{padding:4px;border-radius:13px}
+.card.bomb{background:radial-gradient(circle at 50% 35%,#b86d5c,#542b2a 72%,#211c1a);border-color:#c88d79}
+.card.bonus{background:radial-gradient(circle at 50% 30%,#f4dfaa,#bd9554 48%,#56442c 100%);border-color:#f2d69b}
+.log-panel{border-radius:16px}
+.effect-layer,.winner-layer{background:rgba(10,16,13,.94);backdrop-filter:blur(18px)}
+.effect-layer.bomb .effect-content{color:#e6a89a;text-shadow:0 0 26px rgba(177,84,70,.45)}
+.effect-layer.match .effect-content{color:#b8d2b8;text-shadow:0 0 26px rgba(127,174,137,.35)}
+.winner-layer{
+ background:radial-gradient(circle at center,rgba(91,76,48,.96),rgba(26,37,29,.98) 56%,#0c120f 100%);
+}
+.winner-title{
+ background:linear-gradient(90deg,#fff0c9,#d4ad69,#f7e7bd,#9fbaa3,#fff0c9);
+ background-size:250%;background-clip:text;color:transparent;text-shadow:none;
+ filter:drop-shadow(0 8px 25px rgba(0,0,0,.5));
+}
+.winner-kicker,.winner-subtitle{color:#e0c58e}
+.winner-sparkles{opacity:.36}
+.effect-layer.bonus{
+ background:radial-gradient(ellipse at 50% 48%,#79613a 0%,#3a392b 27%,#1b2920 68%,#0c130f 100%);
+}
+.effect-layer.bonus .effect-content{color:#f3e4bd;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.effect-layer.bonus #effect-title{filter:drop-shadow(0 0 18px rgba(221,184,112,.3))}
+.bonus-overline,.bonus-caption{color:#d6bd8c}
+@media(max-width:750px){
+ .login-panel{padding:38px 20px 30px;margin:5vh auto}
+ .table-panel{padding:17px 12px}
+ .board{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ body:before{display:none}
+ .card,.btn{transition:none}
+}
