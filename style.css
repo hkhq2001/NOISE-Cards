@@ -1955,3 +1955,29 @@ main{
  .brand-credit i{font-size:8px!important}
  .top-chip{display:none}
 }
+
+
+/* Creator signature: place the ID directly beneath the name */
+.brand-credit{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-content:center!important;
+ gap:3px!important;
+ margin-top:6px!important;
+ white-space:normal!important;
+}
+.brand-credit .credit-label{line-height:1.25}
+.brand-credit strong{line-height:1.25}
+.brand-credit i{
+ display:block!important;
+ margin:0!important;
+ padding:0!important;
+ font-size:10px!important;
+ line-height:1.2!important;
+ letter-spacing:2px!important;
+}
+@media(max-width:600px){
+ .brand-credit{gap:2px!important;margin-top:5px!important}
+ .brand-credit i{font-size:9px!important}
+}
