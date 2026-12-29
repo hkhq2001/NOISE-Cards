@@ -17,7 +17,7 @@ socket.on("connect",()=>{
   const saved=localStorage.getItem("noiseRole");
   if(saved==="watch"){role="watch";emit("watchLogin");}
   else if(saved==="player"&&localStorage.getItem("noisePlayerName")){role="player";emit("playerLogin",localStorage.getItem("noisePlayerName"));}
-  else if(saved==="admin"&&localStorage.getItem("noiseCode")){role="admin";emit("adminLogin",localStorage.getItem("noiseCode"));}
+  else if(saved==="admin"){localStorage.removeItem("noiseRole");localStorage.removeItem("noiseCode");role=null;}
 });
 socket.on("disconnect",()=>{$("msg").textContent="انقطع الاتصال — جارٍ إعادة الاتصال تلقائياً";});
 function enter(roleName){$("login").hidden=true;$("game").hidden=false;$("admin").hidden=roleName!=="admin";if(roleName==="watch")$("admin").hidden=true;emit("requestState");}
