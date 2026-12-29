@@ -1346,3 +1346,49 @@ main:after{top:42%;right:-2%;transform:rotate(18deg)}
  .signature-credit{padding:21px 12px 15px}
 }
 @media(prefers-reduced-motion:reduce){.login-panel{animation:none!important}.card{will-change:auto}}
+
+
+/* NOISE 02 — premium table ambience, hierarchy and touch feedback */
+:root{scroll-behavior:smooth}
+body{background-image:radial-gradient(ellipse at 50% -12%,rgba(174,137,70,.13),transparent 43%),radial-gradient(ellipse at 4% 52%,rgba(25,76,52,.12),transparent 34%),radial-gradient(ellipse at 96% 76%,rgba(25,76,52,.1),transparent 32%),repeating-linear-gradient(135deg,rgba(255,255,255,.009) 0 1px,transparent 1px 5px)}
+.topbar,.login-panel,.admin-panel,.table-panel,.team-score{backdrop-filter:blur(10px)}
+.topbar{border-bottom-color:rgba(231,202,141,.32)}
+.topbar small{opacity:.82}
+.login-panel{overflow:hidden}
+.login-panel:after{content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid rgba(231,202,141,.13);border-radius:inherit}
+.login-panel h1{text-shadow:0 5px 28px rgba(0,0,0,.62),0 0 35px rgba(212,174,99,.12)}
+.login-fields input,.teams input,.settings-grid input{transition:border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.login-fields input:focus,.teams input:focus,.settings-grid input:focus{border-color:rgba(233,206,145,.82);background-color:rgba(14,22,17,.94);box-shadow:0 0 0 3px rgba(233,206,145,.1),0 8px 20px #0003}
+.btn{position:relative;overflow:hidden}
+.btn:focus-visible{outline:2px solid #fff0bd;outline-offset:3px}
+.btn:active{transform:translateY(1px) scale(.985)}
+.section-heading{border-bottom:1px solid rgba(231,202,141,.16);padding-bottom:11px}
+.presence{scrollbar-color:rgba(231,202,141,.45) rgba(0,0,0,.2);scrollbar-width:thin}
+.presence::-webkit-scrollbar{width:6px}
+.presence::-webkit-scrollbar-thumb{background:rgba(231,202,141,.4);border-radius:8px}
+.table-panel:before{content:"";position:absolute;inset:5px;pointer-events:none;border:1px solid rgba(231,202,141,.11);border-radius:inherit}
+.table-heading{text-shadow:0 2px 12px #0008}
+.card:not(:disabled){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.card:not(:disabled):active{filter:brightness(1.12)}
+.card.revealed{transform:translateY(-2px)}
+.team-score{overflow:hidden}
+.team-score:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 25%,rgba(255,255,255,.035) 50%,transparent 75%);opacity:.7}
+.team-score strong{font-variant-numeric:tabular-nums}
+.turn-timer{border:1px solid rgba(231,202,141,.28);box-shadow:inset 0 1px rgba(255,255,255,.07),0 8px 20px #0004}
+.round-pill{border:1px solid rgba(231,202,141,.24)}
+.message{overflow-wrap:anywhere}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .btn:hover{filter:brightness(1.12)}
+ .card:not(:disabled):hover{filter:brightness(1.08) saturate(1.06)}
+ .table-panel:hover{box-shadow:0 42px 115px rgba(0,0,0,.74),inset 0 1px 0 #fff5d044,inset 0 0 0 1px #d6b36d2b}
+}
+@media(max-width:600px){
+ .topbar,.login-panel,.admin-panel,.table-panel,.team-score{backdrop-filter:none}
+ .login-panel:after{inset:5px}
+ .section-heading{padding-bottom:9px}
+ .table-panel:before{inset:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+ .login-fields input,.teams input,.settings-grid input,.btn{transition:none!important}
+}
