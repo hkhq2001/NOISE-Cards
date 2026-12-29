@@ -1,146 +1,55 @@
-const s = io();
-const $ = id => document.getElementById(id);
-let role = null;
-
-function emit(event, data) { s.emit(event, data); }
-
-function login(nextRole) {
-  role = nextRole;
-  if (nextRole === 'player') {
-    const name = $('playerName').value.trim();
-    if (!name) { $('msg').textContent = 'اكتب اسمك أولاً'; return; }
-    localStorage.setItem('noiseRole', 'player');
-    localStorage.setItem('noisePlayerName', name);
-    emit('playerLogin', name);
-    return;
+const socket=io({transports:["websocket","polling"],reconnection:true});
+const $=id=>document.getElementById(id);
+let role=null,lastEventId=0;
+function emit(name,data){if(!socket.connected){$("msg").textContent="جارٍ الاتصال بالسيرفر…";return;}socket.emit(name,data);}
+function login(nextRole){
+  if(nextRole==="watch"){role="watch";localStorage.setItem("noiseRole","watch");emit("watchLogin");return;}
+  if(nextRole==="player"){
+    const name=$("playerName").value.trim();if(!name){$("msg").textContent="اكتب اسمك أولاً";return;}
+    role="player";localStorage.setItem("noiseRole","player");localStorage.setItem("noisePlayerName",name);localStorage.removeItem("noiseCode");emit("playerLogin",name);return;
   }
-  const code = $('code').value.trim().toUpperCase();
-  localStorage.setItem('noiseRole', nextRole);
-  localStorage.setItem('noiseCode', code);
-  authenticate(nextRole, code);
+  const code=$("code").value.trim().toUpperCase();if(!code){$("msg").textContent="أدخل رمز المشرف";return;}
+  role="admin";localStorage.setItem("noiseRole","admin");localStorage.setItem("noiseCode",code);emit("adminLogin",code);
 }
-
-function authenticate(nextRole, code) {
-  const normalizedCode = String(code || '').trim().toUpperCase();
-  emit(nextRole === 'admin' ? 'adminLogin' : 'watchLogin', normalizedCode);
+socket.on("connect",()=>{
+  const isWatch=location.pathname==="/watch"||new URLSearchParams(location.search).get("watch")==="1";
+  if(isWatch){role="watch";emit("watchLogin");return;}
+  const saved=localStorage.getItem("noiseRole");
+  if(saved==="watch"){role="watch";emit("watchLogin");}
+  else if(saved==="player"&&localStorage.getItem("noisePlayerName")){role="player";emit("playerLogin",localStorage.getItem("noisePlayerName"));}
+  else if(saved==="admin"&&localStorage.getItem("noiseCode")){role="admin";emit("adminLogin",localStorage.getItem("noiseCode"));}
+});
+socket.on("disconnect",()=>{$("msg").textContent="انقطع الاتصال — جارٍ إعادة الاتصال تلقائياً";});
+function enter(roleName){$("login").hidden=true;$("game").hidden=false;$("admin").hidden=roleName!=="admin";if(roleName==="watch")$("admin").hidden=true;emit("requestState");}
+socket.on("auth",d=>{if(!d.ok){$("msg").textContent="رمز المشرف غير صحيح";localStorage.removeItem("noiseRole");localStorage.removeItem("noiseCode");return;}role="admin";enter("admin");$("codes").textContent="رمز المشرف: "+d.admin+" | رابط المشاهدة مفتوح دون رمز: "+location.origin+"/watch";});
+socket.on("playerAuth",ok=>{if(ok){role="player";enter("player");}else{$("msg").textContent="الاسم غير مسجل لدى المشرف";localStorage.removeItem("noiseRole");localStorage.removeItem("noisePlayerName");}});
+socket.on("watchAuth",ok=>{if(ok){role="watch";enter("watch");}else $("msg").textContent="تعذر فتح المشاهدة";});
+function config(){emit("configure",{teams:[{name:$("t1").value.trim(),players:[$("a1").value.trim(),$("a2").value.trim()]},{name:$("t2").value.trim(),players:[$("b1").value.trim(),$("b2").value.trim()]}],rounds:$("rounds").value,cards:$("cards").value,bombs:$("bombs").value,bonuses:$("bonuses").value});}
+socket.on("configError",m=>$("msg").textContent=m);
+socket.on("state",g=>{
+  if($("game").hidden)return;
+  $("scores").innerHTML=g.teams.map((t,i)=>'<article class="team-score"><b>'+esc(t.name)+'</b><strong>'+t.score+'</strong><small>'+t.players.map(esc).join(" • ")+'</small></article>').join("");
+  $("turn").textContent=g.status==="playing"?"الدور الآن: "+g.turn:(g.status==="finished"?"انتهت المواجهة":g.status==="roundEnd"?"انتهت الجولة":"بانتظار بدء اللعبة");
+  $("round-pill").textContent="ROUND "+String(g.round).padStart(2,"0")+" / "+String(g.rounds).padStart(2,"0");
+  $("board").innerHTML=g.board.map(c=>{
+    const disabled=c.gone||c.up||g.status!=="playing"||role!=="player";
+    let face=c.up&&c.kind==="match"&&c.image?'<img src="'+esc(c.image)+'" alt="صورة البطاقة">':c.up&&c.kind==="bomb"?"💣":c.up&&c.kind==="bonus"?"+"+c.value+" ✨":c.up?"✦":"";
+    const special=c.up&&c.kind==="bomb"?" bomb":c.up&&c.kind==="bonus"?" bonus":"";
+    return '<button class="card'+(c.up?" revealed":"")+(c.gone?" gone":"")+special+'" data-id="'+c.id+'" '+(disabled?"disabled":"")+' aria-label="بطاقة"><span>'+face+'</span></button>';
+  }).join("");
+  $("log").textContent=role==="admin"?g.log.join(" • "):"";
+  if($("presence")){$("presence").innerHTML='<div class="presence-person"><span>المشرف</span><b class="'+(g.presence.admin?"online":"offline")+'">'+(g.presence.admin?"متصل":"غير متصل")+'</b></div>'+g.presence.players.map(p=>'<div class="presence-person"><span>'+esc(p.name)+'</span><b class="'+(p.online?"online":"offline")+'">'+(p.online?"متصل":"غير متصل")+'</b></div>').join("")+'<small>المشاهدون: '+g.presence.watchers+'</small>';}
+  if(g.event&&g.event.id>lastEventId){lastEventId=g.event.id;showEvent(g.event,g.teams);}
+  if(g.status==="finished"&&g.winner){$("winner-title").textContent=g.winner;$("winner").classList.add("show");}
+  else $("winner").classList.remove("show");
+});
+function showEvent(e,teams){
+  if(!["bomb","bonus","match"].includes(e.type))return;
+  const el=$("effect");el.className="effect-layer show "+e.type;
+  $("effect-icon").textContent=e.type==="bomb"?"💣":e.type==="bonus"?"🎁":"✨";
+  $("effect-title").textContent=e.type==="bomb"?"انفجرت القنبلة!":e.type==="bonus"?"بونس إضافي!":"وجدت الزوج!";
+  $("effect-subtitle").textContent=e.type==="bomb"?"−5 نقاط":e.type==="bonus"?"+"+e.value+" نقطة":"+"+e.value+" نقاط";
+  setTimeout(()=>el.classList.remove("show"),1450);
 }
-
-s.on('connect', () => {
-  const savedRole = localStorage.getItem('noiseRole');
-  const savedCode = localStorage.getItem('noiseCode');
-  const savedName = localStorage.getItem('noisePlayerName');
-  if (savedRole === 'player' && savedName) {
-    role = 'player';
-    emit('playerLogin', savedName);
-  } else if (savedRole && savedCode) {
-    role = savedRole;
-    authenticate(savedRole, savedCode);
-  }
-});
-
-s.on('disconnect', () => {
-  $('msg').textContent = 'انقطع الاتصال مؤقتًا — جارٍ إعادة الاتصال تلقائيًا';
-});
-
-function showGame() {
-  $('login').hidden = true;
-  $('game').hidden = false;
-  $('admin').hidden = role !== 'admin';
-  emit('requestState');
-}
-
-s.on('auth', data => {
-  if (!data.ok) {
-    localStorage.removeItem('noiseRole');
-    localStorage.removeItem('noiseCode');
-    $('msg').textContent = 'رمز الدخول غير صحيح';
-    return;
-  }
-  role = 'admin';
-  $('login').hidden = true;
-  $('admin').hidden = false;
-  $('game').hidden = false;
-  $('codes').innerHTML = 'رمز المشرف: ' + escapeHtml(data.admin) +
-    '<br>رمز المشاهدة: ' + escapeHtml(data.watch) + '<br>دخول اللاعبين بالاسم فقط دون رمز.';
-  emit('requestState');
-});
-
-s.on('playerAuth', ok => {
-  if (ok) { role = 'player'; $('login').hidden = true; $('game').hidden = false; $('admin').hidden = true; emit('requestState'); }
-  else { localStorage.removeItem('noiseRole'); localStorage.removeItem('noiseCode'); localStorage.removeItem('noisePlayerName'); $('msg').textContent = 'الاسم غير مسجل في إعدادات المشرف'; }
-});
-
-s.on('watchAuth', ok => {
-  if (ok) { role = 'watch'; $('login').hidden = true; $('game').hidden = false; $('admin').hidden = true; emit('requestState'); }
-  else $('msg').textContent = 'رمز مشاهدة غير صحيح';
-});
-
-s.on('configError', message => { $('msg').textContent = message; });
-
-function config() {
-  emit('configure', {
-    teams: [
-      { name: $('t1').value.trim() || 'الفريق الأول', players: [$('a1').value.trim(), $('a2').value.trim()] },
-      { name: $('t2').value.trim() || 'الفريق الثاني', players: [$('b1').value.trim(), $('b2').value.trim()] }
-    ],
-    rounds: $('rounds').value,
-    pairs: $('pairs').value,
-    bombs: $('bombs').value,
-    bonuses: $('bonuses').value
-  });
-}
-
-s.on('state', game => {
-  if ($('game').hidden) return;
-  $('scores').innerHTML = game.teams.map(team =>
-    '<article><b>' + escapeHtml(team.name) + '</b><strong>' + team.score +
-    '</strong><small>' + team.players.map(escapeHtml).join(' • ') + '</small></article>'
-  ).join('');
-
-  const suffix = game.status === 'roundEnd' ? ' — انتهت الجولة' :
-    game.status === 'finished' ? ' — انتهت المواجهة' : '';
-  $('turn').textContent = 'الجولة ' + game.round + '/' + game.rounds +
-    ' — الدور: ' + game.turn + suffix;
-  $('log').hidden = role !== 'admin';
-  if (window.noiseTurnClock) clearInterval(window.noiseTurnClock);
-  const updateClock = () => {
-    const seconds = game.turnEndsAt ? Math.max(0, Math.ceil((game.turnEndsAt - Date.now()) / 1000)) : 0;
-    $('turn').textContent = 'الجولة ' + game.round + '/' + game.rounds +
-      ' — الدور: ' + game.turn + (game.status === 'playing' ? ' — الوقت المتبقي: ' + seconds + ' ثانية' : suffix);
-  };
-  updateClock();
-  if (game.status === 'playing' && game.turnEndsAt) {
-    window.noiseTurnClock = setInterval(updateClock, 250);
-  }
-
-  $('board').innerHTML = game.board.map(card => {
-    const label = card.gone ? '' : card.up ?
-      (card.kind === 'bomb' ? '💣' : card.kind === 'bonus' ? '+' + card.value + ' 🎁' : String(card.value + 1)) : '?';
-    const disabled = card.gone || card.up || game.status !== 'playing' || role !== 'player';
-    return '<button type="button" class="card ' + (card.gone ? 'gone' : '') + (card.up ? ' revealed' : '') + '"' +
-      ' data-card-id="' + card.id + '"' + (disabled ? ' disabled' : '') +
-      ' aria-label="' + (card.gone ? 'بطاقة مستخدمة' : card.up ? 'بطاقة مكشوفة' : 'اكشف البطاقة') + '">' +
-      '<span class="card-content">' + label + '</span></button>';
-  }).join('');
-  $('log').innerHTML = game.log.map(escapeHtml).join('<br>');
-  if ($('presence')) {
-    const people = game.presence.players.map(p =>
-      '<div class="presence-person"><span>' + escapeHtml(p.name) + '</span><b class="' + (p.online ? 'online' : 'offline') + '">' + (p.online ? 'متصل' : 'خرج من الصفحة') + '</b></div>'
-    ).join('');
-    $('presence').innerHTML = '<div class="presence-person"><span>المشرف</span><b class="' +
-      (game.presence.admin ? 'online' : 'offline') + '">' + (game.presence.admin ? 'متصل' : 'غير متصل') +
-      '</b></div>' + people + '<small>المشاهدون المتصلون: ' + game.presence.watchers + '</small>';
-  }
-});
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, ch => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[ch]);
-}
-
-$('board').addEventListener('click', event => {
-  const card = event.target.closest('button[data-card-id]');
-  if (!card || card.disabled || role !== 'player') return;
-  emit('flip', Number(card.dataset.cardId));
-});
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("board").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b&&!b.disabled&&role==="player")emit("flip",Number(b.dataset.id));});
