@@ -81,7 +81,8 @@ function createBoard() {
   const normal=Math.max(2,game.cardCount-specials);
   const pairs=Math.floor(normal/2);
   const cards=[];
-  const CARD_ART=["/public/fantasy/phoenix.svg","/public/fantasy/castle.svg","/public/fantasy/dragon.svg","/public/fantasy/underwater.svg","/public/fantasy/forest.svg","/public/fantasy/astrolabe.svg","/public/fantasy/spellbook.svg","/public/fantasy/portal.svg"];
+  const ART_VERSION="20261229b";
+  const CARD_ART=["phoenix","castle","dragon","underwater","forest","astrolabe","spellbook","portal"].map(name=>"/public/fantasy/"+name+".svg?v="+ART_VERSION);
   const images=Array.from({length:pairs},(_,i)=>(CARD_ART[i] || "https://picsum.photos/seed/noise-deck-"+i+"/480/600"));
   for(let i=0;i<pairs;i++){cards.push({kind:"match",value:i,image:images[i]},{kind:"match",value:i,image:images[i]});}
   if(normal%2) cards.push({kind:"single",value:"single"});
