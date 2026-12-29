@@ -1297,3 +1297,52 @@ main{max-width:1400px;padding-top:clamp(34px,5vw,70px)}
 @media(prefers-reduced-motion:reduce){
  .login-fields input,.btn,.teams fieldset,.team-score{transition:none!important}
 }
+
+
+/* NOISE 02 — signature atmosphere and final interaction polish */
+body{background-attachment:fixed}
+main{position:relative;isolation:isolate}
+main:before,main:after{content:"✧";position:absolute;z-index:-1;pointer-events:none;color:rgba(231,202,141,.22);font:clamp(70px,12vw,150px) Georgia,serif;text-shadow:0 0 45px rgba(216,177,98,.12)}
+main:before{top:7%;left:-2%;transform:rotate(-16deg)}
+main:after{top:42%;right:-2%;transform:rotate(18deg)}
+.topbar b{position:relative}
+.topbar b:after{content:"";position:absolute;right:0;left:0;bottom:-7px;height:1px;background:linear-gradient(90deg,transparent,rgba(231,202,141,.55),transparent)}
+.login-panel .eyebrow{box-shadow:inset 0 1px rgba(255,255,255,.08),0 7px 20px #0003}
+.login-panel .muted{line-height:2}
+.login-fields input::placeholder{color:#b6ad98}
+.login-fields input:focus-visible,.teams input:focus-visible,.settings-grid input:focus-visible{outline:2px solid rgba(240,209,139,.75);outline-offset:2px}
+.admin-panel .section-heading{align-items:center}
+.settings-grid label{font-weight:700}
+.settings-grid input{font-weight:700;color:#fff3d7}
+.admin-actions{padding-top:4px}
+.admin-actions .btn{min-height:48px}
+.score-grid{perspective:900px}
+.team-score:first-child{border-top:2px solid rgba(156,200,167,.7)}
+.team-score:last-child{border-top:2px solid rgba(233,206,145,.7)}
+.game-toolbar .eyebrow{font-size:9px}
+.table-panel{position:relative}
+.table-panel .table-heading{font-weight:900}
+.board .card{will-change:transform}
+.card.bomb:before{color:#ffe0cf;text-shadow:0 0 15px #ff785f}
+.card.bonus:before{color:#fff3c8;text-shadow:0 0 18px #fff0bd}
+.effect-layer .bonus-overline{font-weight:900}
+.winner-layer{border:1px solid rgba(231,202,141,.35)}
+.winner-title{filter:drop-shadow(0 10px 28px rgba(0,0,0,.55))}
+.signature-credit{position:relative;padding:25px 18px 18px;border-top:1px solid rgba(231,202,141,.18)}
+.signature-credit:before{content:"";position:absolute;top:-2px;left:30%;right:30%;height:2px;background:linear-gradient(90deg,transparent,#e7ca8d,transparent)}
+.signature-kicker{letter-spacing:2px}
+@media(prefers-reduced-motion:no-preference){
+ .login-panel{animation:luxPanelEnter .75s cubic-bezier(.2,.8,.2,1) both,royalPanelBreath 9s ease-in-out 1s infinite}
+ .card:not(:disabled){transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s,filter .28s}
+ .team-score{transition:transform .25s ease,border-color .25s,box-shadow .25s}
+}
+@keyframes royalPanelBreath{
+ 0%,100%{box-shadow:0 40px 110px #000c,0 0 0 7px #c9a35b12,0 0 60px #b88b3c20,inset 0 1px #fff5d044}
+ 50%{box-shadow:0 44px 118px #000d,0 0 0 8px #c9a35b18,0 0 78px #b88b3c2b,inset 0 1px #fff5d055}
+}
+@media(max-width:600px){
+ main:before{top:2%;left:-7%;font-size:72px}
+ main:after{top:38%;right:-7%;font-size:72px}
+ .signature-credit{padding:21px 12px 15px}
+}
+@media(prefers-reduced-motion:reduce){.login-panel{animation:none!important}.card{will-change:auto}}
