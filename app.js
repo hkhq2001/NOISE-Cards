@@ -1,6 +1,6 @@
 const socket=io({transports:["websocket","polling"],reconnection:true});
 const $=id=>document.getElementById(id);
-let role=null,lastEventId=0;
+let role=null,lastEventId=0,turnDeadline=null;
 function emit(name,data){if(!socket.connected){$("msg").textContent="جارٍ الاتصال بالسيرفر…";return;}socket.emit(name,data);}
 function login(nextRole){
   if(nextRole==="watch"){role="watch";localStorage.setItem("noiseRole","watch");emit("watchLogin");return;}
@@ -31,6 +31,7 @@ socket.on("state",g=>{
   $("scores").innerHTML=g.teams.map((t,i)=>'<article class="team-score"><b>'+esc(t.name)+'</b><strong>'+t.score+'</strong><small>'+t.players.map(esc).join(" • ")+'</small></article>').join("");
   $("turn").textContent=g.status==="playing"?"الدور الآن: "+g.turn:(g.status==="finished"?"انتهت المواجهة":g.status==="roundEnd"?"انتهت الجولة":"بانتظار بدء اللعبة");
   $("round-pill").textContent="ROUND "+String(g.round).padStart(2,"0")+" / "+String(g.rounds).padStart(2,"0");
+  turnDeadline=g.turnEndsAt||null;updateCountdown();
   $("board").innerHTML=g.board.map(c=>{
     const disabled=c.gone||c.up||g.status!=="playing"||role!=="player";
     let face=c.up&&c.kind==="match"&&c.image?'<img src="'+esc(c.image)+'" alt="صورة البطاقة">':c.up&&c.kind==="bomb"?"💣":c.up&&c.kind==="bonus"?"+"+c.value+" ✨":c.up?"✦":"";
@@ -53,3 +54,11 @@ function showEvent(e,teams){
 }
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 $("board").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b&&!b.disabled&&role==="player")emit("flip",Number(b.dataset.id));});
+
+function updateCountdown(){
+  const chip=$("turn-timer"),value=$("timer-value");if(!chip||!value)return;
+  if(!turnDeadline){value.textContent="15";chip.classList.remove("urgent");return;}
+  const left=Math.max(0,Math.ceil((turnDeadline-Date.now())/1000));
+  value.textContent=String(left);chip.classList.toggle("urgent",left<=5);
+}
+setInterval(updateCountdown,200);
