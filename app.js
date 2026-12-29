@@ -34,8 +34,8 @@ socket.on("state",g=>{
   turnDeadline=g.turnEndsAt||null;updateCountdown();
   $("board").innerHTML=g.board.map(c=>{
     const disabled=c.gone||c.up||g.status!=="playing"||role!=="player";
-    let face=c.up&&c.kind==="match"&&c.image?'<img src="'+esc(c.image)+'" alt="صورة البطاقة">':c.up&&c.kind==="bomb"?"💣":c.up&&c.kind==="bonus"?"+"+c.value+" ✨":c.up?"✦":"";
-    const special=c.up&&c.kind==="bomb"?" bomb":c.up&&c.kind==="bonus"?" bonus":"";
+    let face=c.up&&c.kind==="match"&&c.image?'<img src="'+esc(c.image)+'" alt="صورة البطاقة">':c.up&&c.kind==="bomb"?"💣":c.up&&c.kind==="bonus"?"NOISE":c.up?"✦":"";
+    const special=c.kind==="bomb"?" bomb":c.kind==="bonus"?" bonus":"";
     return '<button class="card'+(c.up?" revealed":"")+(c.gone?" gone":"")+special+'" data-id="'+c.id+'" '+(disabled?"disabled":"")+' aria-label="بطاقة"><span>'+face+'</span></button>';
   }).join("");
   $("log").textContent=role==="admin"?g.log.join(" • "):"";
@@ -47,10 +47,10 @@ socket.on("state",g=>{
 function showEvent(e,teams){
   if(!["bomb","bonus","match"].includes(e.type))return;
   const el=$("effect");el.className="effect-layer show "+e.type;
-  $("effect-icon").textContent=e.type==="bomb"?"💣":e.type==="bonus"?"🎁":"✨";
-  $("effect-title").textContent=e.type==="bomb"?"انفجرت القنبلة!":e.type==="bonus"?"بونس إضافي!":"وجدت الزوج!";
-  $("effect-subtitle").textContent=e.type==="bomb"?"−5 نقاط":e.type==="bonus"?"+"+e.value+" نقطة":"+"+e.value+" نقاط";
-  setTimeout(()=>el.classList.remove("show"),1450);
+  $("effect-icon").textContent=e.type==="bomb"?"💣":e.type==="bonus"?"✦":"✨";
+  $("effect-title").textContent=e.type==="bomb"?"انفجرت القنبلة!":e.type==="bonus"?"NOISE":"وجدت الزوج!";
+  $("effect-subtitle").textContent=e.type==="bomb"?"−5 نقاط":e.type==="bonus"?"+"+e.value+" نقطة ربح":"+"+e.value+" نقاط";
+  const burst=$("bonus-burst");if(burst){burst.innerHTML="";if(e.type==="bonus"){for(let i=0;i<24;i++){const p=document.createElement("i");p.textContent="+"+e.value;p.style.setProperty("--angle",(i*15)+"deg");p.style.setProperty("--delay",(Math.random()*.28)+"s");burst.appendChild(p);}}}\n  setTimeout(()=>el.classList.remove("show"),e.type==="bonus"?2700:1450);
 }
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 $("board").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b&&!b.disabled&&role==="player")emit("flip",Number(b.dataset.id));});
