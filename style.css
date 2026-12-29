@@ -1037,3 +1037,87 @@ main{max-width:1400px;padding-top:clamp(34px,5vw,70px)}
  .login-panel:after{font-size:7px;letter-spacing:1.4px}
  .table-heading:after{letter-spacing:5px}
 }
+
+
+/* NOISE 02 — ornamental finishing layer */
+.login-panel{
+ background-image:
+  radial-gradient(circle at 50% 44%,rgba(213,177,105,.11),transparent 34%),
+  linear-gradient(145deg,#1a3021,#07110b 65%,#18261a);
+}
+.login-panel:before{
+ background:
+  linear-gradient(90deg,transparent 12%,rgba(231,202,141,.12) 50%,transparent 88%) top/100% 1px no-repeat,
+  linear-gradient(90deg,transparent 12%,rgba(231,202,141,.12) 50%,transparent 88%) bottom/100% 1px no-repeat;
+}
+.login-panel .eyebrow:before,.login-panel .eyebrow:after{
+ content:"✧";color:#f0d18b;margin:0 10px;font:12px Georgia,serif;
+}
+.section-heading,.game-toolbar{position:relative}
+.section-heading:after,.game-toolbar:after{
+ content:"";position:absolute;bottom:-2px;right:0;width:clamp(70px,14vw,150px);height:2px;
+ background:linear-gradient(90deg,transparent,#f0d18b);
+ box-shadow:0 0 12px #d8bd8244;
+}
+.teams fieldset{position:relative;overflow:hidden}
+.teams fieldset:before{
+ content:"✧";position:absolute;left:12px;bottom:5px;
+ color:rgba(231,202,141,.17);font:30px Georgia,serif;pointer-events:none;
+}
+.settings-grid label{transition:border-color .25s,background .25s,transform .25s}
+.settings-grid label:focus-within{
+ border-color:#e8c982;background:rgba(216,189,130,.10);transform:translateY(-2px);
+}
+.team-score{overflow:hidden}
+.team-score:after{
+ content:"♛";position:absolute;left:18px;bottom:-25px;
+ color:rgba(231,202,141,.075);font:100px Georgia,serif;line-height:1;
+ pointer-events:none;
+}
+.table-panel{background-image:
+ radial-gradient(ellipse at 50% 50%,rgba(183,145,75,.09),transparent 55%),
+ linear-gradient(135deg,rgba(33,52,38,.98),rgba(9,19,13,.99) 48%,rgba(25,34,23,.98));
+}
+.table-heading>span:first-child{letter-spacing:1.5px}
+.card{
+ background-image:
+  radial-gradient(circle at 50% 42%,rgba(72,135,87,.27),transparent 45%),
+  repeating-linear-gradient(0deg,transparent 0 5px,rgba(238,216,170,.018) 6px,transparent 7px),
+  linear-gradient(145deg,#1b3c28,#07130c 72%);
+}
+.card:focus-visible{outline:2px solid #fff0bd;outline-offset:5px}
+.card:disabled{filter:saturate(.82)}
+.card.revealed:after{
+ content:"NOISE  •  REVEALED";color:#9b8154;text-shadow:none;
+}
+.round-pill{box-shadow:inset 0 1px #fff2,0 5px 15px #0003}
+.turn-timer{box-shadow:inset 0 1px #fff2,0 5px 15px #0003}
+.signature-credit{
+ background:linear-gradient(90deg,transparent,rgba(216,189,130,.035),transparent);
+}
+.signature-credit:before{box-shadow:0 0 16px rgba(216,189,130,.13)}
+@media(prefers-reduced-motion:no-preference){
+ .brand-mark{animation:royalMarkGlow 4.5s ease-in-out infinite}
+ .top-chip:after{
+  content:"";position:absolute;top:-40%;left:-45%;width:30%;height:180%;
+  background:linear-gradient(90deg,transparent,rgba(255,241,204,.2),transparent);
+  transform:rotate(25deg);animation:royalChipShine 7s ease-in-out infinite;
+ }
+ .card:not(:disabled){transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,filter .3s}
+}
+@keyframes royalMarkGlow{
+ 0%,100%{box-shadow:0 0 0 1px #f6dfad,0 0 0 5px rgba(216,177,98,.1),0 15px 36px #000a,inset 0 2px 2px #fff9}
+ 50%{box-shadow:0 0 0 1px #fff0c5,0 0 0 7px rgba(216,177,98,.16),0 15px 42px #000a,0 0 25px #d8bd8244,inset 0 2px 2px #fff9}
+}
+@keyframes royalChipShine{
+ 0%,65%,100%{left:-45%;opacity:0}
+ 72%{opacity:1}
+ 88%{left:125%;opacity:0}
+}
+@media(max-width:600px){
+ .team-score:after{font-size:76px;bottom:-17px}
+ .login-panel .eyebrow:before,.login-panel .eyebrow:after{margin:0 5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .brand-mark,.top-chip:after{animation:none!important}
+}
