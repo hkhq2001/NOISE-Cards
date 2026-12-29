@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17102d"><title>NOISE | بطاقات</title><link rel="stylesheet" href="/style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f2eb"><title>NOISE | فخ البطاقات 2</title><link rel="stylesheet" href="/style.css"></head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-<header class="topbar"><div class="brand-mark">N</div><div><b>NOISE</b><small>THE CARD GAME</small></div><span class="top-chip">NOISE CARDS</span></header>
+<header class="topbar"><div class="brand-mark">N</div><div><b>NOISE</b><small>TRAP THE CARDS · EDITION 02</small></div><span class="top-chip">فخ البطاقات 2</span></header>
 <main>
 <section id="login" class="panel login-panel">
-  <div class="eyebrow">A NEW WORLD OF CARDS</div><h1>اكتشف <span>الأزواج</span></h1><p class="muted">قلب البطاقات، اجمع الأزواج، واجمع النقاط لفريقك.</p>
+  <div class="eyebrow">NOISE · THE PREMIUM CARD EXPERIENCE</div><h1>فخ <span>البطاقات 2</span></h1><p class="muted">كل بطاقة تخفي مفاجأة… اكشف الأزواج واجمع النقاط لفريقك.</p>
   <div class="login-fields"><input id="code" placeholder="رمز المشرف" autocomplete="off"><input id="playerName" placeholder="اسم اللاعب المسجل" autocomplete="name"></div>
   <div class="login-actions"><button class="btn primary" onclick="login('admin')">دخول المشرف</button><button class="btn secondary" onclick="login('player')">دخول لاعب</button><button class="btn watcher" onclick="login('watch')">مشاهدة مباشرة ↗</button></div>
   <p id="msg" class="message"></p>
 </section>
 <section id="admin" class="panel admin-panel" hidden>
-  <div class="section-heading"><div><div class="eyebrow">CONTROL ROOM</div><h2>إعداد المواجهة</h2></div><span class="live-dot">ADMIN</span></div>
+  <div class="section-heading"><div><div class="eyebrow">NOISE · GAME MANAGEMENT</div><h2>إعداد المواجهة</h2></div><span class="live-dot">ADMIN</span></div>
   <div class="teams">
     <fieldset class="team-a"><legend>الفريق A</legend><input id="t1" placeholder="اسم الفريق A" value="الفريق A"><input id="a1" placeholder="اللاعب الأول"><input id="a2" placeholder="اللاعب الثاني"></fieldset>
     <fieldset class="team-b"><legend>الفريق B</legend><input id="t2" placeholder="اسم الفريق B" value="الفريق B"><input id="b1" placeholder="اللاعب الأول"><input id="b2" placeholder="اللاعب الثاني"></fieldset>
@@ -23,7 +23,7 @@
 </section>
 <section id="game" hidden>
   <div id="scores" class="score-grid"></div>
-  <div class="game-toolbar"><div><div class="eyebrow">CURRENT TURN</div><h2 id="turn">بانتظار بدء اللعبة</h2></div><div class="turn-timer" id="turn-timer"><span>⏱</span><b id="timer-value">15</b><small>ثانية</small></div><div class="round-pill" id="round-pill">ROUND 01</div></div>
+  <div class="game-toolbar"><div><div class="eyebrow">NOISE · LIVE MATCH</div><h2 id="turn">بانتظار بدء اللعبة</h2></div><div class="turn-timer" id="turn-timer"><span>⏱</span><b id="timer-value">15</b><small>ثانية</small></div><div class="round-pill" id="round-pill">ROUND 01</div></div>
   <div class="table-panel"><div class="table-heading"><span>طاولة البطاقات</span><span class="table-hint">اختر بطاقتين للعثور على الزوج</span></div><div id="board" class="board"></div></div>
   <div id="log" class="log-panel"></div>
 </section>
