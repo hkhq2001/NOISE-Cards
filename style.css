@@ -940,3 +940,100 @@ main{max-width:1400px;padding-top:clamp(34px,5vw,70px)}
  .card:before{inset:5px;font-size:clamp(23px,8vw,37px)}
  .card:after{letter-spacing:1px;font-size:5px}
 }
+
+
+/* NOISE 02 — engraved micro-details and layered ornamentation */
+:root{
+ --ornament-gold:#e7ca8d;
+ --ornament-dim:rgba(231,202,141,.32);
+}
+.topbar{
+ position:relative;
+}
+.topbar:after{
+ content:"";position:absolute;bottom:-2px;left:8%;right:8%;height:3px;
+ background:linear-gradient(90deg,transparent,#80602d 12%,#f2d99f 50%,#80602d 88%,transparent);
+ opacity:.8;
+}
+.brand-mark{position:relative}
+.brand-mark:after{
+ content:"✦";position:absolute;right:-7px;top:-8px;color:#fff0c7;
+ font:14px Georgia,serif;text-shadow:0 0 12px #e6c47b;
+}
+.top-chip{position:relative;overflow:hidden}
+.top-chip:before{
+ content:"";display:inline-block;width:5px;height:5px;margin:0 0 2px 8px;
+ border:1px solid #f0d18b;transform:rotate(45deg);box-shadow:0 0 9px #f0d18b;
+}
+.login-panel:after{
+ content:"✧     NOISE  •  PRIVATE GAME  •  EST. 2026     ✧";
+ display:block;margin:30px auto 0;padding:13px 8px 0;max-width:420px;
+ border-top:1px solid rgba(231,202,141,.28);
+ color:rgba(239,216,169,.7);font:9px Georgia,serif;letter-spacing:2.2px;
+}
+.login-panel h1{position:relative}
+.login-panel h1:after{
+ content:"";display:block;width:84px;height:2px;margin:15px auto 0;
+ background:linear-gradient(90deg,transparent,#f0d18b,transparent);
+ box-shadow:0 0 12px #d7b66d66;
+}
+.eyebrow{position:relative;text-shadow:0 0 15px #d8bd8240}
+.panel,.table-panel{outline:1px solid rgba(226,190,111,.11);outline-offset:5px}
+.section-heading h2:after,.game-toolbar h2:after{
+ content:"  ✧";color:#d8bd82;font:15px Georgia,serif;vertical-align:middle;
+}
+.teams fieldset{box-shadow:inset 0 0 22px #0003,0 7px 18px #0002}
+.teams legend{padding:0 12px;text-shadow:0 0 12px #d8bd8240}
+.settings-grid label{position:relative;box-shadow:inset 0 1px #fff1,0 5px 15px #0002}
+.settings-grid label:before{
+ content:"";display:block;width:19px;height:2px;margin-bottom:8px;
+ background:linear-gradient(90deg,#f0d18b,transparent);
+}
+.codes,.presence,.log-panel{position:relative}
+.codes:before,.presence:before,.log-panel:before{
+ content:"✧";position:absolute;top:7px;left:11px;color:#d8bd82;font:13px Georgia,serif;
+}
+.team-score{isolation:isolate}
+.team-score:before{
+ content:"";position:absolute;inset:7px;z-index:-1;pointer-events:none;
+ border:1px solid rgba(231,202,141,.14);border-radius:5px;
+}
+.team-score small{letter-spacing:1.3px}
+.round-pill{position:relative}
+.round-pill:before,.round-pill:after{
+ content:"";display:inline-block;width:5px;height:5px;margin:0 8px 1px;
+ border:1px solid #e7ca8d;transform:rotate(45deg);
+}
+.table-heading{position:relative}
+.table-heading:after{
+ content:"✦  ✧  ✦";display:block;margin:12px auto 0;text-align:center;
+ color:rgba(231,202,141,.55);font:11px Georgia,serif;letter-spacing:8px;
+}
+.board{padding:5px}
+.card{
+ outline:1px solid rgba(231,202,141,.16);outline-offset:3px;
+}
+.card:before{
+ background:
+  radial-gradient(circle at center,rgba(231,202,141,.08),transparent 48%),
+  linear-gradient(45deg,transparent 48.8%,rgba(231,202,141,.28) 49.5%,transparent 50.2%),
+  linear-gradient(-45deg,transparent 48.8%,rgba(231,202,141,.28) 49.5%,transparent 50.2%);
+}
+.card:not(:disabled):hover{filter:brightness(1.16) saturate(1.12)}
+.card.revealed{outline-color:rgba(231,202,141,.38)}
+.signature-credit{position:relative}
+.signature-credit:after{
+ content:"✧  NOISE  ✧";display:block;margin:11px auto 0;
+ color:rgba(231,202,141,.55);font:9px Georgia,serif;letter-spacing:4px;
+}
+.btn{position:relative;overflow:hidden}
+.btn:before{
+ content:"";position:absolute;inset:2px;pointer-events:none;
+ border:1px solid rgba(255,245,214,.16);border-radius:2px;
+}
+.primary:hover{box-shadow:0 12px 32px #0009,0 0 25px #e2bd6b44,inset 0 2px #fff9}
+@media(max-width:600px){
+ .panel,.table-panel{outline-offset:3px}
+ .login-panel:after{font-size:7px;letter-spacing:1.4px}
+ .table-heading:after{letter-spacing:5px}
+}
