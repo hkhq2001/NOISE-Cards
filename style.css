@@ -15,6 +15,6 @@
 .effect-layer.bonus #effect-subtitle{margin-top:25px;font-size:clamp(25px,6vw,54px);font-weight:900;color:#fff;text-shadow:0 0 24px #ffd65c}
 .bonus-burst{position:absolute;inset:0;pointer-events:none;z-index:1}
 .bonus-burst i{position:absolute;left:50%;top:48%;font-style:normal;font-weight:1000;font-size:clamp(17px,3.6vw,32px);color:#fff7bb;text-shadow:0 0 12px #ffbd3f,0 0 25px #ff762d;animation:bonusPointsFly 1.8s cubic-bezier(.12,.7,.2,1) var(--delay) both}
-@keyframes bonusPointsFly{0%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.2)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + cos(var(--angle))*min(42vw,380px)),calc(-50% + sin(var(--angle))*min(42vw,380px))) rotate(220deg) scale(1.25)}}
+@keyframes bonusPointsFly{0%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.2)}12%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) translateX(min(42vw,380px)) rotate(calc(var(--angle)*-1)) scale(1.25)}}
 @keyframes noiseBonusZoom{0%{opacity:0;transform:scale(.15);filter:blur(14px)}65%{opacity:1;transform:scale(1.12);filter:blur(0)}100%{transform:scale(1)}}
 @keyframes bonusFlash{0%{filter:brightness(3)}100%{filter:brightness(1)}}
