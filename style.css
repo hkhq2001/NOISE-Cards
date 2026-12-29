@@ -2021,3 +2021,8 @@ main{
  .signature-name{font-size:21px!important;letter-spacing:2.5px!important}
  .signature-number{font-size:11px!important}
 }
+
+
+/* Keep only the creator label, name and number in the footer */
+.signature-credit:before{content:none!important;display:none!important}
+.signature-credit:after{content:none!important;display:none!important}
