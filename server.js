@@ -175,9 +175,9 @@ io.on("connection",socket=>{
       const [a,b]=game.revealed.map(cid=>game.board.find(c=>c.id===cid));
       if(a.value===b.value){
         a.gone=b.gone=true;a.up=b.up=false;
-        game.teams[seat.team].score+=4;
-        game.lastEvent={id:++game.eventId,type:"match",team:seat.team,value:4};
-        game.log.push("تطابق صحيح! +4 نقاط");
+        game.teams[seat.team].score+=2;
+        game.lastEvent={id:++game.eventId,type:"match",team:seat.team,value:2};
+        game.log.push("تطابق صحيح! +2 نقطتين");
         game.revealed=[];checkRoundEnd();if(game.status==="playing")startTurnTimer();sendState();
       }else{
         stopTurnTimer();game.busy=true;sendState();
