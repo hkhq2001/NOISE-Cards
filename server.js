@@ -81,7 +81,7 @@ function createBoard() {
   const normal=Math.max(2,game.cardCount-specials);
   const pairs=Math.floor(normal/2);
   const cards=[];
-  const images=shuffle(IMAGE_SET).slice(0,pairs);
+  const images=Array.from({length:pairs},(_,i)=>"https://picsum.photos/seed/noise-deck-"+i+"/480/600");
   for(let i=0;i<pairs;i++){cards.push({kind:"match",value:i,image:images[i]},{kind:"match",value:i,image:images[i]});}
   if(normal%2) cards.push({kind:"single",value:"single"});
   for(let i=0;i<game.bombs;i++) cards.push({kind:"bomb",value:-5});
