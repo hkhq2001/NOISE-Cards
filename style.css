@@ -1209,3 +1209,91 @@ main{max-width:1400px;padding-top:clamp(34px,5vw,70px)}
  .team-score{transition:transform .25s,border-color .25s}
  .team-score:hover{transform:translateY(-3px);border-color:#f0d18b}
 }
+
+
+/* NOISE 02 — precision finish: refined card backs and responsive rhythm */
+.topbar{gap:15px}
+.brand-mark{flex:0 0 auto}
+.top-chip{white-space:nowrap}
+.login-panel .muted{max-width:490px;margin-inline:auto}
+.login-actions .btn{min-width:145px}
+.message{padding-inline:8px}
+.section-heading .live-dot{
+ padding:7px 12px;border:1px solid rgba(156,200,167,.38);
+ background:rgba(79,137,94,.12);border-radius:3px;
+}
+.live-dot:before{
+ content:"";display:inline-block;width:6px;height:6px;margin-left:8px;
+ border-radius:50%;background:#9cc8a7;box-shadow:0 0 10px #9cc8a7;
+ vertical-align:middle;
+}
+.teams fieldset{min-width:0}
+.teams input+input{margin-top:9px}
+.settings-grid label{line-height:1.8}
+.admin-actions .btn{min-width:135px}
+.presence:empty:after{content:"بانتظار اتصال اللاعبين";color:#c9bd9f}
+.score-grid .team-score{display:flex;flex-direction:column;justify-content:center}
+.team-score b{position:relative;z-index:1}
+.game-toolbar{gap:12px}
+.game-toolbar>div:first-child{min-width:0}
+.game-toolbar h2{overflow-wrap:anywhere}
+.turn-timer{flex:0 0 auto}
+.table-panel{box-shadow:0 38px 105px rgba(0,0,0,.72),inset 0 1px 0 #fff4d033,inset 0 0 0 1px #d6b36d20}
+.table-heading{gap:10px}
+.table-hint{color:#c9bd9f}
+.card{
+ transform-style:preserve-3d;
+ backface-visibility:hidden;
+}
+.card:focus-visible{z-index:2}
+.card:not(:disabled):hover:before{
+ text-shadow:0 0 9px #fff0bd,0 0 28px #e0bd6b99;
+}
+.card.revealed{color:#263729}
+.card.revealed img{border-radius:3px}
+.effect-content{max-width:100%;overflow-wrap:anywhere}
+.signature-credit{max-width:520px;margin-inline:auto;text-align:center}
+@media(max-width:750px){
+ .topbar{gap:11px}
+ .login-actions .btn{flex:1 1 42%;min-width:0}
+ .admin-actions .btn{flex:1 1 42%;min-width:0}
+ .game-toolbar{align-items:flex-start}
+ .game-toolbar>div:first-child{flex:1 1 100%}
+ .round-pill{margin-right:0}
+}
+@media(max-width:520px){
+ main{padding-top:20px}
+ .topbar{padding:15px 12px}
+ .brand-mark{width:43px;height:43px;font-size:25px}
+ .topbar b{font-size:19px;letter-spacing:4px}
+ .topbar small{font-size:7px;letter-spacing:1.2px}
+ .top-chip{font-size:8px;padding:6px 8px}
+ .login-panel{padding:35px 15px 27px}
+ .login-panel .eyebrow{font-size:8px;letter-spacing:2px;padding:9px 10px}
+ .login-panel .muted{font-size:13px;line-height:1.9}
+ .login-actions .btn{font-size:12px;padding:11px 8px}
+ .admin-panel{padding:20px 13px}
+ .settings-grid{gap:8px}
+ .settings-grid label{padding:10px}
+ .game-toolbar{margin:22px 2px 14px}
+ .game-toolbar h2{font-size:19px}
+ .table-panel{padding:16px 9px}
+ .table-heading{font-size:12px;padding-bottom:14px;margin-bottom:16px}
+ .board{gap:7px;padding:6px 2px 9px}
+ .card{min-height:0}
+ .round-pill{font-size:9px;padding:7px 10px;letter-spacing:1px}
+ .turn-timer{padding:6px 9px;min-width:88px}
+ .turn-timer b{font-size:20px}
+}
+@media(max-width:360px){
+ .top-chip{display:none}
+ .board{gap:5px}
+ .card:before{font-size:22px}
+ .card:after{font-size:4px;letter-spacing:.5px}
+ .score-grid{grid-template-columns:1fr 1fr}
+ .team-score strong{font-size:30px}
+ .login-panel h1{font-size:39px}
+}
+@media(prefers-reduced-motion:reduce){
+ .login-fields input,.btn,.teams fieldset,.team-score{transition:none!important}
+}
