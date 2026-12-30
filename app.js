@@ -1,6 +1,6 @@
 const socket=io({reconnection:true,timeout:10000,reconnectionDelay:500,reconnectionDelayMax:5000});
 const $=id=>document.getElementById(id);
-let role=null,lastEventId=0,turnDeadline=null,lastBoardRenderKey="";
+let role=null,lastEventId=0,turnDeadline=null,lastBoardRenderKey="",lastScoresKey="",lastPresenceKey="",lastLogKey="";
 function emit(name,data){if(!socket.connected){$("msg").textContent="جارٍ الاتصال بالسيرفر…";return;}socket.emit(name,data);}
 function login(nextRole){
   if(nextRole==="watch"){role="watch";localStorage.setItem("noiseRole","watch");emit("watchLogin");return;}
@@ -47,11 +47,11 @@ function config(){emit("configure",{teams:[{name:$("t1").value.trim(),players:[$
 socket.on("configError",m=>$("msg").textContent=m);
 socket.on("state",g=>{
   if($("game").hidden)return;
-  $("scores").innerHTML=g.teams.map((t,i)=>'<article class="team-score"><b>'+esc(t.name)+'</b><strong>'+t.score+'</strong><small>'+t.players.map(esc).join(" • ")+'</small></article>').join("");
+  const scoresKey=JSON.stringify(g.teams); if(scoresKey!==lastScoresKey){lastScoresKey=scoresKey;$("scores").innerHTML=g.teams.map(t=>'<article class="team-score"><b>'+esc(t.name)+'</b><strong>'+t.score+'</strong><small>'+t.players.map(esc).join(" • ")+'</small></article>').join("");}
   $("turn").textContent=g.status==="playing"?"الدور الآن: "+g.turn:(g.status==="finished"?"انتهت المواجهة":g.status==="roundEnd"?"انتهت الجولة":"بانتظار بدء اللعبة");
   $("round-pill").textContent="ROUND "+String(g.round).padStart(2,"0")+" / "+String(g.rounds).padStart(2,"0");
   turnDeadline=g.turnEndsAt||null;updateCountdown();
-  const boardRenderKey=JSON.stringify([g.round,g.status,g.board.map(c=>[c.id,c.up,c.gone,c.kind,c.image])]);
+  const boardRenderKey=JSON.stringify([role,g.team,g.player,g.round,g.status,g.board.map(c=>[c.id,c.up,c.gone,c.kind,c.image])]);
   if(boardRenderKey!==lastBoardRenderKey){
     lastBoardRenderKey=boardRenderKey;
     $("board").innerHTML=g.board.map(c=>{
@@ -61,8 +61,8 @@ socket.on("state",g=>{
     return '<button class="card'+(c.up?" revealed":"")+(c.gone?" gone":"")+special+'" data-id="'+c.id+'" '+(disabled?"disabled":"")+' aria-label="بطاقة"><span>'+face+'</span></button>';
     }).join("");
   }
-  $("log").textContent=role==="admin"?g.log.join(" • "):"";
-  if($("presence")){$("presence").innerHTML='<div class="presence-person"><span>المشرف</span><b class="'+(g.presence.admin?"online":"offline")+'">'+(g.presence.admin?"متصل":"غير متصل")+'</b></div>'+g.presence.players.map(p=>'<div class="presence-person"><span>'+esc(p.name)+'</span><b class="'+(p.online?"online":"offline")+'">'+(p.online?"متصل":"غير متصل")+'</b></div>').join("")+'<small>المشاهدون: '+g.presence.watchers+'</small>';}
+  if(role==="admin"){const logKey=g.log.join(" • ");if(logKey!==lastLogKey){lastLogKey=logKey;$("log").textContent=logKey;}}
+  if($("presence")){const presenceKey=JSON.stringify(g.presence);if(presenceKey!==lastPresenceKey){lastPresenceKey=presenceKey;$("presence").innerHTML='<div class="presence-person"><span>المشرف</span><b class="'+(g.presence.admin?"online":"offline")+'">'+(g.presence.admin?"متصل":"غير متصل")+'</b></div>'+g.presence.players.map(p=>'<div class="presence-person"><span>'+esc(p.name)+'</span><b class="'+(p.online?"online":"offline")+'">'+(p.online?"متصل":"غير متصل")+'</b></div>').join("")+'<small>المشاهدون: '+g.presence.watchers+'</small>';}}
   if(g.event&&g.event.id>lastEventId){lastEventId=g.event.id;showEvent(g.event,g.teams);}
   if(g.status==="finished"&&g.winner){$("winner-title").textContent=g.winner;$("winner").classList.add("show");$("winner-admin-return").hidden=role!=="admin";}
   else {$("winner").classList.remove("show");$("winner-admin-return").hidden=true;}
@@ -87,4 +87,4 @@ function updateCountdown(){
   const left=Math.max(0,Math.ceil((turnDeadline-Date.now())/1000));
   value.textContent=String(left);chip.classList.toggle("urgent",left<=5);
 }
-setInterval(updateCountdown,200);
+setInterval(updateCountdown,1000);
