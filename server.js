@@ -176,7 +176,7 @@ io.on("connection",socket=>{
             startTurnTimer();sendState();
           }else advanceTurn();
         }else sendState();
-      },1100);return;
+      },760);return;
     }
     if(game.revealed.length===2){
       const [a,b]=game.revealed.map(cid=>game.board.find(c=>c.id===cid));
@@ -188,7 +188,7 @@ io.on("connection",socket=>{
         game.revealed=[];checkRoundEnd();if(game.status==="playing")startTurnTimer();sendState();
       }else{
         stopTurnTimer();game.busy=true;sendState();
-        setTimeout(()=>{a.up=false;b.up=false;game.log.push("لم يحدث تطابق");advanceTurn();},1100);
+        setTimeout(()=>{a.up=false;b.up=false;game.log.push("لم يحدث تطابق");advanceTurn();},760);
       }
     }else sendState();
   });
