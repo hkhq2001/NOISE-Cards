@@ -1,6 +1,6 @@
 const socket=io({transports:["websocket","polling"],reconnection:true});
 const $=id=>document.getElementById(id);
-let role=null,lastEventId=0,turnDeadline=null;
+let role=null,lastEventId=0,turnDeadline=null,lastBoardRenderKey="";
 function emit(name,data){if(!socket.connected){$("msg").textContent="جارٍ الاتصال بالسيرفر…";return;}socket.emit(name,data);}
 function login(nextRole){
   if(nextRole==="watch"){role="watch";localStorage.setItem("noiseRole","watch");emit("watchLogin");return;}
@@ -51,12 +51,16 @@ socket.on("state",g=>{
   $("turn").textContent=g.status==="playing"?"الدور الآن: "+g.turn:(g.status==="finished"?"انتهت المواجهة":g.status==="roundEnd"?"انتهت الجولة":"بانتظار بدء اللعبة");
   $("round-pill").textContent="ROUND "+String(g.round).padStart(2,"0")+" / "+String(g.rounds).padStart(2,"0");
   turnDeadline=g.turnEndsAt||null;updateCountdown();
-  $("board").innerHTML=g.board.map(c=>{
+  const boardRenderKey=JSON.stringify([g.round,g.status,g.board.map(c=>[c.id,c.up,c.gone,c.kind,c.image])]);
+  if(boardRenderKey!==lastBoardRenderKey){
+    lastBoardRenderKey=boardRenderKey;
+    $("board").innerHTML=g.board.map(c=>{
     const disabled=c.gone||c.up||g.status!=="playing"||role!=="player";
     let face=c.up&&c.kind==="match"&&c.image?'<img src="'+esc(c.image)+'" alt="صورة البطاقة">':c.up&&c.kind==="bomb"?"💣":c.up&&c.kind==="bonus"?"NOISE":c.up?"✦":"";
     const special=c.up&&c.kind==="bomb"?" bomb":c.up&&c.kind==="bonus"?" bonus":"";
     return '<button class="card'+(c.up?" revealed":"")+(c.gone?" gone":"")+special+'" data-id="'+c.id+'" '+(disabled?"disabled":"")+' aria-label="بطاقة"><span>'+face+'</span></button>';
-  }).join("");
+    }).join("");
+  }
   $("log").textContent=role==="admin"?g.log.join(" • "):"";
   if($("presence")){$("presence").innerHTML='<div class="presence-person"><span>المشرف</span><b class="'+(g.presence.admin?"online":"offline")+'">'+(g.presence.admin?"متصل":"غير متصل")+'</b></div>'+g.presence.players.map(p=>'<div class="presence-person"><span>'+esc(p.name)+'</span><b class="'+(p.online?"online":"offline")+'">'+(p.online?"متصل":"غير متصل")+'</b></div>').join("")+'<small>المشاهدون: '+g.presence.watchers+'</small>';}
   if(g.event&&g.event.id>lastEventId){lastEventId=g.event.id;showEvent(g.event,g.teams);}
