@@ -60,8 +60,8 @@ socket.on("state",g=>{
   $("log").textContent=role==="admin"?g.log.join(" • "):"";
   if($("presence")){$("presence").innerHTML='<div class="presence-person"><span>المشرف</span><b class="'+(g.presence.admin?"online":"offline")+'">'+(g.presence.admin?"متصل":"غير متصل")+'</b></div>'+g.presence.players.map(p=>'<div class="presence-person"><span>'+esc(p.name)+'</span><b class="'+(p.online?"online":"offline")+'">'+(p.online?"متصل":"غير متصل")+'</b></div>').join("")+'<small>المشاهدون: '+g.presence.watchers+'</small>';}
   if(g.event&&g.event.id>lastEventId){lastEventId=g.event.id;showEvent(g.event,g.teams);}
-  if(g.status==="finished"&&g.winner){$("winner-title").textContent=g.winner;$("winner").classList.add("show");}
-  else $("winner").classList.remove("show");
+  if(g.status==="finished"&&g.winner){$("winner-title").textContent=g.winner;$("winner").classList.add("show");$("winner-admin-return").hidden=role!=="admin";}
+  else {$("winner").classList.remove("show");$("winner-admin-return").hidden=true;}
 });
 function showEvent(e,teams){
   if(!["bomb","bonus","match"].includes(e.type))return;
@@ -75,6 +75,7 @@ function showEvent(e,teams){
 }
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 $("board").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b&&!b.disabled&&role==="player")emit("flip",Number(b.dataset.id));});
+$("winner-admin-return").addEventListener("click",()=>{if(role!=="admin")return;$("winner").classList.remove("show");$("admin").hidden=false;$("admin").scrollIntoView({behavior:"smooth",block:"start"});});
 
 function updateCountdown(){
   const chip=$("turn-timer"),value=$("timer-value");if(!chip||!value)return;
