@@ -1,4 +1,4 @@
-const socket=io({transports:["websocket","polling"],reconnection:true});
+const socket=io({reconnection:true,timeout:10000,reconnectionDelay:500,reconnectionDelayMax:5000});
 const $=id=>document.getElementById(id);
 let role=null,lastEventId=0,turnDeadline=null,lastBoardRenderKey="";
 function emit(name,data){if(!socket.connected){$("msg").textContent="جارٍ الاتصال بالسيرفر…";return;}socket.emit(name,data);}
