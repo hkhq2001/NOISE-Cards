@@ -52,7 +52,7 @@ function showEvent(e,teams){
   $("effect-subtitle").textContent=e.type==="bomb"?"−5 نقاط":e.type==="bonus"?"+"+e.value+" نقطة":"+"+e.value+" نقاط";
   const burst=$("bonus-burst");if(burst){burst.innerHTML="";if(e.type==="bonus"){for(let i=0;i<36;i++){const p=document.createElement("i");p.textContent=i%3===0?"✦":"+"+e.value;p.style.setProperty("--angle",(i*10)+"deg");p.style.setProperty("--delay",(Math.random()*.5)+"s");burst.appendChild(p);}}}
   clearTimeout(window.noiseEffectTimer);
-  window.noiseEffectTimer=setTimeout(()=>el.classList.remove("show"),e.type==="bonus"?3900:1450);
+  window.noiseEffectTimer=setTimeout(()=>el.classList.remove("show"),e.type==="bonus"?1250:950);
 }
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 $("board").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b&&!b.disabled&&role==="player")emit("flip",Number(b.dataset.id));});
