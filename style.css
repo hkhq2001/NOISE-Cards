@@ -2059,3 +2059,51 @@ main{
 @media(prefers-reduced-motion:reduce){
  .board .card.revealed,.board .card.revealed img,.effect-layer.show{animation:none!important}
 }
+
+
+/* NOISE — premium relic deck polish using the existing artwork */
+.board{gap:clamp(8px,1.5vw,15px);perspective:1500px}
+.board .card{
+ isolation:isolate;border:1px solid rgba(229,201,143,.48)!important;
+ border-radius:clamp(11px,1.5vw,18px)!important;
+ background:
+  radial-gradient(ellipse at 50% 8%,rgba(238,210,150,.3),transparent 42%),
+  linear-gradient(145deg,#263b2b 0%,#101c16 48%,#070d0a 100%)!important;
+ box-shadow:0 13px 28px rgba(0,0,0,.48),inset 0 0 0 3px rgba(226,199,145,.08),inset 0 1px rgba(255,255,255,.18)!important;
+}
+.board .card:before{
+ content:"";inset:7px;border:1px solid rgba(230,205,153,.42);border-radius:8px;
+ background:linear-gradient(135deg,transparent 46%,rgba(230,205,153,.08) 50%,transparent 54%);
+ box-shadow:inset 0 0 22px rgba(0,0,0,.35);pointer-events:none;
+}
+.board .card:after{
+ content:"N O I S E";bottom:12px;color:#e7d19d;font:700 8px Georgia,serif;
+ letter-spacing:3px;text-shadow:0 2px 8px #000;
+}
+.board .card:not(:disabled):hover{
+ transform:translateY(-7px) rotateY(4deg) scale(1.025)!important;
+ border-color:#f3dfad!important;
+ box-shadow:0 20px 34px #000b,0 0 24px rgba(220,190,124,.23),inset 0 0 0 3px #e7d19d22!important;
+ filter:brightness(1.12);
+}
+.board .card.revealed{
+ overflow:hidden;border-color:#e9d5a5!important;
+ box-shadow:0 0 0 2px rgba(233,213,165,.22),0 15px 34px #000b,0 0 30px rgba(221,188,118,.2)!important;
+}
+.board .card.revealed:before{display:block;inset:6px;border:1px solid rgba(255,239,198,.62);z-index:2}
+.board .card.revealed:after{z-index:3;bottom:10px}
+.board .card.revealed img{
+ width:100%;height:100%;object-fit:cover;display:block;
+ filter:saturate(1.12) contrast(1.06) brightness(.92);
+ transform:scale(1.015);
+}
+.board .card.revealed img:only-child{border-radius:inherit}
+.board .card.gone{visibility:hidden}
+@media(max-width:600px){
+ .board{gap:8px}
+ .board .card:before{inset:5px}
+ .board .card:after{font-size:7px;letter-spacing:2px;bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .board .card,.board .card.revealed img{transition:none!important;animation:none!important}
+}
