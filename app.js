@@ -20,7 +20,26 @@ socket.on("connect",()=>{
   else if(saved==="admin"){localStorage.removeItem("noiseRole");localStorage.removeItem("noiseCode");role=null;}
 });
 socket.on("disconnect",()=>{$("msg").textContent="انقطع الاتصال — جارٍ إعادة الاتصال تلقائياً";});
-function enter(roleName){$("login").hidden=true;$("game").hidden=false;$("admin").hidden=roleName!=="admin";if(roleName==="watch")$("admin").hidden=true;emit("requestState");}
+function enter(roleName){
+  $("login").hidden=true;$("game").hidden=false;$("admin").hidden=roleName!=="admin";
+  if(roleName==="watch"){
+    $("admin").hidden=true;
+    let back=$("watch-return-login");
+    if(!back){
+      back=document.createElement("button");back.id="watch-return-login";back.type="button";back.className="btn secondary";
+      back.textContent="العودة لتسجيل دخول اللاعب";
+      back.addEventListener("click",()=>{
+        localStorage.removeItem("noiseRole");localStorage.removeItem("noisePlayerName");localStorage.removeItem("noiseCode");
+        location.href="/";
+      });
+      $("game").prepend(back);
+    }
+    back.hidden=false;
+  }else{
+    const back=$("watch-return-login");if(back)back.hidden=true;
+  }
+  emit("requestState");
+}
 socket.on("auth",d=>{if(!d.ok){$("msg").textContent="رمز المشرف غير صحيح";localStorage.removeItem("noiseRole");localStorage.removeItem("noiseCode");return;}role="admin";enter("admin");$("codes").textContent="رمز المشرف: "+d.admin+" | رابط المشاهدة مفتوح دون رمز: "+location.origin+"/watch";});
 socket.on("playerAuth",ok=>{if(ok){role="player";enter("player");}else{$("msg").textContent="الاسم غير مسجل لدى المشرف";localStorage.removeItem("noiseRole");localStorage.removeItem("noisePlayerName");}});
 socket.on("watchAuth",ok=>{if(ok){role="watch";enter("watch");}else $("msg").textContent="تعذر فتح المشاهدة";});
