@@ -2107,3 +2107,27 @@ main{
 @media(prefers-reduced-motion:reduce){
  .board .card,.board .card.revealed img{transition:none!important;animation:none!important}
 }
+
+
+/* Compact six-card row layout — all screen sizes */
+.board{
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:clamp(4px,1vw,10px)!important;
+  align-items:stretch;
+}
+.board .card{
+  width:100%;
+  min-width:0;
+  aspect-ratio:4/5;
+  border-radius:clamp(5px,1vw,12px)!important;
+}
+@media(max-width:600px){
+  .board{gap:5px!important}
+  .board .card:before{inset:3px!important;border-radius:4px}
+  .board .card:after{bottom:5px!important;font-size:5px!important;letter-spacing:1px!important}
+}
+@media(max-width:360px){
+  .board{gap:3px!important}
+  .board .card:before{inset:2px!important}
+  .board .card:after{font-size:4px!important;letter-spacing:.5px!important}
+}
