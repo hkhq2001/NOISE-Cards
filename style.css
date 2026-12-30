@@ -2026,3 +2026,36 @@ main{
 /* Keep only the creator label, name and number in the footer */
 .signature-credit:before{content:none!important;display:none!important}
 .signature-credit:after{content:none!important;display:none!important}
+
+
+/* Cinematic fast card reveal — responsive, lightweight */
+.board .card{
+ transform-style:preserve-3d;
+ backface-visibility:hidden;
+ transition:transform .22s cubic-bezier(.2,.78,.22,1),box-shadow .22s ease,filter .22s ease,border-color .22s ease!important;
+}
+.board .card.revealed{
+ animation:noiseCardReveal .34s cubic-bezier(.18,.8,.22,1) both;
+}
+@keyframes noiseCardReveal{
+ 0%{transform:perspective(700px) rotateY(78deg) translateY(5px) scale(.94);filter:brightness(1.7)}
+ 62%{transform:perspective(700px) rotateY(-7deg) translateY(-3px) scale(1.035)}
+ 100%{transform:perspective(700px) rotateY(0) translateY(-2px) scale(1);filter:brightness(1)}
+}
+.board .card.revealed img{
+ animation:noiseImageSettle .28s ease-out both;
+}
+@keyframes noiseImageSettle{
+ from{transform:scale(1.12);filter:brightness(1.45) saturate(1.35)}
+ to{transform:scale(1);filter:brightness(1) saturate(1.08)}
+}
+.effect-layer.show{animation:noiseEffectIn .18s ease-out both}
+@keyframes noiseEffectIn{
+ from{opacity:0;transform:scale(.97)}
+ to{opacity:1;transform:scale(1)}
+}
+.effect-layer .bonus-rays,.effect-layer .bonus-orbit{animation-duration:.75s!important}
+.effect-layer .bonus-burst i{animation-duration:.8s!important}
+@media(prefers-reduced-motion:reduce){
+ .board .card.revealed,.board .card.revealed img,.effect-layer.show{animation:none!important}
+}
