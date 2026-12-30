@@ -1,6 +1,6 @@
 const socket=io({reconnection:true,timeout:10000,reconnectionDelay:500,reconnectionDelayMax:5000});
 const $=id=>document.getElementById(id);
-let role=null,lastEventId=0,turnDeadline=null,lastBoardRenderKey="",lastScoresKey="",lastPresenceKey="",lastLogKey="";
+let role=null,lastEventId=0,turnDeadline=null,lastBoardRenderKey="",lastScoresKey="",lastPresenceKey="",lastLogKey="",winnerReturnTimer=null,winnerShownFor="";
 function emit(name,data){if(!socket.connected){$("msg").textContent="جارٍ الاتصال بالسيرفر…";return;}socket.emit(name,data);}
 function login(nextRole){
   if(nextRole==="watch"){role="watch";localStorage.setItem("noiseRole","watch");emit("watchLogin");return;}
@@ -64,8 +64,11 @@ socket.on("state",g=>{
   if(role==="admin"){const logKey=g.log.join(" • ");if(logKey!==lastLogKey){lastLogKey=logKey;$("log").textContent=logKey;}}
   if($("presence")){const presenceKey=JSON.stringify(g.presence);if(presenceKey!==lastPresenceKey){lastPresenceKey=presenceKey;$("presence").innerHTML='<div class="presence-person"><span>المشرف</span><b class="'+(g.presence.admin?"online":"offline")+'">'+(g.presence.admin?"متصل":"غير متصل")+'</b></div>'+g.presence.players.map(p=>'<div class="presence-person"><span>'+esc(p.name)+'</span><b class="'+(p.online?"online":"offline")+'">'+(p.online?"متصل":"غير متصل")+'</b></div>').join("")+'<small>المشاهدون: '+g.presence.watchers+'</small>';}}
   if(g.event&&g.event.id>lastEventId){lastEventId=g.event.id;showEvent(g.event,g.teams);}
-  if(g.status==="finished"&&g.winner){$("winner-title").textContent=g.winner;$("winner").classList.add("show");$("winner-admin-return").hidden=role!=="admin";}
-  else {$("winner").classList.remove("show");$("winner-admin-return").hidden=true;}
+  if(g.status==="finished"&&g.winner){
+    const winnerKey=String(g.round)+":"+String(g.winner);
+    $("winner-title").textContent=g.winner;$("winner").classList.add("show");$("winner-admin-return").hidden=true;
+    if(winnerShownFor!==winnerKey){winnerShownFor=winnerKey;clearTimeout(winnerReturnTimer);winnerReturnTimer=setTimeout(()=>{localStorage.removeItem("noiseRole");localStorage.removeItem("noisePlayerName");localStorage.removeItem("noiseCode");location.href="/";},10000);}
+  } else {$("winner").classList.remove("show");$("winner-admin-return").hidden=true;clearTimeout(winnerReturnTimer);winnerReturnTimer=null;winnerShownFor="";}
 });
 function showEvent(e,teams){
   if(!["bomb","bonus","match"].includes(e.type))return;
