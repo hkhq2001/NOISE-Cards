@@ -1,6 +1,6 @@
 const socket=io({reconnection:true,timeout:10000,reconnectionDelay:500,reconnectionDelayMax:5000});
 const $=id=>document.getElementById(id);
-let role=null,lastEventId=0,turnDeadline=null,lastBoardRenderKey="",lastScoresKey="",lastPresenceKey="",lastLogKey="",winnerReturnTimer=null,winnerShownFor="";
+let role=null,lastEventId=0,turnDeadline=null,lastBoardRenderKey="",lastScoresKey="",lastPresenceKey="",lastLogKey="",winnerReturnTimer=null,winnerShownFor="",winnerDismissedFor="";
 function emit(name,data){if(!socket.connected){$("msg").textContent="جارٍ الاتصال بالسيرفر…";return;}socket.emit(name,data);}
 function login(nextRole){
   if(nextRole==="watch"){role="watch";localStorage.setItem("noiseRole","watch");emit("watchLogin");return;}
@@ -66,8 +66,25 @@ socket.on("state",g=>{
   if(g.event&&g.event.id>lastEventId){lastEventId=g.event.id;showEvent(g.event,g.teams);}
   if(g.status==="finished"&&g.winner){
     const winnerKey=String(g.round)+":"+String(g.winner);
-    $("winner-title").textContent=g.winner;$("winner").classList.add("show");$("winner-admin-return").hidden=true;
-    if(winnerShownFor!==winnerKey){winnerShownFor=winnerKey;clearTimeout(winnerReturnTimer);winnerReturnTimer=setTimeout(()=>{localStorage.removeItem("noiseRole");localStorage.removeItem("noisePlayerName");localStorage.removeItem("noiseCode");location.href="/";},10000);}
+    $("winner-title").textContent=g.winner;
+    if(winnerDismissedFor===winnerKey){$("winner").classList.remove("show");return;}
+    $("winner").classList.add("show");$("winner-admin-return").hidden=true;
+    if(winnerShownFor!==winnerKey){
+      winnerShownFor=winnerKey;clearTimeout(winnerReturnTimer);
+      winnerReturnTimer=setTimeout(()=>{
+        winnerDismissedFor=winnerKey;
+        $("winner").classList.remove("show");
+        if(role==="admin"){
+          $("admin").hidden=false;
+          $("admin").scrollIntoView({behavior:"smooth",block:"start"});
+        }else{
+          localStorage.removeItem("noiseRole");localStorage.removeItem("noisePlayerName");localStorage.removeItem("noiseCode");
+          role=null;$("game").hidden=true;$("login").hidden=false;
+          $("msg").textContent="انتهت المواجهة — يمكنك الدخول مجددًا عند بدء لعبة جديدة.";
+        }
+        winnerReturnTimer=null;
+      },10000);
+    }
   } else {$("winner").classList.remove("show");$("winner-admin-return").hidden=true;clearTimeout(winnerReturnTimer);winnerReturnTimer=null;winnerShownFor="";}
 });
 function showEvent(e,teams){
